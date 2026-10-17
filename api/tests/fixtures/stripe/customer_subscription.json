@@ -1,0 +1,30 @@
+{
+  "id": "{{EVT}}",
+  "object": "event",
+  "api_version": "2026-09-30.endive",
+  "type": "customer.subscription.{{ACTION}}",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "{{SUB}}",
+      "object": "subscription",
+      "customer": "{{CUSTOMER}}",
+      "status": "{{STATUS}}",
+      "cancel_at_period_end": {{CANCEL_AT_END}},
+      "ended_at": {{ENDED_AT}},
+      "metadata": {{METADATA}},
+      "items": {
+        "object": "list",
+        "data": [
+          {
+            "id": "si_test_1",
+            "object": "subscription_item",
+            "current_period_start": {{PERIOD_START}},
+            "current_period_end": {{PERIOD_END}},
+            "price": {"id": "{{PRICE}}", "object": "price", "recurring": {"interval": "month"}, "unit_amount": {{AMOUNT}}}
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,341 @@
+<!doctype html>
+<!--
+SUBJECT: Your draft reply: {{ITEM_COUNT}} {{ITEM_NOUN}}, {{FLAG_COUNT}} {{FLAG_NOUN}} for you
+Example: Your draft reply: 4 items, 1 flag for you
+
+PLACEHOLDERS
+{{ITEM_COUNT}}           Number of numbered items in the request, digits only (e.g. 4)
+{{ITEM_NOUN}}            "item" when ITEM_COUNT is 1, otherwise "items"
+{{FLAG_COUNT}}           Number of [APPRAISER: ...] flags in the draft, digits only (e.g. 1)
+{{FLAG_NOUN}}            "flag" when FLAG_COUNT is 1, otherwise "flags"
+{{FIRST_NAME}}           Appraiser's first name as they signed their request
+{{REQUEST_REF}}          Stip's short reference for this request (e.g. ST-1042)
+{{RECEIVED_AT}}          When the request arrived, US Central (e.g. Oct 17, 2026, 9:12 am CT)
+{{RETURNED_AT}}          When this draft was sent, US Central (e.g. Oct 17, 2026, 1:40 pm CT)
+{{FOUNDER_NAME}}         Full name of the person who checks every draft
+{{DELETE_ON}}            Date the request and draft are deleted, at most 7 days after sending (e.g. October 24, 2026)
+{{STRIPE_PAYMENT_LINK}}  Stripe Payment Link for the $29 a month founding membership (free draft only)
+{{BILLING_PORTAL_LINK}}  Stripe customer portal link where members cancel
+{{BUSINESS_ADDRESS}}     Postal address of the business, one line
+{{REPLY_EMAIL}}          Stip's request and reply address on stiphq.com (e.g. drafts@stiphq.com)
+{{REDACTION_NOTE}}        A <p> saying what was removed before drafting and restored above, or empty (filled by the API)
+
+TEMPLATE NOTES
+- The draft content below is the filled example from demo/05-uad36-field-question.md (an invented request).
+- Repeat the block between ITEM ROW comments once per item. The opening and closing rows are not repeated.
+- The copy-ready block repeats the same reply as plain text. Keep it in sync with the table.
+- Delete the FREE DRAFT ONLY block for members.
+- No images, no tracking pixels, no tracked links.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Your draft reply: {{ITEM_COUNT}} {{ITEM_NOUN}}, {{FLAG_COUNT}} {{FLAG_NOUN}} for you</title>
+<style>
+:root { color-scheme: light dark; supported-color-schemes: light dark; }
+body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+@media screen and (max-width: 600px) {
+  .outer { padding: 0 !important; }
+  .sheet { border-left: 0 !important; border-right: 0 !important; }
+  .px { padding-left: 16px !important; padding-right: 16px !important; }
+  .full { width: 100% !important; }
+  .hide-sm { display: none !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .bg-desk { background-color: #0B0B0A !important; }
+  .bg-paper { background-color: #161615 !important; }
+  .bg-tint { background-color: #1F1F1D !important; }
+  .t-ink { color: #EDEDE8 !important; }
+  .t-ink2 { color: #A9A9A3 !important; }
+  .t-entry { color: #A3BBFF !important; }
+  .b-rule { border-color: #E2E2DC !important; }
+  .b-rule2 { border-color: #3B3B38 !important; }
+  .btn { background-color: #EDEDE8 !important; border-color: #EDEDE8 !important; }
+  .btn-a { color: #111111 !important; }
+}
+[data-ogsb] .bg-desk { background-color: #0B0B0A !important; }
+[data-ogsb] .bg-paper { background-color: #161615 !important; }
+[data-ogsb] .bg-tint { background-color: #1F1F1D !important; }
+[data-ogsc] .t-ink { color: #EDEDE8 !important; }
+[data-ogsc] .t-ink2 { color: #A9A9A3 !important; }
+[data-ogsc] .t-entry { color: #A3BBFF !important; }
+[data-ogsb] .btn { background-color: #EDEDE8 !important; }
+[data-ogsc] .btn-a { color: #111111 !important; }
+</style>
+</head>
+<body class="bg-desk" bgcolor="#F2F2EE" style="margin:0;padding:0;background-color:#F2F2EE;">
+
+<!-- Hidden preheader -->
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Your drafted reply is ready. Edit it, fill each [APPRAISER] flag, then sign and send it yourself.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+<table role="presentation" class="bg-desk" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F2F2EE" style="width:100%;background-color:#F2F2EE;">
+<tr>
+<td class="outer" align="center" valign="top" style="padding:24px 12px;">
+
+<!-- SHEET -->
+<table role="presentation" class="sheet bg-paper b-rule" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background-color:#FFFFFF;border:1px solid #111111;">
+
+<!-- HEADER -->
+<tr>
+<td class="b-rule" style="border-bottom:2px solid #111111;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="px t-ink b-rule" valign="middle" width="96" style="width:96px;padding:16px 16px 16px 24px;border-right:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:26px;font-weight:bold;letter-spacing:3px;color:#111111;">STIP</td>
+<td class="t-ink2" valign="middle" style="padding:16px 16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Revision response desk</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- META: form cells -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td class="b-rule2" valign="top" width="40%" style="width:40%;padding:8px 12px 10px 12px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Request</div>
+<div class="t-entry" style="padding-top:4px;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:22px;color:#1B3B8C;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">{{REQUEST_REF}}</div>
+</td>
+<td class="b-rule2" valign="top" width="30%" style="width:30%;padding:8px 12px 10px 12px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Items</div>
+<div class="t-entry" style="padding-top:4px;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:22px;color:#1B3B8C;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">{{ITEM_COUNT}}</div>
+</td>
+<td class="b-rule2" valign="top" width="30%" style="width:30%;padding:8px 12px 10px 12px;border-bottom:1px solid #C6C6C0;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Flags for you</div>
+<div class="t-entry" style="padding-top:4px;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:22px;color:#1B3B8C;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">{{FLAG_COUNT}}</div>
+</td>
+</tr>
+</table>
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;border-top:0;">
+<tr>
+<td class="b-rule2" valign="top" width="50%" style="width:50%;padding:8px 12px 10px 12px;border-right:1px solid #C6C6C0;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Received</div>
+<div class="t-entry" style="padding-top:4px;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:22px;color:#1B3B8C;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">{{RECEIVED_AT}}</div>
+</td>
+<td valign="top" width="50%" style="width:50%;padding:8px 12px 10px 12px;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Returned</div>
+<div class="t-entry" style="padding-top:4px;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:22px;color:#1B3B8C;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">{{RETURNED_AT}}</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- INTRO -->
+<tr>
+<td class="px t-ink" style="padding:24px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+<p style="margin:0 0 12px 0;">Hi {{FIRST_NAME}},</p>
+<p style="margin:0 0 12px 0;">Your drafted reply is below. Edit anything that doesn't sound like you. The <strong class="t-entry" style="font-family:'Courier New',Courier,monospace;color:#1B3B8C;">[APPRAISER]</strong> flags mark where your call is needed.</p>
+<p style="margin:0;">Nothing has been sent to your client. You sign it and send it.</p>
+</td>
+</tr>
+
+<!-- DRAFT TABLE -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<!-- label strip -->
+<tr>
+<td colspan="2" class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">Your drafted reply</td>
+</tr>
+<tr>
+<td class="bg-tint t-ink2 b-rule2" bgcolor="#F2F2EE" width="44" align="center" style="width:44px;padding:8px 0;background-color:#F2F2EE;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">No.</td>
+<td class="bg-tint t-ink2 b-rule2" bgcolor="#F2F2EE" style="padding:8px 16px;background-color:#F2F2EE;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Response</td>
+</tr>
+
+<!-- OPENING ROW -->
+<tr>
+<td class="b-rule2" width="44" style="width:44px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;">&nbsp;</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">Thank you. All four items have been corrected in the revised UAD 3.6 report.</td>
+</tr>
+<!-- /OPENING ROW -->
+
+<!-- ITEM ROW: repeat per item -->
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:23px;font-weight:bold;color:#111111;">1</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">
+<p style="margin:0 0 12px 0;"><strong>Comparable Weight and reconciliation commentary.</strong> The reported weights (Comparable 1 at 50%, Comparable 2 at 30%, Comparable 3 at 20%) reflect the appraiser's analysis. The commentary sentence stating equal consideration was carried over in error and has been replaced with:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 12px 0;">
+<tr>
+<td class="t-ink b-rule2" style="padding:2px 0 2px 14px;border-left:3px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">"Comparable 1 received the most weight (50%) as the closest, most recent and most similar sale. Comparable 2 received 30% and Comparable 3 received 20% because they required larger adjustments."</td>
+</tr>
+</table>
+<p style="margin:0;"><strong class="t-entry" style="font-family:'Courier New',Courier,monospace;font-weight:bold;color:#1B3B8C;">[APPRAISER: edit this sentence so it states your actual reasoning.]</strong></p>
+</td>
+</tr>
+<!-- /ITEM ROW -->
+
+<!-- ITEM ROW: repeat per item -->
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:23px;font-weight:bold;color:#111111;">2</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;"><strong>Levels in Unit.</strong> Corrected to 3, so it matches the three rows in Level and Room Detail (Basement, Level 1, Level 2).</td>
+</tr>
+<!-- /ITEM ROW -->
+
+<!-- ITEM ROW: repeat per item -->
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:23px;font-weight:bold;color:#111111;">3</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;"><strong>Area terminology.</strong> References to "GLA" in the commentary have been replaced with "finished area above grade," consistent with the Area Breakdown.</td>
+</tr>
+<!-- /ITEM ROW -->
+
+<!-- ITEM ROW: repeat per item -->
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:23px;font-weight:bold;color:#111111;">4</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;"><strong>Inground pool.</strong> Moved from the added row in General Information to the Property Amenities section as a Water Feature. The adjustment amount is unchanged.</td>
+</tr>
+<!-- /ITEM ROW -->
+
+<!-- CLOSING ROW -->
+<tr>
+<td class="b-rule" width="44" style="width:44px;border-right:1px solid #C6C6C0;border-bottom:1px solid #111111;">&nbsp;</td>
+<td class="t-ink b-rule" valign="top" style="padding:14px 16px;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">These were reporting corrections. The opinion of value did not change.</td>
+</tr>
+<!-- /CLOSING ROW -->
+
+<!-- VALUE ROW: always present, never holds a number -->
+<tr>
+<td colspan="2" class="b-rule" style="padding:14px 16px;border:2px solid #111111;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Opinion of value</div>
+<div class="t-ink" style="padding-top:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;"><strong style="letter-spacing:1px;">APPRAISER ONLY.</strong> Not read, suggested or written by Stip.</div>
+</td>
+</tr>
+
+<!-- SIGNATURE STRIP: the appraiser signs, Stip never does -->
+<tr>
+<td colspan="2" style="padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="b-rule2" valign="top" width="40%" height="48" style="width:40%;height:48px;padding:8px 12px;border-right:1px solid #C6C6C0;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Appraiser signature</div>
+</td>
+<td class="b-rule2" valign="top" width="30%" height="48" style="width:30%;height:48px;padding:8px 12px;border-right:1px solid #C6C6C0;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">State cert. #</div>
+</td>
+<td valign="top" width="30%" height="48" style="width:30%;height:48px;padding:8px 12px;">
+<div class="t-ink2" style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Date of response</div>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- COPY-READY PLAIN TEXT: same reply as the table, for pasting into the addendum -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">Copy-ready text</td>
+</tr>
+<tr>
+<td class="t-ink2 b-rule2" style="padding:10px 12px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#4B4B47;">The same reply as plain text, for pasting into your addendum. Fill or delete the flag first.</td>
+</tr>
+<tr>
+<td class="t-ink" style="padding:14px 12px;font-family:'Courier New',Courier,monospace;font-size:14px;line-height:21px;color:#111111;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">Thank you. All four items have been corrected in the revised UAD 3.6 report.<br><br>1. Comparable Weight and reconciliation commentary. The reported weights (Comparable 1 at 50%, Comparable 2 at 30%, Comparable 3 at 20%) reflect the appraiser's analysis. The commentary sentence stating equal consideration was carried over in error and has been replaced with:<br><br>"Comparable 1 received the most weight (50%) as the closest, most recent and most similar sale. Comparable 2 received 30% and Comparable 3 received 20% because they required larger adjustments."<br><br><strong class="t-entry" style="font-weight:bold;color:#1B3B8C;">[APPRAISER: edit this sentence so it states your actual reasoning.]</strong><br><br>2. Levels in Unit. Corrected to 3, so it matches the three rows in Level and Room Detail (Basement, Level 1, Level 2).<br><br>3. Area terminology. References to "GLA" in the commentary have been replaced with "finished area above grade," consistent with the Area Breakdown.<br><br>4. Inground pool. Moved from the added row in General Information to the Property Amenities section as a Water Feature. The adjustment amount is unchanged.<br><br>These were reporting corrections. The opinion of value did not change.</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- BEFORE YOU SEND -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td colspan="2" class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">Before you send</td>
+</tr>
+<tr>
+<td valign="top" width="44" style="width:44px;padding:14px 0 0 12px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="b-rule" width="16" height="16" style="width:16px;height:16px;border:1px solid #111111;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>
+</td>
+<td class="t-ink" valign="top" style="padding:12px 12px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">Read every line.</td>
+</tr>
+<tr>
+<td valign="top" width="44" style="width:44px;padding:14px 0 0 12px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="b-rule" width="16" height="16" style="width:16px;height:16px;border:1px solid #111111;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>
+</td>
+<td class="t-ink" valign="top" style="padding:12px 12px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">Fill or delete each <strong class="t-entry" style="font-family:'Courier New',Courier,monospace;color:#1B3B8C;">[APPRAISER]</strong> flag.</td>
+</tr>
+<tr>
+<td valign="top" width="44" style="width:44px;padding:14px 0 14px 12px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="b-rule" width="16" height="16" style="width:16px;height:16px;border:1px solid #111111;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>
+</td>
+<td class="t-ink" valign="top" style="padding:12px 12px 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">Confirm the closing line states your own conclusion.</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- FREE DRAFT ONLY: delete for members -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-top:1px solid #111111;">
+<tr>
+<td class="t-ink" style="padding:20px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+<p style="margin:0 0 16px 0;">If this saved you time, founding membership is $29 a month, cancel any time. The founding price is kept for as long as you stay a member.</p>
+<table role="presentation" class="full" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px 0;">
+<tr>
+<td class="btn" bgcolor="#111111" align="center" height="48" style="height:48px;background-color:#111111;border:2px solid #111111;">
+<a class="btn-a" href="{{STRIPE_PAYMENT_LINK}}" style="display:block;padding:14px 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#FFFFFF;text-decoration:none;">Become a founding member</a>
+</td>
+</tr>
+</table>
+<p class="t-ink2" style="margin:0 0 16px 0;font-size:14px;line-height:21px;color:#4B4B47;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">Or paste this link: <a class="t-entry" href="{{STRIPE_PAYMENT_LINK}}" style="color:#1B3B8C;text-decoration:underline;">{{STRIPE_PAYMENT_LINK}}</a></p>
+<p style="margin:0;">If it missed, one line on what was wrong would help a lot. Just reply to this email.</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- /FREE DRAFT ONLY -->
+
+<!-- SIGN-OFF NOTE -->
+<tr>
+<td class="px t-ink2" style="padding:24px 24px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#4B4B47;">
+{{REDACTION_NOTE}}
+<p style="margin:0 0 8px 0;">Drafted with Claude, an AI model from Anthropic, and checked line by line by {{FOUNDER_NAME}} before sending.</p>
+<p style="margin:0;">This request and draft will be deleted on {{DELETE_ON}}, unless you ask to keep the reply in your library. Neither is used to train any AI model, shared or sold, and Stip never contacts your clients.</p>
+</td>
+</tr>
+
+<!-- FORM FOOTER LINE -->
+<tr>
+<td class="b-rule" style="border-top:1px solid #111111;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="px t-ink2" style="padding:10px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:17px;letter-spacing:0.4px;color:#4B4B47;">Stip Form ST-1 &middot; October 2026</td>
+<td class="px t-ink2" align="right" style="padding:10px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:17px;letter-spacing:0.4px;color:#4B4B47;text-align:right;">Page 1 of 1</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!-- /SHEET -->
+
+<!-- LEGAL FOOTER -->
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr>
+<td class="px t-ink2" style="padding:16px 24px 8px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#4B4B47;">
+<p style="margin:0 0 8px 0;">Stip &middot; {{BUSINESS_ADDRESS}} &middot; <a class="t-entry" href="mailto:{{REPLY_EMAIL}}" style="color:#1B3B8C;text-decoration:underline;">{{REPLY_EMAIL}}</a></p>
+<p style="margin:0 0 8px 0;">You got this email because you sent Stip a revision request. Members can cancel by replying "cancel" or at <a class="t-entry" href="{{BILLING_PORTAL_LINK}}" style="color:#1B3B8C;text-decoration:underline;">the billing page</a>.</p>
+<p style="margin:0;">Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC.</p>
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+</body>
+</html>

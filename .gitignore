@@ -8,3 +8,9 @@ node_modules/
 *.swp
 *.log
 !.env.example
+# api/
+.venv/
+__pycache__/
+.pytest_cache/
+api/outbox/
+api/*.db

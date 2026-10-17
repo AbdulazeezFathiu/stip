@@ -1,0 +1,22 @@
+{
+  "id": "{{EVT}}",
+  "object": "event",
+  "api_version": "2026-09-30.endive",
+  "type": "checkout.session.completed",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "cs_test_stip_api_checkout",
+      "object": "checkout.session",
+      "mode": "subscription",
+      "status": "complete",
+      "payment_status": "paid",
+      "client_reference_id": "stip_{{ACCOUNT_ID}}",
+      "customer": "{{CUSTOMER}}",
+      "customer_details": {"email": "{{EMAIL}}", "name": "Dana Appraiser"},
+      "subscription": "{{SUB}}",
+      "payment_link": null,
+      "metadata": {"product": "stip", "account_id": "{{ACCOUNT_ID}}"}
+    }
+  }
+}

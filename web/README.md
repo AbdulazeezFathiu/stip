@@ -29,7 +29,10 @@ Other scripts:
 | `app/page.tsx` | Landing page (`/`), sections in the order DESIGN.md section 4 gives. Privacy and Terms are sections on it (`/#privacy`, `/#terms`), as in the HTML. |
 | `app/samples/` | The five samples (`/samples`). The sample content is data in `samples.tsx`. |
 | `app/not-found.tsx` | 404 page, in the form style. |
-| `app/(app)/` | Reserved for the future product app. Empty for now. |
+| `app/(app)/` | The product app: `/login` (magic link), `/dashboard` (desk, paste form, requests), `/dashboard/request?ref=`, `/library`, `/settings`, and the admin review queue `/admin` and `/admin/request?ref=`. Static shells; data loads in the browser from `/api`. DESIGN.md section 11. |
+| `components/app/` | AppSheet and nav, the draft grid, app styles. |
+| `lib/app-api.ts` | Browser client for the backend (`/api/*`, rewritten to the host's `/stip/*`). |
+| `scripts/app-e2e.mjs` | Drives the app in a browser against a running API: sign-in, paste, redaction shown, review, the value check blocking an edit, approval, library; axe, overflow and console checks, light and dark, 390 and 1440 px. |
 | `app/globals.css` | Design tokens (light, dark via `prefers-color-scheme`, and `data-theme` overrides), base styles and the shared type roles. |
 | `components/` | Sheet (header, nav, footers), Section with margin label, Button, Box and the hatched ValueBox, ConditionGrid, GroupTag, Checks, IntakeForm. Each has a CSS Module. |
 | `components/IntakeForm.tsx` | The free-draft form, the only client component. |
@@ -51,7 +54,8 @@ All are read at build time. A missing or malformed value shows a visible
 | `NEXT_PUBLIC_STRIPE_PAYMENT_LINK` | `{{STRIPE_PAYMENT_LINK}}` | yes | $29/month Payment Link, must start with `https://`. |
 | `BUSINESS_ADDRESS` | `{{BUSINESS_ADDRESS}}` | no | Postal address for the legal footer. |
 | `SITE_URL` | `{{SITE_URL}}` | no | `https://stiphq.com`, used for `og:url`. |
-| `NEXT_PUBLIC_INTAKE_ENDPOINT` | `{{INTAKE_ENDPOINT}}` | yes (form) | Leave empty to keep mailto. |
+| `NEXT_PUBLIC_INTAKE_ENDPOINT` | `{{INTAKE_ENDPOINT}}` | yes (form) | Leave empty to keep mailto. `https://stiphq.com/api/intake/form` sends the form into the backend pipeline. |
+| `STIP_API_ORIGIN` | (new) | no | The backend host's origin. `/api/*` here is rewritten to `<origin>/stip/*`. See `../api/README.md`. |
 
 ### The intake form
 
@@ -107,3 +111,14 @@ node scripts/intake-e2e.mjs
 ```
 
 Run `npx playwright install chromium-headless-shell` once first.
+
+## Checking the product app
+
+```bash
+# terminal 1: the API, offline (see ../api/README.md)
+cd ../api && STIP_SITE_URL=http://127.0.0.1:3000 STIP_ADMIN_EMAILS=subomi@example.com uv run uvicorn app:app --port 8000
+# terminal 2: the site, pointed at it
+STIP_API_ORIGIN=http://127.0.0.1:8000 npm run build && npx next start -p 3000
+# terminal 3
+BASE=http://127.0.0.1:3000 OUTBOX=../api/outbox node scripts/app-e2e.mjs
+```

@@ -1,0 +1,21 @@
+{
+  "id": "{{EVT}}",
+  "object": "event",
+  "api_version": "2026-09-30.endive",
+  "type": "invoice.payment_failed",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "in_test_failed",
+      "object": "invoice",
+      "customer": "{{CUSTOMER}}",
+      "status": "open",
+      "attempt_count": 1,
+      "parent": {
+        "type": "subscription_details",
+        "subscription_details": {"subscription": "{{SUB}}", "metadata": {{METADATA}}}
+      },
+      "lines": {"object": "list", "data": [{"id": "il_1", "pricing": {"price_details": {"price": "{{PRICE}}"}}}]}
+    }
+  }
+}

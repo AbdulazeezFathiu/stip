@@ -138,3 +138,15 @@ Checked with headless Chromium (Playwright) at 390 px and 1440 px, light and dar
 - the intake form blocks an empty request and an unticked redaction box, moves focus to the first problem, flags a likely subject address and loan number, and composes the email text.
 
 The emails were rendered at 390 px and 680 px, light and dark, with no overflow and no text under 12 px.
+
+## 9. The backend (added 17 Oct 2026)
+
+The working product now exists: `api/` (Python, mounted into the shared backend host under `/stip`) and the signed-in app in `web/app/(app)/`. Full run, deploy and settings guide: `api/README.md`. In short, on top of section 5, Subomi provides:
+
+- **Postmark:** an account, a server with an inbound stream and an outbound stream, MX for `in.stiphq.com` to Postmark, a forward from `drafts@stiphq.com` to `drafts@in.stiphq.com`, sender DNS (SPF, DKIM, Return-Path), and short message retention.
+- **Anthropic API key** (`ANTHROPIC_API_KEY`, shared host).
+- **Stripe:** a restricted secret key, the webhook endpoint `https://<host>/stip/stripe/webhook` and its signing secret, the customer portal. Price `price_1URLprItIqiu5PpOewXljkED` and the payment link already exist.
+- **Hosting:** the shared Render service, database and cron job (separate step), and `STIP_API_ORIGIN` on Vercel.
+- **Time:** the review queue is a person checking every draft. Same-day drafts for requests in by 2 pm US Central need someone at `/admin` each business afternoon.
+
+With the backend live, the site's free-draft form can post into the pipeline: set `NEXT_PUBLIC_INTAKE_ENDPOINT=https://stiphq.com/api/intake/form` (section 2). Two lines of site copy are now behind the product (the FAQ "Is there an app or a login? Not yet." and redaction listed as "coming"); see `api/README.md`, "Gaps".

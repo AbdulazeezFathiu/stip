@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+SUBJECT: set per notice (see DESIGN.md 8.1). Examples: "Your Stip sign-in link", "Got it: ST-1042, due Oct 21, 2026, 5:00 pm CT"
+
+PLACEHOLDERS
+{{TITLE}}                The notice heading, also the label strip text (e.g. "Request received")
+{{PREHEADER}}            One hidden line stating the purpose
+{{BODY_HTML}}            One or more <p> paragraphs, already escaped (filled by the API)
+{{FACTS_BLOCK}}          Optional key/value rows (Request, Due back, ...); empty string when unused
+{{BUTTON_BLOCK}}         Optional single primary button plus the "Or paste this link" line; empty string when unused
+{{FOOTER_REASON}}        Why they got this email, one sentence
+{{BUSINESS_ADDRESS}}     Postal address of the business, one line
+{{REPLY_EMAIL}}          Stip's request and reply address on stiphq.com
+
+TEMPLATE NOTES
+- Used for the short transactional notices the API sends: sign-in link, request received,
+  draft delayed, payment needed for a further request. Drafts use draft-ready.html; new members get welcome.html.
+- No images, no tracking pixels, no tracked links.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{TITLE}}</title>
+<style>
+:root { color-scheme: light dark; supported-color-schemes: light dark; }
+body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+@media screen and (max-width: 600px) {
+  .outer { padding: 0 !important; }
+  .sheet { border-left: 0 !important; border-right: 0 !important; }
+  .px { padding-left: 16px !important; padding-right: 16px !important; }
+  .full { width: 100% !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .bg-desk { background-color: #0B0B0A !important; }
+  .bg-paper { background-color: #161615 !important; }
+  .bg-tint { background-color: #1F1F1D !important; }
+  .t-ink { color: #EDEDE8 !important; }
+  .t-ink2 { color: #A9A9A3 !important; }
+  .t-entry { color: #A3BBFF !important; }
+  .b-rule { border-color: #E2E2DC !important; }
+  .b-rule2 { border-color: #3B3B38 !important; }
+  .btn { background-color: #EDEDE8 !important; border-color: #EDEDE8 !important; }
+  .btn-a { color: #111111 !important; }
+}
+[data-ogsb] .bg-desk { background-color: #0B0B0A !important; }
+[data-ogsb] .bg-paper { background-color: #161615 !important; }
+[data-ogsb] .bg-tint { background-color: #1F1F1D !important; }
+[data-ogsc] .t-ink { color: #EDEDE8 !important; }
+[data-ogsc] .t-ink2 { color: #A9A9A3 !important; }
+[data-ogsc] .t-entry { color: #A3BBFF !important; }
+[data-ogsb] .btn { background-color: #EDEDE8 !important; }
+[data-ogsc] .btn-a { color: #111111 !important; }
+</style>
+</head>
+<body class="bg-desk" bgcolor="#F2F2EE" style="margin:0;padding:0;background-color:#F2F2EE;">
+
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{{PREHEADER}}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+<table role="presentation" class="bg-desk" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F2F2EE" style="width:100%;background-color:#F2F2EE;">
+<tr>
+<td class="outer" align="center" valign="top" style="padding:24px 12px;">
+
+<!-- SHEET -->
+<table role="presentation" class="sheet bg-paper b-rule" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background-color:#FFFFFF;border:1px solid #111111;">
+
+<!-- HEADER -->
+<tr>
+<td class="b-rule" style="border-bottom:2px solid #111111;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="px t-ink b-rule" valign="middle" width="96" style="width:96px;padding:16px 16px 16px 24px;border-right:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:26px;font-weight:bold;letter-spacing:3px;color:#111111;">STIP</td>
+<td class="t-ink2" valign="middle" style="padding:16px 16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Revision response desk</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- NOTICE BOX -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td colspan="2" class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">{{TITLE}}</td>
+</tr>
+{{FACTS_BLOCK}}
+<tr>
+<td colspan="2" class="t-ink" style="padding:16px 12px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+{{BODY_HTML}}
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+{{BUTTON_BLOCK}}
+
+<tr><td style="height:24px;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+
+<!-- FORM FOOTER LINE -->
+<tr>
+<td class="b-rule" style="border-top:1px solid #111111;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="px t-ink2" style="padding:10px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:17px;letter-spacing:0.4px;color:#4B4B47;">Stip Form ST-1 &middot; October 2026</td>
+<td class="px t-ink2" align="right" style="padding:10px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:17px;letter-spacing:0.4px;color:#4B4B47;text-align:right;">Page 1 of 1</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!-- /SHEET -->
+
+<!-- LEGAL FOOTER -->
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr>
+<td class="px t-ink2" style="padding:16px 24px 8px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#4B4B47;">
+<p style="margin:0 0 8px 0;">Stip &middot; {{BUSINESS_ADDRESS}} &middot; <a class="t-entry" href="mailto:{{REPLY_EMAIL}}" style="color:#1B3B8C;text-decoration:underline;">{{REPLY_EMAIL}}</a></p>
+<p style="margin:0 0 8px 0;">{{FOOTER_REASON}}</p>
+<p style="margin:0;">Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC.</p>
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+</body>
+</html>

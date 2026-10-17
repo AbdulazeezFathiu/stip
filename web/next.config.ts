@@ -50,6 +50,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  /* The product app talks to the shared backend host through this site's own origin: /api/* here is
+     /stip/* there. Same origin keeps the session cookie first-party and the CSP connect-src at 'self'.
+     STIP_API_ORIGIN is the host's origin, e.g. https://api.example.com (no trailing slash). */
+  async rewrites() {
+    const origin = (process.env.STIP_API_ORIGIN ?? "").trim().replace(/\/+$/, "");
+    if (!/^https?:\/\//.test(origin)) return [];
+    return [{ source: "/api/:path*", destination: `${origin}/stip/:path*` }];
+  },
   /* The HTML site used cleanUrls; old links to the .html files keep working. */
   async redirects() {
     return [

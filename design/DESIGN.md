@@ -333,3 +333,42 @@ These make it Stip. Keep all of them.
 | Keep corners square and lines 1 or 2 px | Round corners, add shadows or cards |
 | Name the one person behind it | Invent a team, logos or testimonials |
 | Test at 390 px and 1440 px, light and dark | Ship after checking one theme |
+
+---
+
+## 11. The product app (added 17 Oct 2026)
+
+The signed-in desk under `web/app/(app)/` follows every rule above. What is specific to it:
+
+### 11.1 Sheet and form numbers
+
+- Same sheet, header, rules and legal footer as the site (`components/app/AppSheet.tsx`). The form line names the page ("Revision response desk · your desk"). The File # cell holds the appraiser's forwarding name (e.g. `dana-7k2`), typed blue.
+- Nav: Desk, Library, Settings, Review queue (admin only), a secondary "Sign out" button, and one primary "New request" at the right end. On phones the nav stays visible and wraps; it is the only way between pages.
+- Footer form numbers: `Stip Form ST-2` for the appraiser's pages (Desk, Request, Library, Settings, Sign in), `Stip Form ST-3` for the admin review pages. "Page 1 of 1" as on the site.
+- App pages are `noindex`.
+
+### 11.2 Pages
+
+| Page | Sections (margin labels) |
+|---|---|
+| `/login` | Sign in: one email field, "Email me a sign-in link". The emailed link opens `/login?token=...`, which signs in (the page posts the token, so link scanners can't use it up). |
+| `/dashboard` | Your desk (forwarding address, membership box, the hatched Reconciliation box with the redaction sentence beside it); New request (the paste form: request 10 rows, notes 5 rows, form radios, due field, "Send for drafting"); Requests (ruled table). |
+| `/dashboard/request?ref=` | Request (status strip, Copy the reply, Save reply to library, Delete now); Removed (what was removed before drafting: kind, token, original); Reply (the condition grid with the hatched value row and the blank signature strip, only after a person approved and sent it); As sent in. After deletion, one "The text is gone." section. |
+| `/library` | Library (saved replies, each opens in a `details`), Add a reply (paste form), Past requests. |
+| `/settings` | Settings (first name, standing notes), Account (plan, billing, sign out everywhere). |
+| `/admin` | Review queue (cutoff strip, open count, oldest age, overdue/blocked/failed counts, the queue table), Alerts, This week, Accounts, Activity. |
+| `/admin/request?ref=` | Review (meta strip, value-check result, actions), Edit (opening, one bordered block per item, closing), Preview (the grid as the appraiser will receive it), Source (what the model saw, with the token table), Close. |
+
+### 11.3 New components
+
+- **Ruled table** (`App.module.css .table`): the comparables grid as a table. Header row on `tint` in `type.label`, `rule2` hairlines, tabular figures. On phones it scrolls sideways inside a focusable, labelled region.
+- **Strip**: a row of labelled cells, like the grid's meta row. Values in typed blue; counts in `type.price` proportions at 28 px.
+- **Status tag**: words in a 1 px box, like the group tags. Dashed border for "not final" (In review, Due in ...), solid for done, `ink` fill for the states that need Subomi now (Blocked: value, Draft failed, Overdue). Never colour.
+- **Hatched banner**: the blocked state. A hatched frame with a `paper` box on it, headed "Blocked by the value check", listing each finding (where, rule, the excerpt). Wherever value is at stake, the hatch appears; this is principle 2 applied to the review.
+- **Notice**: as the form's notice (2 px `ink` left rule on `tint`). Errors start "Check:".
+
+### 11.4 Notice email (`email/notice.html`)
+
+For the short transactional emails the API sends: sign-in link, request received, draft delayed, free draft used, payment failed, nothing to draft, a closed request. Same shell as `draft-ready.html` (header, form footer line, legal footer). One labelled box: the title on `tint`, optional key/value rows (Request, Received, Due back) in typed blue, then plain paragraphs. At most one primary button, always followed by "Or paste this link". Subjects say what is inside ("Got it: ST-1042, due Oct 21, 2026, 5:00 pm CT").
+
+`draft-ready.html` gained one slot, `{{REDACTION_NOTE}}`, in the sign-off: "Before drafting, Stip removed 1 subject address and 1 loan or file number from what the AI model saw. They are restored in the reply above."

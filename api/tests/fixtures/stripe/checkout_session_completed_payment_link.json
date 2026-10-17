@@ -1,0 +1,23 @@
+{
+  "id": "{{EVT}}",
+  "object": "event",
+  "api_version": "2026-09-30.endive",
+  "type": "checkout.session.completed",
+  "livemode": false,
+  "data": {
+    "object": {
+      "id": "cs_test_stip_payment_link",
+      "object": "checkout.session",
+      "mode": "subscription",
+      "status": "complete",
+      "payment_status": "paid",
+      "client_reference_id": null,
+      "customer": "{{CUSTOMER}}",
+      "customer_email": null,
+      "customer_details": {"email": "{{EMAIL}}", "name": "Pat Buyer"},
+      "subscription": "{{SUB}}",
+      "payment_link": "{{PLINK}}",
+      "metadata": {{METADATA}}
+    }
+  }
+}

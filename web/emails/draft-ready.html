@@ -18,6 +18,7 @@ PLACEHOLDERS
 {{BILLING_PORTAL_LINK}}  Stripe customer portal link where members cancel
 {{BUSINESS_ADDRESS}}     Postal address of the business, one line
 {{REPLY_EMAIL}}          Stip's request and reply address on stiphq.com (e.g. drafts@stiphq.com)
+{{REDACTION_NOTE}}        A <p> saying what was removed before drafting and restored above, or empty (filled by the API)
 
 TEMPLATE NOTES
 - The draft content below is the filled example from demo/05-uad36-field-question.md (an invented request).
@@ -302,6 +303,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 <!-- SIGN-OFF NOTE -->
 <tr>
 <td class="px t-ink2" style="padding:24px 24px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#4B4B47;">
+{{REDACTION_NOTE}}
 <p style="margin:0 0 8px 0;">Drafted with Claude, an AI model from Anthropic, and checked line by line by {{FOUNDER_NAME}} before sending.</p>
 <p style="margin:0;">This request and draft will be deleted on {{DELETE_ON}}, unless you ask to keep the reply in your library. Neither is used to train any AI model, shared or sold, and Stip never contacts your clients.</p>
 </td>
