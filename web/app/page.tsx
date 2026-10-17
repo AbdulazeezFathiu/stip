@@ -598,9 +598,11 @@ export default function Home() {
           <div>
             <dt>Is there an app or a login?</dt>
             <dd>
-              Not yet. Today you send requests by email or with the form on this page, and the draft comes back by
-              email. A self-serve tool where you paste a request and get a draft in a few minutes is coming. Founding
-              members get it at the same $29.
+              Yes. Sign in at <a href="/login">stiphq.com/login</a> with your email: we send you a one-time link, so
+              there&apos;s no password. Your desk gives you your own forwarding address, lets you paste a request, and
+              shows each one with its due time and what was removed before drafting. Your library keeps the replies
+              you choose to save. A person still reads every draft before it comes back to you by email. A self-serve
+              tool that gets you a draft in a few minutes is coming, and founding members get it at the same $29.
             </dd>
           </div>
           <div>
@@ -649,9 +651,17 @@ export default function Home() {
         </h2>
         <div className={s.cols}>
           <div>
-            <h3 className="t-h3">Drafts today (email and this page&apos;s form)</h3>
+            <h3 className="t-h3">Drafts today (email, this page&apos;s form and your desk)</h3>
             <ul className={s.plist}>
-              <li>Please remove borrower names, subject addresses and loan numbers before sending.</li>
+              <li>
+                Every request is redacted for common identifiers before drafting: the subject address, loan, order and
+                file numbers, and borrower names. You&apos;ll see what was removed on the request and in your emails,
+                and they&apos;re put back in the draft you receive.
+              </li>
+              <li>
+                Redaction can miss a name that isn&apos;t labelled, so please still remove borrower names, subject
+                addresses and loan numbers before sending.
+              </li>
               {useEndpoint ? (
                 <li>
                   The form on this page sends your request to Stip over an encrypted connection. Nothing else on the
@@ -679,12 +689,9 @@ export default function Home() {
             <h3 className="t-h3">The self-serve tool (coming)</h3>
             <ul className={s.plist}>
               <li>
-                Pasted text and uploaded files will be redacted for common identifiers before drafting, and you&apos;ll
-                see what was removed.
-              </li>
-              <li>
-                Uploaded report files will be deleted automatically after 7 days. Your reply library keeps only the
-                reply text you choose to save, and you can delete it at any time.
+                Uploaded report files will be redacted the same way before drafting, and deleted automatically after 7
+                days. Your reply library keeps only the reply text you choose to save, and you can delete it at any
+                time.
               </li>
               <li>Your data won&apos;t be used to train any AI model, ours or anyone else&apos;s.</li>
               <li>Data will be encrypted in transit and at rest.</li>
