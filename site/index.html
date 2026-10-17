@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stip: revision request replies for appraisers</title>
+<meta name="description" content="Send an AMC or lender revision request with a few notes and get a drafted reply the same business day, in your words. Stip never touches your value. First draft free, then $29 a month.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Stip: revision request replies for appraisers">
+<meta property="og:description" content="Send a revision request, get a drafted reply the same business day. It never touches your value. First draft free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE_URL}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cpattern id='h' width='4' height='4' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Crect width='1.4' height='4' fill='%23111'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='1' y='1' width='30' height='30' fill='%23fff' stroke='%23111' stroke-width='2'/%3E%3Crect x='2' y='17' width='28' height='13' fill='url(%23h)'/%3E%3Cline x1='1' y1='17' x2='31' y2='17' stroke='%23111' stroke-width='2'/%3E%3Ctext x='16' y='14' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='12' text-anchor='middle' fill='%23111'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens: design/DESIGN.md section 3. No raw values outside these blocks. */
+:root{
+  color-scheme:light;
+  --desk:#ECECE6; --paper:#FFFFFF; --tint:#F2F2EE; --ink:#111111; --ink2:#4B4B47;
+  --rule:#111111; --rule2:#C6C6C0; --entry:#1B3B8C;
+  --f-form:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-typed:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"Courier New",monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem; --s9:6rem;
+  --margin-col:44px; --gut:16px;
+  --hatch:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 7px);
+  --hatch-sm:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 4px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --desk:#0B0B0A; --paper:#161615; --tint:#1F1F1D; --ink:#EDEDE8; --ink2:#A9A9A3;
+    --rule:#E2E2DC; --rule2:#3B3B38; --entry:#A3BBFF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --desk:#0B0B0A; --paper:#161615; --tint:#1F1F1D; --ink:#EDEDE8; --ink2:#A9A9A3;
+  --rule:#E2E2DC; --rule2:#3B3B38; --entry:#A3BBFF;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-form);font-size:1.0625rem;line-height:1.5882;overflow-wrap:break-word}
+a{color:var(--entry);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--entry);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p,li,dd{text-wrap:pretty}
+p{margin:0 0 var(--s4)}
+p:last-child{margin-bottom:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s3) var(--s4);z-index:10}
+.skip:focus{left:var(--s4);top:var(--s4)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- type ---------- */
+.t-display{font-size:2.625rem;line-height:1;font-weight:800;font-stretch:76%;letter-spacing:-.005em;margin:var(--s2) 0 var(--s5)}
+.t-h2{font-size:1.75rem;line-height:1.07;font-weight:800;font-stretch:80%;margin:0 0 var(--s5)}
+.t-h3{font-size:1.1875rem;line-height:1.26;font-weight:700;font-stretch:85%;margin:0 0 var(--s2)}
+.t-label{font-size:.8125rem;line-height:1.23;font-weight:600;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.t-small{font-size:.9375rem;line-height:1.533;color:var(--ink2)}
+.t-typed{font-family:var(--f-typed);font-size:.875rem;line-height:1.57;color:var(--entry)}
+.lede{max-width:40em;font-size:1.0625rem}
+.measure{max-width:40em}
+
+/* ---------- sheet ---------- */
+.sheet{background:var(--paper);max-width:1200px;margin:0 auto}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;border-bottom:2px solid var(--rule)}
+.mark{display:flex;align-items:center;padding:var(--s3) var(--s4);font-size:1.375rem;line-height:1;font-weight:800;font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-right:1px solid var(--rule)}
+.formline{display:flex;align-items:center;padding:var(--s3) var(--s4)}
+.file{border-left:1px solid var(--rule);padding:var(--s2) var(--s4);min-width:9.5rem;display:flex;flex-direction:column;justify-content:center}
+.file b{font-family:var(--f-typed);font-weight:400;font-size:.9375rem;color:var(--entry)}
+.hd .btn{display:none}
+.nav{display:flex;align-items:center;gap:var(--s1) var(--s5);padding:var(--s2) var(--s4);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:600;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline}
+.nav .sp{flex:1}
+.nav a.btn{color:var(--paper);text-decoration:none}
+
+.sec{display:grid;grid-template-columns:var(--margin-col) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.ml{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--tint);border-left:1px solid var(--rule);font-size:.8125rem;line-height:1;font-weight:700;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:var(--s5) 0;white-space:nowrap;color:var(--ink)}
+.bd{padding:var(--s6) 40px;min-width:0}
+.bd.flush{padding:0}
+.sec.hero{border-bottom-width:2px}
+
+.ft{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--s4);font-size:.8125rem;line-height:1.3;font-weight:500;letter-spacing:.03em;color:var(--ink2)}
+.legal{max-width:1200px;margin:0 auto;padding:var(--s5) var(--gut) var(--s8);font-size:.9375rem;line-height:1.533;color:var(--ink2)}
+.legal p{margin:0 0 var(--s2)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--f-form);font-size:.9375rem;line-height:1.1;font-weight:700;font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0;text-align:center;transition:background-color 120ms,border-color 120ms}
+.btn:hover{background:var(--entry);border-color:var(--entry);color:var(--paper);text-decoration:none}
+.btn.sec2{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.sec2:hover{background:var(--tint);color:var(--ink);border-color:var(--rule)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:.8125rem}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--s2)}
+
+/* ---------- boxes ---------- */
+.box{border:1px solid var(--rule);background:var(--paper);margin:0 0 var(--s4)}
+.box>.t-label{display:block;padding:var(--s2) var(--s3);background:var(--tint);border-bottom:1px solid var(--rule);color:var(--ink)}
+.entry{display:grid;grid-template-columns:6rem minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.entry:last-child{border-bottom:0}
+.entry>*{padding:var(--s2) var(--s3)}
+.entry .t-label{border-right:1px solid var(--rule2);display:flex;align-items:flex-start}
+.flag{font-family:var(--f-typed);color:var(--entry);border-bottom:1px solid var(--entry);font-weight:500}
+
+/* the hatched value box: DESIGN.md 5.6 */
+.recon .vrow{display:grid;grid-template-columns:minmax(0,1fr) 34%;border-bottom:1px solid var(--rule2)}
+.recon .vrow span{padding:var(--s2) var(--s3);font-size:.9375rem;line-height:1.4}
+.recon .vrow i{background:var(--hatch);border-left:1px solid var(--rule)}
+.recon .only{padding:var(--s3);font-size:.8125rem;line-height:1.4;font-weight:700;font-stretch:90%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.bound{border:1px solid var(--rule);padding:var(--s3) var(--s4);font-size:.9375rem;line-height:1.533}
+
+/* ---------- hero ---------- */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:var(--s6)}
+.fine{margin-top:var(--s4);font-size:.9375rem;color:var(--ink2)}
+.sample-tag{font-family:var(--f-typed);font-size:.8125rem;color:var(--ink2);text-transform:none;letter-spacing:0;font-weight:400}
+
+/* ---------- dated table ---------- */
+.dates{border:1px solid var(--rule);margin:0 0 var(--s5)}
+.dates>div{display:grid;grid-template-columns:11rem minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.dates>div:last-child{border-bottom:0}
+.dates dt{padding:var(--s3) var(--s4);background:var(--tint);border-right:1px solid var(--rule);font-weight:700;font-stretch:85%;font-variant-numeric:tabular-nums}
+.dates dd{margin:0;padding:var(--s3) var(--s4)}
+.src{font-size:.9375rem;line-height:1.533;color:var(--ink2);margin-top:var(--s5)}
+.src a{color:var(--ink2)}
+
+/* ---------- quotes ---------- */
+.quotes{display:grid;grid-template-columns:1fr;gap:var(--s4);margin:0}
+.q{margin:0;border:1px solid var(--rule2);border-left:3px solid var(--ink);padding:var(--s4) var(--s4) var(--s3)}
+.q p{margin:0 0 var(--s2)}
+.q cite{display:block;font-style:normal;font-size:.9375rem;line-height:1.45;color:var(--ink2)}
+.q cite a{color:var(--ink2)}
+
+/* ---------- grids of cells ---------- */
+.cells{display:grid;grid-template-columns:1fr;border:1px solid var(--rule)}
+.cells>div{padding:var(--s4);border-top:1px solid var(--rule2);min-width:0}
+.cells>div:first-child{border-top:0}
+.cells .t-label{display:block;margin-bottom:var(--s2)}
+.cells p{font-size:.9375rem;line-height:1.533;margin:var(--s2) 0 0}
+.cells .hv{background:var(--hatch)}
+.cells .hv .pad{background:var(--paper);border:1px solid var(--rule);padding:var(--s3)}
+.gtag{display:inline-block;border:1px solid var(--rule);padding:6px 8px;font-size:.8125rem;line-height:1.1;font-weight:700;font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper);white-space:nowrap}
+.gtag.v{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ai-note{margin-top:var(--s5);border:1px solid var(--rule);padding:var(--s4);display:grid;grid-template-columns:1fr;gap:var(--s2)}
+.ai-note p{margin:0}
+
+/* ---------- condition grid: DESIGN.md 5.5 ---------- */
+.meta{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.meta>div{padding:var(--s2) var(--s3);border-left:1px solid var(--rule2);border-top:1px solid var(--rule2);min-width:0}
+.meta>div:nth-child(odd){border-left:0}
+.meta>div:nth-child(-n+2){border-top:0}
+.meta-top{border-top:1px solid var(--rule)}
+.meta b{display:block;font-family:var(--f-typed);font-weight:400;font-size:.875rem;line-height:1.45;color:var(--entry)}
+.cg-note{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.533;color:var(--ink2);background:var(--tint)}
+.cg-row{display:grid;grid-template-columns:40px minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.cg-row>div{padding:var(--s3);min-width:0}
+.cg-row>.n{grid-row:span 3;font-size:1.1875rem;font-weight:700;font-stretch:85%;text-align:center;border-right:1px solid var(--rule2)}
+.cg-row>.c{font-family:var(--f-typed);font-size:.875rem;line-height:1.57;color:var(--ink)}
+.cg-row>.g{padding-top:0}
+.cg-row>.r{grid-column:2;border-top:1px dashed var(--rule2);font-size:.9375rem;line-height:1.533}
+.cg-row>.r blockquote{margin:var(--s2) 0;padding-left:var(--s3);border-left:2px solid var(--rule2)}
+.cg-head{display:none}
+.cg-close{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule);font-size:.9375rem}
+.cg-close .t-label{display:block;margin-bottom:var(--s1)}
+.cg-value{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.cg-value>.lab{padding:var(--s3) var(--s4);font-size:.9375rem}
+.cg-value>.hz{background:var(--hatch);border-top:1px solid var(--rule);padding:var(--s3)}
+.cg-value>.hz span{display:inline-block;background:var(--paper);border:1px solid var(--rule);padding:6px 10px;font-size:.8125rem;line-height:1.4;font-weight:700;font-stretch:90%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.cg-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--tint);border-bottom:1px solid var(--rule)}
+.cg-sum>div{padding:var(--s2) var(--s3);border-left:1px solid var(--rule2);border-top:1px solid var(--rule2)}
+.cg-sum>div:nth-child(3n+1){border-left:0}
+.cg-sum>div:nth-child(-n+3){border-top:0}
+.cg-sum b{display:block;font-size:1.25rem;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0;margin-top:2px}
+.cg-sig{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule)}
+.cg-sig>div{padding:var(--s2) var(--s3) var(--s6);border-top:1px solid var(--rule2)}
+.cg-sig>div:first-child{border-top:0}
+.inset{padding:var(--s6) 40px}
+
+/* ---------- checklists ---------- */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.checks li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start}
+.cb{width:14px;height:14px;border:1px solid var(--rule);margin-top:.35em;font:500 11px/12px var(--f-typed);text-align:center;font-style:normal;color:var(--entry)}
+.cb.h{background:var(--hatch-sm)}
+.two{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.two>div{border:1px solid var(--rule);padding:var(--s4)}
+.two .t-label{display:block;margin-bottom:var(--s3);color:var(--ink)}
+.reg{margin:var(--s5) 0 0}
+.sub{margin:var(--s6) 0 var(--s3)}
+
+/* ---------- intake form: DESIGN.md 5.9 ---------- */
+.intake{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.fieldset{border:1px solid var(--rule);margin:0;padding:0;min-width:0}
+.fld{padding:var(--s4);border-bottom:1px solid var(--rule2)}
+.fld:last-child{border-bottom:0}
+.fld>label,.fld>.legend{display:block;font-size:.8125rem;line-height:1.23;font-weight:600;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 0 var(--s1);padding:0}
+.req{font-weight:700;color:var(--ink2)}
+.hint{display:block;font-size:.9375rem;line-height:1.533;color:var(--ink2);margin:0 0 var(--s2)}
+input[type=email],input[type=text],textarea{display:block;width:100%;background:var(--paper);color:var(--entry);border:1px solid var(--rule);border-radius:0;padding:12px 14px;font-family:var(--f-typed);font-size:1rem;line-height:1.5;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:8rem}
+input::placeholder,textarea::placeholder{color:var(--ink2);opacity:1}
+.radios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule)}
+.radios label{display:flex;align-items:center;gap:10px;min-height:48px;padding:var(--s2) var(--s3);border-left:1px solid var(--rule2);cursor:pointer;font-size:.9375rem;line-height:1.3}
+.radios label:first-child{border-left:0}
+.radios input,.tick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:1.0625rem;line-height:1.5;min-height:44px}
+.tick input{margin-top:3px}
+.fld>label.tick{display:flex;font-size:1.0625rem;line-height:1.5;font-weight:400;font-stretch:100%;letter-spacing:0;text-transform:none;margin:0}
+.notice{border-left:2px solid var(--ink);background:var(--tint);padding:var(--s3) var(--s4);margin-top:var(--s3);font-size:.9375rem;line-height:1.533;color:var(--ink)}
+.notice[hidden]{display:none}
+.notice ul{margin:var(--s2) 0;padding-left:1.2em}
+.notice code{font-family:var(--f-typed);font-size:.875rem;color:var(--entry)}
+.err{display:block;margin-top:var(--s2);border-left:2px solid var(--ink);background:var(--tint);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--ink)}
+.err[hidden]{display:none}
+.submit-row{padding:var(--s4);border-top:1px solid var(--rule);display:grid;gap:var(--s3)}
+.after{border:1px solid var(--rule);padding:var(--s4);margin-top:var(--s4)}
+.after[hidden]{display:none}
+.after textarea{min-height:10rem;margin:var(--s3) 0}
+.side .box{margin-bottom:var(--s4)}
+.side ol{margin:0;padding:var(--s3) var(--s4) var(--s3) 2.2em;font-size:.9375rem;line-height:1.533}
+.side ol li{margin-bottom:var(--s2)}
+.side .t-small{padding:var(--s3) var(--s4)}
+
+/* ---------- price ---------- */
+.price{display:grid;grid-template-columns:1fr;border:1px solid var(--rule)}
+.price>div{padding:var(--s5) var(--s4);border-top:1px solid var(--rule2);min-width:0;display:flex;flex-direction:column}
+.price>div:first-child{border-top:0}
+.amt{font-size:3rem;line-height:1;font-weight:800;font-stretch:75%;margin:var(--s2) 0 var(--s4);font-variant-numeric:tabular-nums}
+.amt span{font-size:.9375rem;font-weight:600;font-stretch:100%;color:var(--ink2);margin-left:6px;letter-spacing:.02em}
+.price>div>.t-label{display:block;margin-bottom:var(--s2)}
+.price .checks{margin-bottom:var(--s5);font-size:.9375rem;line-height:1.5}
+.price .btn{margin-top:auto}
+.price .note{font-size:.9375rem;line-height:1.533;color:var(--ink2);margin:0 0 var(--s4)}
+.price .hzbox{margin-top:auto;background:var(--hatch);border:1px solid var(--rule);padding:var(--s3)}
+.price .hzbox span{display:inline-block;background:var(--paper);border:1px solid var(--rule);padding:6px 10px;font-size:.8125rem;font-weight:700;font-stretch:90%;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- FAQ, privacy, terms ---------- */
+.faq{margin:0;border:1px solid var(--rule)}
+.faq>div{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule2)}
+.faq>div:first-child{border-top:0}
+.faq dt{padding:var(--s4) var(--s4) 0;font-size:1.1875rem;line-height:1.26;font-weight:700;font-stretch:85%}
+.faq dd{margin:0;padding:var(--s2) var(--s4) var(--s4)}
+.plist{margin:0 0 var(--s4);padding-left:1.2em}
+.plist li{margin-bottom:var(--s2)}
+.cols{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.cols h3{margin-bottom:var(--s3)}
+
+/* ---------- breakpoints: DESIGN.md 3.4 ---------- */
+@media (max-width:759px){
+  .sheet{border:0}
+  .hd{grid-template-columns:minmax(0,1fr) auto}
+  .formline,.file{display:none}
+  .mark{border-right:0}
+  .hd .btn{display:inline-flex;margin:var(--s2) var(--s4) var(--s2) 0;align-self:center}
+  .nav{display:none}
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .ml{writing-mode:horizontal-tb;transform:none;border-left:0;border-bottom:1px solid var(--rule);text-align:left;padding:var(--s2) var(--gut)}
+  .bd{padding:var(--s5) var(--gut)}
+  .ctas .btn{width:100%}
+  .ft span:first-child{max-width:60%}
+  .dates>div{grid-template-columns:1fr}
+  .dates dt{border-right:0;border-bottom:1px solid var(--rule2)}
+  .radios{grid-template-columns:1fr}
+  .radios label{border-left:0;border-top:1px solid var(--rule2)}
+  .radios label:first-child{border-top:0}
+  .entry{grid-template-columns:5.5rem minmax(0,1fr)}
+  .inset{padding:var(--s5) var(--gut)}
+}
+@media (min-width:760px){
+  body{padding:var(--s5) 24px 0}
+  .sheet{border:2px solid var(--rule)}
+  .legal{padding-left:0;padding-right:0}
+  .t-display{font-size:3.25rem;line-height:1}
+  .t-h2{font-size:2rem;line-height:1.08}
+  .quotes{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .cells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cells.c3>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cells.c3>div:first-child{border-left:0}
+  .cells.c4{grid-template-columns:1fr 1fr}
+  .cells.c4>div{border-left:1px solid var(--rule2)}
+  .cells.c4>div:nth-child(odd){border-left:0}
+  .cells.c4>div:nth-child(2){border-top:0}
+  .meta{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .meta>div{border-top:0;border-left:1px solid var(--rule2)}
+  .meta>div:first-child{border-left:0}
+  .meta>div:nth-child(odd){border-left:1px solid var(--rule2)}
+  .meta>div:first-child{border-left:0}
+  .cg-head{display:grid;grid-template-columns:56px minmax(0,1fr) 12.5rem minmax(0,1.4fr);background:var(--tint);border-bottom:1px solid var(--rule)}
+  .cg-head>div{padding:var(--s2) var(--s3);border-left:1px solid var(--rule2)}
+  .cg-head>div:first-child{border-left:0}
+  .cg-row{grid-template-columns:56px minmax(0,1fr) 12.5rem minmax(0,1.4fr)}
+  .cg-row>div{border-left:1px solid var(--rule2)}
+  .cg-row>.n{grid-row:auto;border-left:0;border-right:0}
+  .cg-row>.g{padding-top:var(--s3)}
+  .cg-row>.r{grid-column:auto;border-top:0}
+  .cg-value{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .cg-value>.hz{border-top:0;border-left:1px solid var(--rule)}
+  .cg-sum{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cg-sum>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cg-sum>div:nth-child(3n+1){border-left:1px solid var(--rule2)}
+  .cg-sum>div:first-child{border-left:0}
+  .cg-sig{grid-template-columns:1.4fr 1fr 1fr}
+  .cg-sig>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cg-sig>div:first-child{border-left:0}
+  .price{grid-template-columns:1fr 1.25fr}
+  .price>div{border-top:0;border-left:1px solid var(--rule2)}
+  .price>div:first-child{border-left:0}
+  .price>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--rule2)}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1100px){
+  body{padding:var(--s6) 40px 0}
+  .t-display{font-size:4rem;line-height:.97}
+  .t-h2{font-size:2.25rem;line-height:1.06}
+  .t-h3{font-size:1.25rem;line-height:1.25}
+  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s7);align-items:start}
+  .cells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cells.c4>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cells.c4>div:first-child{border-left:0}
+  .cells.c4>div:nth-child(odd){border-left:1px solid var(--rule2)}
+  .cells.c4>div:first-child{border-left:0}
+  .intake{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+  .price{grid-template-columns:1fr 1.3fr 1fr}
+  .price>div:nth-child(3){grid-column:auto;border-top:0;border-left:1px solid var(--rule2)}
+  .amt{font-size:3.5rem}
+  .t-typed{font-size:.9375rem;line-height:1.6}
+  .cg-row>.c{font-size:.9375rem;line-height:1.6}
+}
+@media (forced-colors: active){
+  .recon .vrow i,.cells .hv,.cg-value>.hz,.price .hzbox,.cb.h{background:none;border:1px dashed CanvasText}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .nav,.hd .btn,.skip,#draft form{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="sheet">
+  <header class="hd">
+    <a class="mark" href="#top" aria-label="Stip, home">Stip</a>
+    <div class="formline"><span class="t-label">Revision response desk · for US residential appraisers</span></div>
+    <div class="file" aria-hidden="true"><span class="t-label">File #</span><b>yours</b></div>
+    <a class="btn sm" href="#draft">Free draft</a>
+  </header>
+  <nav class="nav" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#sample">Sample</a>
+    <a href="#boundary">Boundary</a>
+    <a href="#price">Price</a>
+    <a href="#faq">FAQ</a>
+    <a href="#privacy">Privacy</a>
+    <span class="sp"></span>
+    <a class="btn sm" href="#draft">Get a free draft</a>
+  </nav>
+
+<main id="main">
+
+  <section class="sec hero" id="top" aria-labelledby="h-top">
+    <div class="ml" aria-hidden="true">The desk</div>
+    <div class="bd">
+      <div class="hero-grid">
+        <div>
+          <p class="t-label">For US residential appraisers · UAD 3.6 and 2.6</p>
+          <h1 class="t-display" id="h-top">Revision requests, answered in your words the same business day.</h1>
+          <p class="lede">Paste or forward the AMC or lender conditions with a few lines of notes. You get back a numbered reply that answers each item, points to the right page of your report, and flags anything that looks like pressure on value. You edit it, sign it and send it.</p>
+          <div class="ctas">
+            <a class="btn" href="#draft">Get a free draft</a>
+            <a class="btn sec2" href="samples.html">See five sample replies</a>
+          </div>
+          <p class="fine">First draft free, no card. Then $29 a month as a founding member, cancel any time.</p>
+        </div>
+        <div>
+          <div class="box">
+            <span class="t-label">Filled by Stip, edited by you <span class="sample-tag">(sample, invented)</span></span>
+            <div class="entry"><span class="t-label">Item 2</span><span class="t-typed">Levels in Unit corrected to 3, so it matches the three rows in Level and Room Detail.</span></div>
+            <div class="entry"><span class="t-label">Item 3</span><span class="t-typed">References to "GLA" replaced with "finished area above grade," consistent with the Area Breakdown.</span></div>
+            <div class="entry"><span class="t-label">Item 1</span><span class="t-typed"><span class="flag">[APPRAISER: edit this sentence so it states your actual reasoning.]</span></span></div>
+          </div>
+          <div class="box recon" role="img" aria-label="Reconciliation box, hatched out. Appraiser only. Never read, suggested or written by Stip.">
+            <span class="t-label" aria-hidden="true">Reconciliation</span>
+            <div class="vrow" aria-hidden="true"><span>Indicated value by sales comparison approach $</span><i></i></div>
+            <div class="vrow" aria-hidden="true"><span>Opinion of market value, as of the effective date $</span><i></i></div>
+            <div class="only" aria-hidden="true">Appraiser only. Never read, suggested or written by Stip.</div>
+          </div>
+          <p class="bound">Stip never forms, suggests, defends or changes an opinion of value. It doesn't pick comps or propose adjustments. A request that reads like value pressure is flagged for you and left undrafted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="uad" aria-labelledby="h-uad">
+    <div class="ml" aria-hidden="true">Why now</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-uad">UAD 3.6 starts November 2. The stips will change with it.</h2>
+      <dl class="dates">
+        <div><dt>Nov 2, 2026</dt><dd>The UAD 3.6 mandate begins. A single, dynamic Uniform Residential Appraisal Report replaces the 1004, 1073, 2055 and the other GSE forms. In the GSEs' words, "The November 2, 2026 mandate is not changing."</dd></div>
+        <div><dt>Until May 19, 2027</dt><dd>Lenders that requested the GSEs' one-time policy exception may keep sending new UAD 2.6 reports. For about six months, some of your clients will want 3.6 and others 2.6.</dd></div>
+        <div><dt>May 20, 2027</dt><dd>UAD 3.6 becomes mandatory for all new submissions. UAD 2.6 is retired on June 28, 2027.</dd></div>
+      </dl>
+      <div class="measure">
+        <p>The new form adds discrete fields where you used to write commentary. Examples include Comparable Weight, an area breakdown that replaces "GLA", and level-by-level room detail. Appraisers widely quote a figure of about 1,600 required or conditionally required fields, against roughly 150 to 200 on the 1004. The GSEs have not published a field count; that figure comes from an AppraisersForum discussion.</p>
+        <p>The GSEs have already published the mistakes their reviewers are seeing in early 3.6 reports: old "canned" commentary that contradicts the new Comparable Weight field, "GLA" wording, room tables that don't match the level count, and pools entered in the wrong row of the grid. Expect these to come back as revision requests. Stip knows the 3.6 terms, so answers to them are short and correct.</p>
+      </div>
+      <p class="src">Sources: Freddie Mac and Fannie Mae, <a href="https://sf.freddiemac.com/docs/pdf/uad-temporary-policy-exception-sept-2026.pdf">Temporary Policy Exception (September 30, 2026)</a>, <a href="https://sf.freddiemac.com/docs/pdf/fact-sheet/uad-redesign-timeline.pdf">UAD redesign timeline</a>, <a href="https://sf.freddiemac.com/docs/pdf/uad-lessons-learned-job-aid.pdf">UAD 3.6 Job Aid: Lessons Learned (June 23, 2026)</a>, <a href="https://sf.freddiemac.com/tools-learning/uniform-mortgage-data-program/uad">Freddie Mac UAD page</a>. Field count: <a href="https://appraisersforum.com/forums/goto/post?id=3596926">AppraisersForum, February 2026</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="problem" aria-labelledby="h-problem">
+    <div class="ml" aria-hidden="true">In their words</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-problem">Revision requests are unpaid time.</h2>
+      <p class="measure">Many repeat what's already in the report, and some come from software or from another appraiser's comps.</p>
+      <div class="quotes">
+        <blockquote class="q">
+          <p>"I got a revision request from NAN asking me to comment why I didn't use certain comps. 3 comps and 3 rental comps. They said that they had ordered two reports and the other appraiser had used different comps."</p>
+          <cite>AppraisingLA123, Certified Residential, California, March 2026, <a href="https://appraisersforum.com/forums/goto/post?id=3599779">AppraisersForum</a></cite>
+        </blockquote>
+        <blockquote class="q">
+          <p>"I just get the 'Our super top secret AVM selected these sales as the best comps. Why didn't you use them?'"</p>
+          <cite>OSU Beavers, Licensed Appraiser, Oregon, March 2026, <a href="https://appraisersforum.com/forums/goto/post?id=3600168">AppraisersForum</a></cite>
+        </blockquote>
+        <blockquote class="q">
+          <p>"Here's what's funny.... after going from 200 entries to 1,600 entries.... you're still going to get stipped and ROV requests"</p>
+          <cite>Surf Cat, Certified Residential, California, February 2026, <a href="https://appraisersforum.com/forums/goto/post?id=3596969">AppraisersForum</a></cite>
+        </blockquote>
+        <blockquote class="q">
+          <p>"they would find some frivelous reason to request a revision such as blurr out the person's shoe in the corner of the photo"</p>
+          <cite>MMing5000, appraiser trainee, California, 2019, <a href="https://appraisersforum.com/forums/goto/post?id=2890097">AppraisersForum</a></cite>
+        </blockquote>
+      </div>
+      <blockquote class="q" style="margin-top:var(--s4)">
+        <p>"Lenders, AMCs, and especially appraisers all want the same thing – fewer revisions. So why are we seeing more than ever?"</p>
+        <cite>Course description, American Society of Appraisers, <a href="https://learn.appraisers.org/products/iac22-rp-reducing-revisions-requests">"Reducing Revisions Requests"</a></cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="h-how">
+    <div class="ml" aria-hidden="true">How it works</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-how">Three steps. You sign the last one.</h2>
+      <div class="cells c3">
+        <div>
+          <span class="t-label">Step 1</span>
+          <h3 class="t-h3">Send the request</h3>
+          <p>Paste it into the <a href="#draft">form below</a> or forward the email to <a href="mailto:{{REPLY_EMAIL}}">{{REPLY_EMAIL}}</a>. Replace the borrower name, subject address and loan number with [borrower], [subject] and [loan]. Add a few lines of notes: what you'd say if you had time to say it well.</p>
+        </div>
+        <div>
+          <span class="t-label">Step 2</span>
+          <h3 class="t-h3">Get a draft the same business day</h3>
+          <p>Requests received by 2 pm US Central, Monday to Friday, come back the same day. Later ones come back by noon the next business day. Every item is answered in the request's own order and numbering.</p>
+        </div>
+        <div>
+          <span class="t-label">Step 3</span>
+          <h3 class="t-h3">Edit, sign, send</h3>
+          <p>Gaps are marked <span class="flag">[APPRAISER: ...]</span> and never guessed. Change anything that doesn't sound like you, then paste it into your addendum. Stip never sends anything to your client.</p>
+        </div>
+      </div>
+
+      <div class="ai-note">
+        <span class="t-label" style="color:var(--ink)">Who writes the draft</span>
+        <p>Each draft is written with Claude, an AI model made by Anthropic, using only your request and your notes. Then {{FOUNDER_NAME}} reads it line by line before it reaches you. We say so up front because you should know, and because you sign what you send.</p>
+      </div>
+
+      <h3 class="t-h3 sub">Every item is sorted before it's drafted</h3>
+      <div class="cells c4">
+        <div><span class="gtag">Answered, p. 9</span><p>Your report already covers it. The reply cites the page.</p></div>
+        <div><span class="gtag">Quick fix</span><p>A typo, a field, a photo label. The reply is a short table of corrections.</p></div>
+        <div><span class="gtag">Needs your input</span><p>Drafted from your notes. Anything missing is flagged for you, never invented.</p></div>
+        <div class="hv"><div class="pad"><span class="gtag v">Appraiser only</span><p>A possible independence concern, such as a target value. Not drafted. Flagged for you, with a pointer to the lender's reconsideration of value process.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sample" aria-labelledby="h-sample">
+    <div class="ml" aria-hidden="true">Sample</div>
+    <div class="bd flush">
+      <div class="inset">
+        <h2 class="t-h2" id="h-sample">A UAD 3.6 revision request, drafted.</h2>
+        <p class="measure">The four conditions below are modeled on issues the GSEs list in their UAD 3.6 Lessons Learned job aid, so they are the kinds of stips to expect from November.</p>
+      </div>
+      <div class="meta meta-top">
+        <div><span class="t-label">Request</span><b>Revision #1</b></div>
+        <div><span class="t-label">Client</span><b>Sample Valuation Services (AMC)</b></div>
+        <div><span class="t-label">Subject</span><b>[subject], Sampleton, TX</b></div>
+        <div><span class="t-label">Loan</span><b>SAMPLE-5005</b></div>
+        <div><span class="t-label">Form</span><b>URAR (UAD 3.6)</b></div>
+      </div>
+      <p class="cg-note">Sample. The request, property, AMC, people and figures are invented. They are not from a real assignment.</p>
+      <div class="cg-head" aria-hidden="true"><div class="t-label">No</div><div class="t-label">Condition, as received</div><div class="t-label">Group</div><div class="t-label">Drafted response, edit before signing</div></div>
+      <div class="cg-row">
+        <div class="n">1</div>
+        <div class="c"><span class="vh">Condition: </span>Sales Comparison Approach: Comparable Weight is reported as Comp 1 50%, Comp 2 30%, Comp 3 20%. The Reconciliation of Sales Comparison Approach commentary states "all comparables were given equal consideration." Please reconcile.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>The reported weights (Comparable 1 at 50%, Comparable 2 at 30%, Comparable 3 at 20%) reflect the appraiser's analysis. The commentary sentence stating equal consideration was carried over in error and has been replaced with:
+          <blockquote>"Comparable 1 received the most weight (50%) as the closest, most recent and most similar sale. Comparable 2 received 30% and Comparable 3 received 20% because they required larger adjustments."</blockquote>
+          <span class="flag">[APPRAISER: edit this sentence so it states your actual reasoning.]</span></div>
+      </div>
+      <div class="cg-row">
+        <div class="n">2</div>
+        <div class="c"><span class="vh">Condition: </span>Unit Interior: Levels in Unit is 2, but Level and Room Detail lists 3 levels (including Basement). Please correct.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>Corrected to 3, so it matches the three rows in Level and Room Detail (Basement, Level 1, Level 2).</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">3</div>
+        <div class="c"><span class="vh">Condition: </span>Commentary refers to "GLA." Please use UAD 3.6 area terminology consistent with the Area Breakdown.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>References to "GLA" in the commentary have been replaced with "finished area above grade," consistent with the Area Breakdown.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">4</div>
+        <div class="c"><span class="vh">Condition: </span>The inground pool was entered in an added "Other" row in the General Information section of the grid. Please report it in Property Amenities as a Water Feature.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>Moved from the added row in General Information to the Property Amenities section as a Water Feature. The adjustment amount is unchanged.</div>
+      </div>
+      <div class="cg-close"><span class="t-label">Closing line, from your notes</span>These were reporting corrections. The opinion of value did not change.</div>
+      <div class="cg-value" role="img" aria-label="Opinion of value: hatched out. Appraiser only. Not read, suggested or written by Stip.">
+        <div class="lab" aria-hidden="true"><span class="t-label">Opinion of value</span><br>Reported from your notes. Stip writes no figure.</div>
+        <div class="hz" aria-hidden="true"><span>Appraiser only. Not read, suggested or written by Stip.</span></div>
+      </div>
+      <div class="cg-sum">
+        <div class="t-label">Items<b>4</b></div>
+        <div class="t-label">Answered<b>0</b></div>
+        <div class="t-label">Quick fix<b>3</b></div>
+        <div class="t-label">Your input<b>1</b></div>
+        <div class="t-label">Appraiser only<b>0</b></div>
+        <div class="t-label">Flags<b>1</b></div>
+      </div>
+      <div class="cg-sig" aria-label="Signature strip, left blank for the appraiser">
+        <div><span class="t-label">Appraiser signature</span></div>
+        <div><span class="t-label">State certification #</span></div>
+        <div><span class="t-label">Date of response</span></div>
+      </div>
+      <div class="inset">
+        <div>
+          <h3 class="t-h3">What the draft did not do</h3>
+          <ul class="checks" style="margin-bottom:var(--s5)">
+            <li><i class="cb h" aria-hidden="true"></i><span>It did not change the comparable weights. It rewrote the commentary to match the weights you had already reported, and asked you to edit the reasoning.</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>It did not move the pool adjustment amount. It moved only the row.</span></li>
+          </ul>
+          <div class="ctas"><a class="btn sec2" href="samples.html">See all five samples</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="boundary" aria-labelledby="h-boundary">
+    <div class="ml" aria-hidden="true">Boundary</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-boundary">What Stip does, and what it never does.</h2>
+      <div class="two">
+        <div>
+          <span class="t-label">It does</span>
+          <ul class="checks">
+            <li><i class="cb" aria-hidden="true">X</i><span>Sort each condition into one of four groups: already answered in your report (with the page), quick fix, needs your input, or possible independence concern.</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>Draft a numbered reply, and any addendum text, using only facts you give it: your notes and text you paste from your own report.</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>Mark every gap as <span class="flag">[APPRAISER: ...]</span> and never guess.</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>Keep a private library of your past replies, if you ask it to, so the next draft sounds like you.</span></li>
+          </ul>
+        </div>
+        <div>
+          <span class="t-label">It never</span>
+          <ul class="checks">
+            <li><i class="cb h" aria-hidden="true"></i><span>Forms, suggests, defends or changes an opinion of value.</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>Picks comparables, or proposes adjustments, weights, condition ratings or quality ratings.</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>Answers a request that asks you to reach a number. It flags the item for you and points to the lender's formal reconsideration of value process.</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>Sends anything. You edit, sign and send. Under USPAP, every word is still yours.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="t-h3 sub">Where the line comes from</h3>
+      <p class="measure">Federal valuation independence rules (Regulation Z, 12 CFR 1026.42) bar lenders and AMCs from trying to make the value rest on anything other than your independent judgment. The same rule lists what they may ask for. Stip helps you answer those requests and nothing else:</p>
+      <blockquote class="q reg">
+        <p>"(i) Asking a person that prepares a valuation to consider additional, appropriate property information, including information about comparable properties, to make or support a valuation; (ii) Requesting that a person that prepares a valuation provide further detail, substantiation, or explanation for the person's conclusion about the value of the consumer's principal dwelling; (iii) Asking a person that prepares a valuation to correct errors in the valuation"</p>
+        <cite>12 CFR 1026.42(c)(3), <a href="https://www.law.cornell.edu/cfr/text/12/1026.42">full text</a></cite>
+      </blockquote>
+
+      <h3 class="t-h3 sub">About the AI</h3>
+      <p class="measure">Many appraisers distrust AI, for good reasons. As one put it, "if we give our agency over to AI, we are not appraising, and we are not following USPAP" (<a href="https://appraisersforum.com/forums/goto/post?id=3596930">J Grant, Certified Residential, Florida</a>). We agree. Stip doesn't appraise. It handles the paperwork of answering, with your conclusions, in your words, for you to sign.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="draft" aria-labelledby="h-draft">
+    <div class="ml" aria-hidden="true">Free draft</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-draft">Send your worst revision request. The first draft is free.</h2>
+      <p class="measure">No signup, no card. One request, one draft, checked by a person and back the same business day if it arrives by 2 pm US Central.</p>
+      <div class="intake">
+        <form id="intake" novalidate data-to="{{REPLY_EMAIL}}" data-endpoint="{{INTAKE_ENDPOINT}}">
+          <fieldset class="fieldset">
+            <legend class="vh">Your revision request</legend>
+            <div class="fld">
+              <label for="f-request">Revision request, as received <span class="req">(required)</span></label>
+              <span class="hint" id="h-request">Paste the conditions from the portal or the email. Replace the borrower name, subject address and loan number with [borrower], [subject] and [loan].</span>
+              <textarea id="f-request" name="request" rows="10" required aria-describedby="h-request e-request id-check" placeholder="1. Comparable 2 is located 1.38 miles from the subject..."></textarea>
+              <span class="err" id="e-request" hidden>Check: paste the revision request so there's something to draft.</span>
+              <div class="notice" id="id-check" hidden aria-live="polite"></div>
+            </div>
+            <div class="fld">
+              <label for="f-notes">Your notes</label>
+              <span class="hint" id="h-notes">A few plain lines per item, in your own words. For example: "comp 2 is the only greenbelt sale, see p9. No change."</span>
+              <textarea id="f-notes" name="notes" rows="5" aria-describedby="h-notes"></textarea>
+            </div>
+            <div class="fld" role="radiogroup" aria-labelledby="l-form">
+              <span class="legend" id="l-form">Form</span>
+              <div class="radios">
+                <label><input type="radio" name="form" value="UAD 3.6"> UAD 3.6</label>
+                <label><input type="radio" name="form" value="UAD 2.6"> UAD 2.6</label>
+                <label><input type="radio" name="form" value="Not sure" checked> Not sure</label>
+              </div>
+            </div>
+            <div class="fld">
+              <label for="f-due">Due back to the client</label>
+              <span class="hint" id="h-due">Optional. For example "Tue 2 pm Pacific".</span>
+              <input type="text" id="f-due" name="due" autocomplete="off" aria-describedby="h-due">
+            </div>
+            <div class="fld">
+              <label for="f-email">Send the draft to</label>
+              <span class="hint" id="h-email">Optional. Leave blank and we reply to the address you send from.</span>
+              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" aria-describedby="h-email e-email">
+              <span class="err" id="e-email" hidden>Check: that doesn't look like an email address.</span>
+            </div>
+            <div class="fld">
+              <label class="tick" for="f-redacted"><input type="checkbox" id="f-redacted" name="redacted" required aria-describedby="e-redacted"> <span>I've removed the borrower name, the subject address and the loan number. <span class="req">(required)</span></span></label>
+              <span class="err" id="e-redacted" hidden>Check: please remove those three identifiers, then tick this box.</span>
+            </div>
+            <div class="submit-row">
+              <button class="btn" type="submit">Send my request</button>
+              <p class="t-small" id="send-how">Nothing is uploaded from this page. Pressing the button opens an email to <a href="mailto:{{REPLY_EMAIL}}">{{REPLY_EMAIL}}</a> in your own mail app, filled in, so you can check it before you send it.</p>
+            </div>
+          </fieldset>
+          <div class="after" id="after" hidden tabindex="-1">
+            <h3 class="t-h3">Your email should be open now</h3>
+            <p id="after-msg">Check it and press send in your mail app. If nothing opened, copy the text below and email it to <a href="mailto:{{REPLY_EMAIL}}">{{REPLY_EMAIL}}</a>.</p>
+            <label class="vh" for="f-composed">Your request, ready to copy</label>
+            <textarea id="f-composed" readonly rows="8"></textarea>
+            <div class="ctas"><button class="btn sec2" type="button" id="copy">Copy the text</button></div>
+            <p class="t-small" id="copy-status" aria-live="polite"></p>
+          </div>
+        </form>
+        <aside class="side" aria-label="What happens next">
+          <div class="box">
+            <span class="t-label">What happens next</span>
+            <ol>
+              <li>We confirm we've got it, usually within the hour during US business hours.</li>
+              <li>Your draft comes back by email the same business day (by 2 pm US Central cutoff), or by noon the next business day.</li>
+              <li>You edit, sign and send it. If it wasn't useful, a line on why helps, and we'll stop there.</li>
+            </ol>
+          </div>
+          <div class="box">
+            <span class="t-label">Remove before you send</span>
+            <ul class="checks" style="padding:var(--s3) var(--s4)">
+              <li><i class="cb" aria-hidden="true">X</i><span>Borrower name: write [borrower]</span></li>
+              <li><i class="cb" aria-hidden="true">X</i><span>Subject address: write [subject]</span></li>
+              <li><i class="cb" aria-hidden="true">X</i><span>Loan or order number: write [loan]</span></li>
+            </ul>
+            <p class="t-small" style="border-top:1px solid var(--rule2)">Comparable addresses can stay. They're public sales. Your request and the draft are deleted within 7 days of sending the draft.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="price" aria-labelledby="h-price">
+    <div class="ml" aria-hidden="true">Price</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-price">One price, written once.</h2>
+      <div class="price">
+        <div>
+          <span class="t-label">First draft</span>
+          <div class="amt">$0</div>
+          <p class="note">One revision request, drafted with your notes and checked by a person. No card, no signup.</p>
+          <a class="btn sec2" href="#draft">Get a free draft</a>
+        </div>
+        <div>
+          <span class="t-label">Founding member</span>
+          <div class="amt">$29<span>a month</span></div>
+          <ul class="checks">
+            <li><i class="cb" aria-hidden="true">X</i><span>Every revision request on your own assignments, drafted the same business day</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>Each draft checked line by line by a person before it reaches you</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>A private library of your past replies, so drafts sound like you</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>The self-serve paste-and-draft tool when it ships (coming), at the same price</span></li>
+            <li><i class="cb" aria-hidden="true">X</i><span>Cancel any time. You won't be charged again.</span></li>
+          </ul>
+          <p class="note">The founding price stays at $29 for as long as you stay a member. The price for new members may go up when the self-serve tool ships.</p>
+          <a class="btn" href="{{STRIPE_PAYMENT_LINK}}">Become a founding member</a>
+        </div>
+        <div>
+          <span class="t-label">Stip will never</span>
+          <ul class="checks">
+            <li><i class="cb h" aria-hidden="true"></i><span>Read or suggest an opinion of value</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>Pick, drop or adjust comparables</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>Touch your reconciliation</span></li>
+            <li><i class="cb h" aria-hidden="true"></i><span>Send anything on your behalf</span></li>
+          </ul>
+          <div class="hzbox" role="img" aria-label="Hatched box: appraiser only"><span aria-hidden="true">Appraiser only</span></div>
+        </div>
+      </div>
+      <p class="t-small" style="margin-top:var(--s4)">Several appraisers in one firm? A firm plan is coming. Mention it when you write and we'll include you.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="h-faq">
+    <div class="ml" aria-hidden="true">FAQ</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-faq">Questions appraisers ask first.</h2>
+      <dl class="faq">
+        <div><dt>Does it ever suggest a different value, comp or adjustment?</dt>
+        <dd>No. It reports the decisions in your notes. If your notes don't say whether anything changed, the draft asks you to confirm.</dd></div>
+        <div><dt>What happens if a request is really value pressure?</dt>
+        <dd>That item isn't drafted. It's marked as a possible independence concern for you to review, with a note that a formal reconsideration of value has its own process through the lender.</dd></div>
+        <div><dt>Is this allowed under USPAP?</dt>
+        <dd>You stay responsible for everything you sign, as with any software you use. Treat the draft as you would a trainee's first pass: read every line. Sharing assignment details with any outside service is your call under USPAP's confidentiality rules, which is why we ask for de-identified requests and keep data handling strict (see <a href="#privacy">Privacy</a>).</dd></div>
+        <div><dt>How fast is "the same business day"?</dt>
+        <dd>Requests that arrive by 2 pm US Central, Monday to Friday, come back that day. Anything later comes back by noon US Central the next business day. If your client's deadline is tighter, say so in the request.</dd></div>
+        <div><dt>Is there an app or a login?</dt>
+        <dd>Not yet. Today you send requests by email or with the form on this page, and the draft comes back by email. A self-serve tool where you paste a request and get a draft in a few minutes is coming. Founding members get it at the same $29.</dd></div>
+        <div><dt>What does "cancel any time" mean?</dt>
+        <dd>Reply "cancel" to any Stip email, or use the billing link in your welcome email. You won't be charged again, and you can keep sending requests until the end of the month you've paid for.</dd></div>
+        <div><dt>Does it work with my form software?</dt>
+        <dd>It doesn't plug into your form software. You send text in and copy the reply out, so it works alongside a la mode, ClickFORMS, ACI or anything else.</dd></div>
+        <div><dt>Does it know UAD 3.6?</dt>
+        <dd>Yes. It uses the redesigned URAR's terms (Comparable Weight, finished area above grade, Level and Room Detail, and so on) and the GSEs' published common errors, so 3.6 field conditions get short, correct answers. It handles 2.6 too, since some lenders may stay on 2.6 until May 2027.</dd></div>
+        <div><dt>Will my replies or reports be used to train AI?</dt>
+        <dd>No. See <a href="#privacy">Privacy</a>.</dd></div>
+        <div><dt>Who is behind this?</dt>
+        <dd>Stip is built by {{FOUNDER_NAME}}, an independent software developer. I'm not an appraiser, which is exactly why Stip doesn't touch valuation. There's no team page because there's no team yet.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="privacy" aria-labelledby="h-privacy">
+    <div class="ml" aria-hidden="true">Privacy</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-privacy">Appraisal work is confidential. Here is what happens to what you send.</h2>
+      <div class="cols">
+        <div>
+          <h3 class="t-h3">Drafts today (email and this page's form)</h3>
+          <ul class="plist">
+            <li>Please remove borrower names, subject addresses and loan numbers before sending.</li>
+            <li>The form on this page doesn't upload anything. It opens an email in your own mail app, which you send.</li>
+            <li>What you send is used only to write your draft. It's processed by Claude through Anthropic's API, under commercial terms that don't allow it to be used to train models. One person reads it to check the draft.</li>
+            <li>We delete your request and the draft within 7 days of sending the draft, unless you ask us to keep the reply in your library.</li>
+            <li>We never share or sell what you send, and never contact your clients.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="t-h3">The self-serve tool (coming)</h3>
+          <ul class="plist">
+            <li>Pasted text and uploaded files will be redacted for common identifiers before drafting, and you'll see what was removed.</li>
+            <li>Uploaded report files will be deleted automatically after 7 days. Your reply library keeps only the reply text you choose to save, and you can delete it at any time.</li>
+            <li>Your data won't be used to train any AI model, ours or anyone else's.</li>
+            <li>Data will be encrypted in transit and at rest.</li>
+          </ul>
+          <h3 class="t-h3">Email list</h3>
+          <p>If we emailed you, it was because your business email is published on your own website. Reply "remove" and you'll never hear from us again.</p>
+          <p>Questions: <a href="mailto:{{REPLY_EMAIL}}">{{REPLY_EMAIL}}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="terms" aria-labelledby="h-terms">
+    <div class="ml" aria-hidden="true">Terms</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-terms">Terms, in plain words.</h2>
+      <ul class="plist measure">
+        <li>Stip provides draft correspondence only. It does not provide appraisals, appraisal reviews, valuation opinions, or legal or compliance advice.</li>
+        <li>You're responsible for reviewing, editing and approving every draft before you use it, and for your compliance with USPAP, state law and your clients' requirements.</li>
+        <li>Don't submit information you aren't permitted to share. Remove borrower identifiers before sending.</li>
+        <li>The free draft is one per appraiser.</li>
+        <li>Founding membership is $29 a month, billed monthly through Stripe until you cancel. Cancel any time; you won't be charged again and can keep sending requests until the end of the paid month. The $29 price holds for as long as your membership continues.</li>
+        <li>We may stop offering the service. If we do, we'll refund the unused part of your current month.</li>
+      </ul>
+      <div class="ctas" style="margin-top:var(--s5)">
+        <a class="btn" href="#draft">Get a free draft</a>
+        <a class="btn sec2" href="{{STRIPE_PAYMENT_LINK}}">Become a founding member</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <div class="ft" aria-hidden="true">
+    <span>Stip Form ST-1 · October 2026</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+
+<footer class="legal">
+  <p>Stip. {{BUSINESS_ADDRESS}}. <a href="mailto:{{REPLY_EMAIL}}">{{REPLY_EMAIL}}</a></p>
+  <p>Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC. Quotes are from public posts and pages, linked to their sources.</p>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('intake');
+  if(!form) return;
+  var to=form.getAttribute('data-to');
+  var endpoint=form.getAttribute('data-endpoint')||'';
+  var useEndpoint=/^https:\/\//.test(endpoint);
+  var req=document.getElementById('f-request');
+  var notes=document.getElementById('f-notes');
+  var due=document.getElementById('f-due');
+  var email=document.getElementById('f-email');
+  var red=document.getElementById('f-redacted');
+  var check=document.getElementById('id-check');
+  var after=document.getElementById('after');
+  var composed=document.getElementById('f-composed');
+
+  /* Identifier check (DESIGN.md 5.10): runs in the browser only, a notice, never a block. */
+  var ADDR=/\b\d{1,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Z][a-z]+\s+){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Ct|Court|Blvd|Boulevard|Way|Trl|Trail|Pl|Place|Cir|Circle|Pkwy|Parkway|Hwy|Highway|Ter|Terrace|Loop)\b\.?/g;
+  var LOAN=/\b(?:loan|order|file|case)\s*(?:#|no\.?|number)?\s*:?\s*([A-Z0-9][A-Z0-9-]{5,})/gi;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function scan(){
+    var t=req.value, hits=[], m;
+    ADDR.lastIndex=0; while((m=ADDR.exec(t))&&hits.length<6){hits.push('Possible address: <code>'+esc(m[0])+'</code>');}
+    LOAN.lastIndex=0; while((m=LOAN.exec(t))&&hits.length<8){ if(!/SAMPLE/i.test(m[1])) hits.push('Possible loan or file number: <code>'+esc(m[0])+'</code>');}
+    if(!hits.length){check.hidden=true;check.innerHTML='';return;}
+    check.innerHTML='<strong>Before you send, check these.</strong><ul><li>'+hits.join('</li><li>')+'</li></ul>If this is the subject property or the loan, replace it with [subject] or [loan]. Comparable addresses are fine to leave in.';
+    check.hidden=false;
+  }
+  var timer; req.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(scan,400);});
+
+  function field(id,show){var e=document.getElementById(id);e.hidden=!show;}
+  function compose(){
+    var f=form.querySelector('input[name=form]:checked');
+    var lines=['Free draft request','','Form: '+(f?f.value:'Not sure')];
+    if(due.value.trim()) lines.push('Due back to client: '+due.value.trim());
+    if(email.value.trim()) lines.push('Send the draft to: '+email.value.trim());
+    lines.push('Identifiers removed: yes','','REVISION REQUEST, AS RECEIVED','',req.value.trim(),'','MY NOTES','',notes.value.trim()||'(none)');
+    return lines.join('\n');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true, first=null;
+    var noReq=!req.value.trim(); field('e-request',noReq); req.setAttribute('aria-invalid',noReq); if(noReq){ok=false;first=first||req;}
+    var badMail=email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()); field('e-email',!!badMail); email.setAttribute('aria-invalid',!!badMail); if(badMail){ok=false;first=first||email;}
+    var noRed=!red.checked; field('e-redacted',noRed); red.setAttribute('aria-invalid',noRed); if(noRed){ok=false;first=first||red;}
+    if(!ok){first.focus();return;}
+    var body=compose();
+    composed.value=body;
+    if(useEndpoint){
+      fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:(form.querySelector('input[name=form]:checked')||{}).value,due:due.value,email:email.value,request:req.value,notes:notes.value,redacted:true})})
+        .then(function(r){ if(!r.ok) throw 0; document.getElementById('after-msg').textContent='Got it. Your draft will come back by email the same business day if it arrived by 2 pm US Central.'; after.querySelector('h3').textContent='Request received'; })
+        .catch(function(){ document.getElementById('after-msg').textContent='That didn’t go through. Copy the text below and email it to '+to+'.'; });
+    } else {
+      var subject='Free draft request';
+      var long=body.length>1800;
+      var mailBody=long?'My revision request and notes are pasted below.\n\n(paste here)':body;
+      if(long){ try{navigator.clipboard.writeText(body);}catch(_){}
+        document.getElementById('after-msg').textContent='Your request is long, so we copied it for you. Paste it into the email that just opened. If nothing opened, copy the text below and email it to '+to+'.'; }
+      window.location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(mailBody);
+    }
+    after.hidden=false; after.focus();
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    var s=document.getElementById('copy-status');
+    composed.select();
+    var done=function(){s.textContent='Copied. Paste it into an email to '+to+'.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(composed.value).then(done,function(){try{document.execCommand('copy');done();}catch(_){s.textContent='Select the text and copy it.';}});}
+    else{try{document.execCommand('copy');done();}catch(_){s.textContent='Select the text and copy it.';}}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stip: five sample replies</title>
+<meta name="description" content="Five invented revision requests and the replies Stip drafts from the appraiser's notes: comp selection, adjustment support, typos, consider-these-comps and UAD 3.6 field conditions.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Stip: five sample replies">
+<meta property="og:description" content="Five invented revision requests, with the appraiser's notes and the drafted reply.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE_URL}}/samples.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cpattern id='h' width='4' height='4' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Crect width='1.4' height='4' fill='%23111'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='1' y='1' width='30' height='30' fill='%23fff' stroke='%23111' stroke-width='2'/%3E%3Crect x='2' y='17' width='28' height='13' fill='url(%23h)'/%3E%3Cline x1='1' y1='17' x2='31' y2='17' stroke='%23111' stroke-width='2'/%3E%3Ctext x='16' y='14' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='12' text-anchor='middle' fill='%23111'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens: design/DESIGN.md section 3. No raw values outside these blocks. */
+:root{
+  color-scheme:light;
+  --desk:#ECECE6; --paper:#FFFFFF; --tint:#F2F2EE; --ink:#111111; --ink2:#4B4B47;
+  --rule:#111111; --rule2:#C6C6C0; --entry:#1B3B8C;
+  --f-form:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-typed:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"Courier New",monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem; --s9:6rem;
+  --margin-col:44px; --gut:16px;
+  --hatch:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 7px);
+  --hatch-sm:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 4px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --desk:#0B0B0A; --paper:#161615; --tint:#1F1F1D; --ink:#EDEDE8; --ink2:#A9A9A3;
+    --rule:#E2E2DC; --rule2:#3B3B38; --entry:#A3BBFF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --desk:#0B0B0A; --paper:#161615; --tint:#1F1F1D; --ink:#EDEDE8; --ink2:#A9A9A3;
+  --rule:#E2E2DC; --rule2:#3B3B38; --entry:#A3BBFF;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-form);font-size:1.0625rem;line-height:1.5882;overflow-wrap:break-word}
+a{color:var(--entry);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--entry);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p,li,dd{text-wrap:pretty}
+p{margin:0 0 var(--s4)}
+p:last-child{margin-bottom:0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s3) var(--s4);z-index:10}
+.skip:focus{left:var(--s4);top:var(--s4)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- type ---------- */
+.t-display{font-size:2.625rem;line-height:1;font-weight:800;font-stretch:76%;letter-spacing:-.005em;margin:var(--s2) 0 var(--s5)}
+.t-h2{font-size:1.75rem;line-height:1.07;font-weight:800;font-stretch:80%;margin:0 0 var(--s5)}
+.t-h3{font-size:1.1875rem;line-height:1.26;font-weight:700;font-stretch:85%;margin:0 0 var(--s2)}
+.t-label{font-size:.8125rem;line-height:1.23;font-weight:600;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.t-small{font-size:.9375rem;line-height:1.533;color:var(--ink2)}
+.t-typed{font-family:var(--f-typed);font-size:.875rem;line-height:1.57;color:var(--entry)}
+.lede{max-width:40em;font-size:1.0625rem}
+.measure{max-width:40em}
+
+/* ---------- sheet ---------- */
+.sheet{background:var(--paper);max-width:1200px;margin:0 auto}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;border-bottom:2px solid var(--rule)}
+.mark{display:flex;align-items:center;padding:var(--s3) var(--s4);font-size:1.375rem;line-height:1;font-weight:800;font-stretch:75%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-right:1px solid var(--rule)}
+.formline{display:flex;align-items:center;padding:var(--s3) var(--s4)}
+.file{border-left:1px solid var(--rule);padding:var(--s2) var(--s4);min-width:9.5rem;display:flex;flex-direction:column;justify-content:center}
+.file b{font-family:var(--f-typed);font-weight:400;font-size:.9375rem;color:var(--entry)}
+.hd .btn{display:none}
+.nav{display:flex;align-items:center;gap:var(--s1) var(--s5);padding:var(--s2) var(--s4);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:600;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline}
+.nav .sp{flex:1}
+.nav a.btn{color:var(--paper);text-decoration:none}
+
+.sec{display:grid;grid-template-columns:var(--margin-col) minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.ml{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--tint);border-left:1px solid var(--rule);font-size:.8125rem;line-height:1;font-weight:700;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:var(--s5) 0;white-space:nowrap;color:var(--ink)}
+.bd{padding:var(--s6) 40px;min-width:0}
+.bd.flush{padding:0}
+.sec.hero{border-bottom-width:2px}
+
+.ft{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) var(--s4);font-size:.8125rem;line-height:1.3;font-weight:500;letter-spacing:.03em;color:var(--ink2)}
+.legal{max-width:1200px;margin:0 auto;padding:var(--s5) var(--gut) var(--s8);font-size:.9375rem;line-height:1.533;color:var(--ink2)}
+.legal p{margin:0 0 var(--s2)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--f-form);font-size:.9375rem;line-height:1.1;font-weight:700;font-stretch:85%;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0;text-align:center;transition:background-color 120ms,border-color 120ms}
+.btn:hover{background:var(--entry);border-color:var(--entry);color:var(--paper);text-decoration:none}
+.btn.sec2{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.sec2:hover{background:var(--tint);color:var(--ink);border-color:var(--rule)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:.8125rem}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--s2)}
+
+/* ---------- boxes ---------- */
+.box{border:1px solid var(--rule);background:var(--paper);margin:0 0 var(--s4)}
+.box>.t-label{display:block;padding:var(--s2) var(--s3);background:var(--tint);border-bottom:1px solid var(--rule);color:var(--ink)}
+.entry{display:grid;grid-template-columns:6rem minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.entry:last-child{border-bottom:0}
+.entry>*{padding:var(--s2) var(--s3)}
+.entry .t-label{border-right:1px solid var(--rule2);display:flex;align-items:flex-start}
+.flag{font-family:var(--f-typed);color:var(--entry);border-bottom:1px solid var(--entry);font-weight:500}
+
+/* the hatched value box: DESIGN.md 5.6 */
+.recon .vrow{display:grid;grid-template-columns:minmax(0,1fr) 34%;border-bottom:1px solid var(--rule2)}
+.recon .vrow span{padding:var(--s2) var(--s3);font-size:.9375rem;line-height:1.4}
+.recon .vrow i{background:var(--hatch);border-left:1px solid var(--rule)}
+.recon .only{padding:var(--s3);font-size:.8125rem;line-height:1.4;font-weight:700;font-stretch:90%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.bound{border:1px solid var(--rule);padding:var(--s3) var(--s4);font-size:.9375rem;line-height:1.533}
+
+/* ---------- hero ---------- */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:var(--s6)}
+.fine{margin-top:var(--s4);font-size:.9375rem;color:var(--ink2)}
+.sample-tag{font-family:var(--f-typed);font-size:.8125rem;color:var(--ink2);text-transform:none;letter-spacing:0;font-weight:400}
+
+/* ---------- dated table ---------- */
+.dates{border:1px solid var(--rule);margin:0 0 var(--s5)}
+.dates>div{display:grid;grid-template-columns:11rem minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.dates>div:last-child{border-bottom:0}
+.dates dt{padding:var(--s3) var(--s4);background:var(--tint);border-right:1px solid var(--rule);font-weight:700;font-stretch:85%;font-variant-numeric:tabular-nums}
+.dates dd{margin:0;padding:var(--s3) var(--s4)}
+.src{font-size:.9375rem;line-height:1.533;color:var(--ink2);margin-top:var(--s5)}
+.src a{color:var(--ink2)}
+
+/* ---------- quotes ---------- */
+.quotes{display:grid;grid-template-columns:1fr;gap:var(--s4);margin:0}
+.q{margin:0;border:1px solid var(--rule2);border-left:3px solid var(--ink);padding:var(--s4) var(--s4) var(--s3)}
+.q p{margin:0 0 var(--s2)}
+.q cite{display:block;font-style:normal;font-size:.9375rem;line-height:1.45;color:var(--ink2)}
+.q cite a{color:var(--ink2)}
+
+/* ---------- grids of cells ---------- */
+.cells{display:grid;grid-template-columns:1fr;border:1px solid var(--rule)}
+.cells>div{padding:var(--s4);border-top:1px solid var(--rule2);min-width:0}
+.cells>div:first-child{border-top:0}
+.cells .t-label{display:block;margin-bottom:var(--s2)}
+.cells p{font-size:.9375rem;line-height:1.533;margin:var(--s2) 0 0}
+.cells .hv{background:var(--hatch)}
+.cells .hv .pad{background:var(--paper);border:1px solid var(--rule);padding:var(--s3)}
+.gtag{display:inline-block;border:1px solid var(--rule);padding:6px 8px;font-size:.8125rem;line-height:1.1;font-weight:700;font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper);white-space:nowrap}
+.gtag.v{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ai-note{margin-top:var(--s5);border:1px solid var(--rule);padding:var(--s4);display:grid;grid-template-columns:1fr;gap:var(--s2)}
+.ai-note p{margin:0}
+
+/* ---------- condition grid: DESIGN.md 5.5 ---------- */
+.meta{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.meta>div{padding:var(--s2) var(--s3);border-left:1px solid var(--rule2);border-top:1px solid var(--rule2);min-width:0}
+.meta>div:nth-child(odd){border-left:0}
+.meta>div:nth-child(-n+2){border-top:0}
+.meta-top{border-top:1px solid var(--rule)}
+.meta b{display:block;font-family:var(--f-typed);font-weight:400;font-size:.875rem;line-height:1.45;color:var(--entry)}
+.cg-note{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.533;color:var(--ink2);background:var(--tint)}
+.cg-row{display:grid;grid-template-columns:40px minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.cg-row>div{padding:var(--s3);min-width:0}
+.cg-row>.n{grid-row:span 3;font-size:1.1875rem;font-weight:700;font-stretch:85%;text-align:center;border-right:1px solid var(--rule2)}
+.cg-row>.c{font-family:var(--f-typed);font-size:.875rem;line-height:1.57;color:var(--ink)}
+.cg-row>.g{padding-top:0}
+.cg-row>.r{grid-column:2;border-top:1px dashed var(--rule2);font-size:.9375rem;line-height:1.533}
+.cg-row>.r blockquote{margin:var(--s2) 0;padding-left:var(--s3);border-left:2px solid var(--rule2)}
+.cg-head{display:none}
+.cg-close{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule);font-size:.9375rem}
+.cg-close .t-label{display:block;margin-bottom:var(--s1)}
+.cg-value{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.cg-value>.lab{padding:var(--s3) var(--s4);font-size:.9375rem}
+.cg-value>.hz{background:var(--hatch);border-top:1px solid var(--rule);padding:var(--s3)}
+.cg-value>.hz span{display:inline-block;background:var(--paper);border:1px solid var(--rule);padding:6px 10px;font-size:.8125rem;line-height:1.4;font-weight:700;font-stretch:90%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.cg-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--tint);border-bottom:1px solid var(--rule)}
+.cg-sum>div{padding:var(--s2) var(--s3);border-left:1px solid var(--rule2);border-top:1px solid var(--rule2)}
+.cg-sum>div:nth-child(3n+1){border-left:0}
+.cg-sum>div:nth-child(-n+3){border-top:0}
+.cg-sum b{display:block;font-size:1.25rem;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0;margin-top:2px}
+.cg-sig{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule)}
+.cg-sig>div{padding:var(--s2) var(--s3) var(--s6);border-top:1px solid var(--rule2)}
+.cg-sig>div:first-child{border-top:0}
+.inset{padding:var(--s6) 40px}
+
+/* ---------- checklists ---------- */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.checks li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:start}
+.cb{width:14px;height:14px;border:1px solid var(--rule);margin-top:.35em;font:500 11px/12px var(--f-typed);text-align:center;font-style:normal;color:var(--entry)}
+.cb.h{background:var(--hatch-sm)}
+.two{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.two>div{border:1px solid var(--rule);padding:var(--s4)}
+.two .t-label{display:block;margin-bottom:var(--s3);color:var(--ink)}
+.reg{margin:var(--s5) 0 0}
+.sub{margin:var(--s6) 0 var(--s3)}
+
+/* ---------- intake form: DESIGN.md 5.9 ---------- */
+.intake{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.fieldset{border:1px solid var(--rule);margin:0;padding:0;min-width:0}
+.fld{padding:var(--s4);border-bottom:1px solid var(--rule2)}
+.fld:last-child{border-bottom:0}
+.fld>label,.fld>.legend{display:block;font-size:.8125rem;line-height:1.23;font-weight:600;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 0 var(--s1);padding:0}
+.req{font-weight:700;color:var(--ink2)}
+.hint{display:block;font-size:.9375rem;line-height:1.533;color:var(--ink2);margin:0 0 var(--s2)}
+input[type=email],input[type=text],textarea{display:block;width:100%;background:var(--paper);color:var(--entry);border:1px solid var(--rule);border-radius:0;padding:12px 14px;font-family:var(--f-typed);font-size:1rem;line-height:1.5;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:8rem}
+input::placeholder,textarea::placeholder{color:var(--ink2);opacity:1}
+.radios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule)}
+.radios label{display:flex;align-items:center;gap:10px;min-height:48px;padding:var(--s2) var(--s3);border-left:1px solid var(--rule2);cursor:pointer;font-size:.9375rem;line-height:1.3}
+.radios label:first-child{border-left:0}
+.radios input,.tick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:1.0625rem;line-height:1.5;min-height:44px}
+.tick input{margin-top:3px}
+.fld>label.tick{display:flex;font-size:1.0625rem;line-height:1.5;font-weight:400;font-stretch:100%;letter-spacing:0;text-transform:none;margin:0}
+.notice{border-left:2px solid var(--ink);background:var(--tint);padding:var(--s3) var(--s4);margin-top:var(--s3);font-size:.9375rem;line-height:1.533;color:var(--ink)}
+.notice[hidden]{display:none}
+.notice ul{margin:var(--s2) 0;padding-left:1.2em}
+.notice code{font-family:var(--f-typed);font-size:.875rem;color:var(--entry)}
+.err{display:block;margin-top:var(--s2);border-left:2px solid var(--ink);background:var(--tint);padding:var(--s2) var(--s3);font-size:.9375rem;color:var(--ink)}
+.err[hidden]{display:none}
+.submit-row{padding:var(--s4);border-top:1px solid var(--rule);display:grid;gap:var(--s3)}
+.after{border:1px solid var(--rule);padding:var(--s4);margin-top:var(--s4)}
+.after[hidden]{display:none}
+.after textarea{min-height:10rem;margin:var(--s3) 0}
+.side .box{margin-bottom:var(--s4)}
+.side ol{margin:0;padding:var(--s3) var(--s4) var(--s3) 2.2em;font-size:.9375rem;line-height:1.533}
+.side ol li{margin-bottom:var(--s2)}
+.side .t-small{padding:var(--s3) var(--s4)}
+
+/* ---------- price ---------- */
+.price{display:grid;grid-template-columns:1fr;border:1px solid var(--rule)}
+.price>div{padding:var(--s5) var(--s4);border-top:1px solid var(--rule2);min-width:0;display:flex;flex-direction:column}
+.price>div:first-child{border-top:0}
+.amt{font-size:3rem;line-height:1;font-weight:800;font-stretch:75%;margin:var(--s2) 0 var(--s4);font-variant-numeric:tabular-nums}
+.amt span{font-size:.9375rem;font-weight:600;font-stretch:100%;color:var(--ink2);margin-left:6px;letter-spacing:.02em}
+.price>div>.t-label{display:block;margin-bottom:var(--s2)}
+.price .checks{margin-bottom:var(--s5);font-size:.9375rem;line-height:1.5}
+.price .btn{margin-top:auto}
+.price .note{font-size:.9375rem;line-height:1.533;color:var(--ink2);margin:0 0 var(--s4)}
+.price .hzbox{margin-top:auto;background:var(--hatch);border:1px solid var(--rule);padding:var(--s3)}
+.price .hzbox span{display:inline-block;background:var(--paper);border:1px solid var(--rule);padding:6px 10px;font-size:.8125rem;font-weight:700;font-stretch:90%;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- FAQ, privacy, terms ---------- */
+.faq{margin:0;border:1px solid var(--rule)}
+.faq>div{display:grid;grid-template-columns:1fr;border-top:1px solid var(--rule2)}
+.faq>div:first-child{border-top:0}
+.faq dt{padding:var(--s4) var(--s4) 0;font-size:1.1875rem;line-height:1.26;font-weight:700;font-stretch:85%}
+.faq dd{margin:0;padding:var(--s2) var(--s4) var(--s4)}
+.plist{margin:0 0 var(--s4);padding-left:1.2em}
+.plist li{margin-bottom:var(--s2)}
+.cols{display:grid;grid-template-columns:1fr;gap:var(--s5)}
+.cols h3{margin-bottom:var(--s3)}
+
+/* page-specific */
+/* ---------- samples page ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:.8125rem;font-weight:600;font-stretch:85%;letter-spacing:.08em;text-transform:uppercase}
+.jump a:hover{background:var(--tint)}
+.received{margin:0;padding:var(--s4);font-family:var(--f-typed);font-size:.875rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper)}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{padding:var(--s2) var(--s4);border-bottom:1px solid var(--rule2);font-family:var(--f-typed);font-size:.875rem;line-height:1.6;color:var(--entry)}
+.notes li:last-child{border-bottom:0}
+.inbox{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule)}
+.inbox>div{min-width:0;border-top:1px solid var(--rule)}
+.inbox>div:first-child{border-top:0}
+.inbox .t-label{display:block;padding:var(--s2) var(--s4);background:var(--tint);border-bottom:1px solid var(--rule2);color:var(--ink)}
+.cg-open{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule2);font-size:.9375rem}
+.cg-open .t-label{display:block;margin-bottom:var(--s1)}
+.mini{width:100%;border-collapse:collapse;margin:var(--s2) 0;font-size:.875rem;line-height:1.45}
+.mini th,.mini td{border:1px solid var(--rule2);padding:6px 8px;text-align:left;vertical-align:top}
+.mini th{background:var(--tint);font-size:.8125rem;font-weight:600;font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.src-job{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule);font-size:.9375rem;line-height:1.533;color:var(--ink2)}
+.src-job a{color:var(--ink2)}
+.back{margin-top:var(--s5)}
+@media (min-width:1100px){
+  .inbox{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .inbox>div{border-top:0}
+  .inbox>div+div{border-left:1px solid var(--rule)}
+}
+
+/* ---------- breakpoints: DESIGN.md 3.4 ---------- */
+@media (max-width:759px){
+  .sheet{border:0}
+  .hd{grid-template-columns:minmax(0,1fr) auto}
+  .formline,.file{display:none}
+  .mark{border-right:0}
+  .hd .btn{display:inline-flex;margin:var(--s2) var(--s4) var(--s2) 0;align-self:center}
+  .nav{display:none}
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .ml{writing-mode:horizontal-tb;transform:none;border-left:0;border-bottom:1px solid var(--rule);text-align:left;padding:var(--s2) var(--gut)}
+  .bd{padding:var(--s5) var(--gut)}
+  .ctas .btn{width:100%}
+  .ft span:first-child{max-width:60%}
+  .dates>div{grid-template-columns:1fr}
+  .dates dt{border-right:0;border-bottom:1px solid var(--rule2)}
+  .radios{grid-template-columns:1fr}
+  .radios label{border-left:0;border-top:1px solid var(--rule2)}
+  .radios label:first-child{border-top:0}
+  .entry{grid-template-columns:5.5rem minmax(0,1fr)}
+  .inset{padding:var(--s5) var(--gut)}
+}
+@media (min-width:760px){
+  body{padding:var(--s5) 24px 0}
+  .sheet{border:2px solid var(--rule)}
+  .legal{padding-left:0;padding-right:0}
+  .t-display{font-size:3.25rem;line-height:1}
+  .t-h2{font-size:2rem;line-height:1.08}
+  .quotes{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr}
+  .cells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cells.c3>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cells.c3>div:first-child{border-left:0}
+  .cells.c4{grid-template-columns:1fr 1fr}
+  .cells.c4>div{border-left:1px solid var(--rule2)}
+  .cells.c4>div:nth-child(odd){border-left:0}
+  .cells.c4>div:nth-child(2){border-top:0}
+  .meta{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .meta>div{border-top:0;border-left:1px solid var(--rule2)}
+  .meta>div:first-child{border-left:0}
+  .meta>div:nth-child(odd){border-left:1px solid var(--rule2)}
+  .meta>div:first-child{border-left:0}
+  .cg-head{display:grid;grid-template-columns:56px minmax(0,1fr) 12.5rem minmax(0,1.4fr);background:var(--tint);border-bottom:1px solid var(--rule)}
+  .cg-head>div{padding:var(--s2) var(--s3);border-left:1px solid var(--rule2)}
+  .cg-head>div:first-child{border-left:0}
+  .cg-row{grid-template-columns:56px minmax(0,1fr) 12.5rem minmax(0,1.4fr)}
+  .cg-row>div{border-left:1px solid var(--rule2)}
+  .cg-row>.n{grid-row:auto;border-left:0;border-right:0}
+  .cg-row>.g{padding-top:var(--s3)}
+  .cg-row>.r{grid-column:auto;border-top:0}
+  .cg-value{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .cg-value>.hz{border-top:0;border-left:1px solid var(--rule)}
+  .cg-sum{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cg-sum>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cg-sum>div:nth-child(3n+1){border-left:1px solid var(--rule2)}
+  .cg-sum>div:first-child{border-left:0}
+  .cg-sig{grid-template-columns:1.4fr 1fr 1fr}
+  .cg-sig>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cg-sig>div:first-child{border-left:0}
+  .price{grid-template-columns:1fr 1.25fr}
+  .price>div{border-top:0;border-left:1px solid var(--rule2)}
+  .price>div:first-child{border-left:0}
+  .price>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--rule2)}
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1100px){
+  body{padding:var(--s6) 40px 0}
+  .t-display{font-size:4rem;line-height:.97}
+  .t-h2{font-size:2.25rem;line-height:1.06}
+  .t-h3{font-size:1.25rem;line-height:1.25}
+  .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s7);align-items:start}
+  .cells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cells.c4>div{border-top:0;border-left:1px solid var(--rule2)}
+  .cells.c4>div:first-child{border-left:0}
+  .cells.c4>div:nth-child(odd){border-left:1px solid var(--rule2)}
+  .cells.c4>div:first-child{border-left:0}
+  .intake{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+  .price{grid-template-columns:1fr 1.3fr 1fr}
+  .price>div:nth-child(3){grid-column:auto;border-top:0;border-left:1px solid var(--rule2)}
+  .amt{font-size:3.5rem}
+  .t-typed{font-size:.9375rem;line-height:1.6}
+  .cg-row>.c{font-size:.9375rem;line-height:1.6}
+}
+@media (forced-colors: active){
+  .recon .vrow i,.cells .hv,.cg-value>.hz,.price .hzbox,.cb.h{background:none;border:1px dashed CanvasText}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .nav,.hd .btn,.skip,#draft form{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="sheet">
+  <header class="hd">
+    <a class="mark" href="index.html" aria-label="Stip, home">Stip</a>
+    <div class="formline"><span class="t-label">Revision response desk · five sample replies</span></div>
+    <div class="file" aria-hidden="true"><span class="t-label">File #</span><b>SAMPLE</b></div>
+    <a class="btn sm" href="index.html#draft">Free draft</a>
+  </header>
+  <nav class="nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#boundary">Boundary</a>
+    <a href="index.html#price">Price</a>
+    <a href="index.html#privacy">Privacy</a>
+    <span class="sp"></span>
+    <a class="btn sm" href="index.html#draft">Get a free draft</a>
+  </nav>
+
+<main id="main">
+  <section class="sec hero" id="top" aria-labelledby="h-top">
+    <div class="ml" aria-hidden="true">Samples</div>
+    <div class="bd">
+      <p class="t-label">Five samples · every request, address, company and number is invented</p>
+      <h1 class="t-display" id="h-top">Five revision requests, and the replies Stip drafted.</h1>
+      <p class="lede">Each sample shows the request as it arrived, the appraiser's own notes, and the drafted reply, item by item. Every fact in a draft comes from the request or the notes. Gaps are flagged for the appraiser and the value box stays hatched.</p>
+      <nav class="jump" aria-label="Samples">
+        <a href="#s1">1. Comparable selection</a>
+        <a href="#s2">2. Adjustment support</a>
+        <a href="#s3">3. Typos and data-field mismatches</a>
+        <a href="#s4">4. "Please consider these comps"</a>
+        <a href="#s5">5. A UAD 3.6 field question</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec" id="s1" aria-labelledby="h-s1">
+    <div class="ml" aria-hidden="true">Sample 1</div>
+    <div class="bd flush">
+      <div class="inset">
+        <p class="t-label">Sample 1 · Why these comps, distance, a dated sale, sales not used</p>
+        <h2 class="t-h2" id="h-s1">Comparable selection</h2>
+        <p class="measure">Sample. The request, property, AMC, people and figures below are invented to show the kind of draft Stip produces. They are not from a real assignment. The subject address is replaced with [subject], as we ask you to do. Comparable addresses stay.</p>
+      </div>
+      <div class="meta meta-top">
+        <div><span class="t-label">Request</span><b>Revision #1</b></div>
+        <div><span class="t-label">Client</span><b>Sample Valuation Services (AMC)</b></div>
+        <div><span class="t-label">Subject</span><b>[subject], Sampleton, TX</b></div>
+        <div><span class="t-label">Loan</span><b>SAMPLE-1001</b></div>
+        <div><span class="t-label">Form</span><b>URAR</b></div>
+      </div>
+      <div class="inbox">
+        <div><span class="t-label">The revision request, as received</span><pre class="received">From: Review Desk, Sample Valuation Services (AMC)
+Loan: SAMPLE-1001   Subject: [subject], Sampleton, TX 75000
+Revision request #1. Please address all items and return within 24 hours.
+
+1. Comparable 2 is located 1.38 miles from the subject. Neighborhood boundaries indicate a 1 mile radius. Please explain why closer sales were not utilized.
+2. Comparable 3 closed more than 6 months prior to the effective date. Please comment on the use of a dated sale and whether a market conditions (time) adjustment is warranted.
+3. Comparable 1 is located on the opposite side of State Hwy 121. Please comment on any locational differences.
+4. Please provide sales considered but not used and the reason each was excluded.</pre></div>
+        <div><span class="t-label">The appraiser's notes, as typed</span><ul class="notes">
+          <li>Subject: 2,940 sq ft two-story, built 2004, inground pool, backs to greenbelt, 0.31 acre.</li>
+          <li>Search: 12 months, 1 mile, 2,400 to 3,400 sq ft, two-story. 7 closed sales. 3 used, 4 excluded.</li>
+          <li>Comp 2: Hawthorne Ridge, same school district and builder, built 2006. Only recent sale with a greenbelt lot. Location commentary on page 9.</li>
+          <li>Comp 3: closed 9 months before effective date. Market section (page 3): median sale price +0.8% over 12 months, months of supply steady at 2.6. No time adjustment. Comp 3 is the only other two-story with a pool in the search.</li>
+          <li>Comp 1: across SH 121 but same district and same elementary school. Already discussed on page 9. Two pairs in workfile showed no measurable difference across 121 for this price range.</li>
+          <li>Excluded: 1123 Brookhollow Dr (REO, sold as-is, roof damage per MLS); 77 Sundance Ln (one-story); 902 Wren Way (new construction, $25,000 builder concessions); 1540 Oak Bend (one-story, 2,410 sq ft).</li>
+        </ul></div>
+      </div>
+      <div class="cg-open"><span class="t-label">Opening line</span>Thank you for the review. Responses to each item are below. An addendum with the same commentary has been added to the report.</div>
+      <div class="cg-head" aria-hidden="true"><div class="t-label">No</div><div class="t-label">Condition, as received</div><div class="t-label">Group</div><div class="t-label">Drafted response, edit before signing</div></div>
+      <div class="cg-row">
+        <div class="n">1</div>
+        <div class="c"><span class="vh">Condition: </span>Comparable 2 is located 1.38 miles from the subject. Neighborhood boundaries indicate a 1 mile radius. Please explain why closer sales were not utilized.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Answered, p. 9</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Comparable 2 distance (1.38 miles).</strong> The search covered all closed sales within 1 mile of the subject over the past 12 months with 2,400 to 3,400 sq ft of finished area above grade in two-story homes. Seven sales met those criteria. Four were excluded for the reasons listed in item 4. Comparable 2 was extended to 1.38 miles because it is the only recent sale with a greenbelt lot, which the subject also has. It is in the same school district, by the same builder, and two years newer than the subject. Location commentary for Comparable 2 is on page 9.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">2</div>
+        <div class="c"><span class="vh">Condition: </span>Comparable 3 closed more than 6 months prior to the effective date. Please comment on the use of a dated sale and whether a market conditions (time) adjustment is warranted.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Answered, p. 3</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Comparable 3 sale date (9 months).</strong> Market conditions are analyzed on page 3. Over the 12 months before the effective date the median sale price changed by +0.8% and months of supply held steady at 2.6. Based on this data no market conditions adjustment was applied. Comparable 3 was retained because it is the only other two-story sale with an inground pool in the search area.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">3</div>
+        <div class="c"><span class="vh">Condition: </span>Comparable 1 is located on the opposite side of State Hwy 121. Please comment on any locational differences.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Answered, p. 9</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Comparable 1 location (opposite side of SH 121).</strong> Comparable 1 is in the same school district and attendance zone as the subject. Paired sales in the workfile did not show a measurable price difference between homes on either side of SH 121 in this price range, so no location adjustment was applied. This is also discussed on page 9.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">4</div>
+        <div class="c"><span class="vh">Condition: </span>Please provide sales considered but not used and the reason each was excluded.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Sales considered but not used.</strong><table class="mini"><thead><tr><th scope="col">Address</th><th scope="col">Reason not used</th></tr></thead><tbody><tr><td>1123 Brookhollow Dr</td><td>REO sale, sold as-is with roof damage noted in MLS</td></tr><tr><td>77 Sundance Ln</td><td>One-story design</td></tr><tr><td>902 Wren Way</td><td>New construction with $25,000 in builder concessions</td></tr><tr><td>1540 Oak Bend</td><td>One-story design</td></tr></tbody></table></div>
+      </div>
+      <div class="cg-close"><span class="t-label">Closing, from your notes</span>No change to the comparables, adjustments or opinion of value resulted from this request. <span class="flag">[APPRAISER: confirm the last sentence reflects your conclusion before sending.]</span></div>
+      <div class="cg-value" role="img" aria-label="Opinion of value: hatched out. Appraiser only. Not read, suggested or written by Stip.">
+        <div class="lab" aria-hidden="true"><span class="t-label">Opinion of value</span><br>Reported from your notes. Stip writes no figure.</div>
+        <div class="hz" aria-hidden="true"><span>Appraiser only. Not read, suggested or written by Stip.</span></div>
+      </div>
+      <div class="cg-sum">
+        <div class="t-label">Items<b>4</b></div>
+        <div class="t-label">Answered<b>3</b></div>
+        <div class="t-label">Quick fix<b>0</b></div>
+        <div class="t-label">Your input<b>1</b></div>
+        <div class="t-label">Appraiser only<b>0</b></div>
+        <div class="t-label">Flags<b>1</b></div>
+      </div>
+      <div class="cg-sig" aria-label="Signature strip, left blank for the appraiser">
+        <div><span class="t-label">Appraiser signature</span></div>
+        <div><span class="t-label">State certification #</span></div>
+        <div><span class="t-label">Date of response</span></div>
+      </div>
+      <div class="inset">
+        <h3 class="t-h3">What the draft did not do</h3>
+        <ul class="checks">
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not add, remove or reorder comparables.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not suggest a time adjustment. It reported the appraiser's own market data and the appraiser's decision.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not state or defend the value figure. The closing line is flagged for the appraiser to confirm.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="s2" aria-labelledby="h-s2">
+    <div class="ml" aria-hidden="true">Sample 2</div>
+    <div class="bd flush">
+      <div class="inset">
+        <p class="t-label">Sample 2 · Support for area, pool, garage and condition adjustments</p>
+        <h2 class="t-h2" id="h-s2">Adjustment support</h2>
+        <p class="measure">Sample. The request, property, AMC, people and figures below are invented to show the kind of draft Stip produces. They are not from a real assignment. The subject address is replaced with [subject], as we ask you to do. Comparable addresses stay.</p>
+      </div>
+      <div class="meta meta-top">
+        <div><span class="t-label">Request</span><b>Underwriting conditions</b></div>
+        <div><span class="t-label">Client</span><b>Sample Home Lending (via AMC portal)</b></div>
+        <div><span class="t-label">Subject</span><b>[subject], Sampleton, FL</b></div>
+        <div><span class="t-label">Loan</span><b>SAMPLE-2002</b></div>
+        <div><span class="t-label">Form</span><b>URAR</b></div>
+      </div>
+      <div class="inbox">
+        <div><span class="t-label">The revision request, as received</span><pre class="received">From: Underwriting conditions, Sample Home Lending (via AMC portal)
+Loan: SAMPLE-2002   Subject: [subject], Sampleton, FL 33000
+
+Prior to approval, the appraiser must address:
+a) Provide support for the gross living area adjustment of $40 per sq ft.
+b) Provide support for the $15,000 pool adjustment.
+c) Provide support for the $5,000 adjustment for the 3-car vs 2-car garage.
+d) Comparable 3 received a $20,000 condition adjustment (C4 vs C3). Please explain how this was derived.
+e) Net adjustments on Comparable 3 are 18%. Please comment.</pre></div>
+        <div><span class="t-label">The appraiser's notes, as typed</span><ul class="notes">
+          <li>Area adjustment: regression on 38 closed sales in the market area (12 months), coefficient about $43 per sq ft; paired sales 2 pairs at $37 and $41. Used $40. Workfile has the data.</li>
+          <li>Pool: 2 paired sales, $12,000 and $18,000. Depreciated cost of a 15 year old pool roughly $14,000 to $16,000. Used $15,000.</li>
+          <li>Garage: 2 pairs in the subdivision, both around $5,000.</li>
+          <li>Comp 3 condition: original 1998 kitchen and baths per MLS photos and agent comments. Subject fully updated 2023. Two pairs of similar homes differing in update level: $18,000 and $24,000. Used $20,000.</li>
+          <li>Comp 3 net 18%: kept because it is the only sale on the same street; given least weight (15%); reconciliation on page 11 says so.</li>
+        </ul></div>
+      </div>
+      <div class="cg-open"><span class="t-label">Opening line</span>Thank you. Support for each adjustment is below. The same explanation has been added to the adjustments addendum.</div>
+      <div class="cg-head" aria-hidden="true"><div class="t-label">No</div><div class="t-label">Condition, as received</div><div class="t-label">Group</div><div class="t-label">Drafted response, edit before signing</div></div>
+      <div class="cg-row">
+        <div class="n">a</div>
+        <div class="c"><span class="vh">Condition: </span>Provide support for the gross living area adjustment of $40 per sq ft.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Area adjustment ($40 per sq ft of finished area above grade).</strong> A regression of 38 closed sales in the market area over the prior 12 months indicated about $43 per sq ft. Two paired sales indicated $37 and $41 per sq ft. $40 per sq ft was applied as reasonably supported by both methods. The data is retained in the workfile.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">b</div>
+        <div class="c"><span class="vh">Condition: </span>Provide support for the $15,000 pool adjustment.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Pool ($15,000).</strong> Two paired sales indicated contributions of $12,000 and $18,000. A depreciated cost estimate for a pool of similar age ranged from about $14,000 to $16,000. $15,000 is within both indications.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">c</div>
+        <div class="c"><span class="vh">Condition: </span>Provide support for the $5,000 adjustment for the 3-car vs 2-car garage.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Garage, 3-car vs 2-car ($5,000).</strong> Two paired sales within the subject subdivision each indicated about $5,000.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">d</div>
+        <div class="c"><span class="vh">Condition: </span>Comparable 3 received a $20,000 condition adjustment (C4 vs C3). Please explain how this was derived.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Comparable 3 condition ($20,000, C4 vs C3).</strong> MLS photos and agent remarks show Comparable 3 had its original 1998 kitchen and baths at the time of sale. The subject's kitchen and baths were fully updated in 2023. Two paired sales of similar homes differing mainly in update level indicated $18,000 and $24,000. $20,000 was applied.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">e</div>
+        <div class="c"><span class="vh">Condition: </span>Net adjustments on Comparable 3 are 18%. Please comment.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Answered, p. 11</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Comparable 3 net adjustment (18%).</strong> Comparable 3 is the only recent sale on the subject's street and was retained for that reason. Because of its higher adjustments it was given the least weight (15%) in reconciliation, as stated on page 11.</div>
+      </div>
+      <div class="cg-close"><span class="t-label">Closing, from your notes</span>No adjustment amounts or the opinion of value were changed in response to this request. <span class="flag">[APPRAISER: confirm before sending.]</span></div>
+      <div class="cg-value" role="img" aria-label="Opinion of value: hatched out. Appraiser only. Not read, suggested or written by Stip.">
+        <div class="lab" aria-hidden="true"><span class="t-label">Opinion of value</span><br>Reported from your notes. Stip writes no figure.</div>
+        <div class="hz" aria-hidden="true"><span>Appraiser only. Not read, suggested or written by Stip.</span></div>
+      </div>
+      <div class="cg-sum">
+        <div class="t-label">Items<b>5</b></div>
+        <div class="t-label">Answered<b>1</b></div>
+        <div class="t-label">Quick fix<b>0</b></div>
+        <div class="t-label">Your input<b>4</b></div>
+        <div class="t-label">Appraiser only<b>0</b></div>
+        <div class="t-label">Flags<b>1</b></div>
+      </div>
+      <div class="cg-sig" aria-label="Signature strip, left blank for the appraiser">
+        <div><span class="t-label">Appraiser signature</span></div>
+        <div><span class="t-label">State certification #</span></div>
+        <div><span class="t-label">Date of response</span></div>
+      </div>
+      <div class="inset">
+        <h3 class="t-h3">What the draft did not do</h3>
+        <ul class="checks">
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not propose different adjustment amounts or a different method.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It used only the figures the appraiser supplied. Where the notes gave a range, the draft repeated the range and did not invent precision.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not argue that the lender's question was unreasonable.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="s3" aria-labelledby="h-s3">
+    <div class="ml" aria-hidden="true">Sample 3</div>
+    <div class="bd flush">
+      <div class="inset">
+        <p class="t-label">Sample 3 · Clerical mismatches, a missed contract amendment, a license date</p>
+        <h2 class="t-h2" id="h-s3">Typos and data-field mismatches</h2>
+        <p class="measure">Sample. The request, property, AMC, people and figures below are invented to show the kind of draft Stip produces. They are not from a real assignment. The subject address is replaced with [subject], as we ask you to do. Comparable addresses stay.</p>
+      </div>
+      <div class="meta meta-top">
+        <div><span class="t-label">Request</span><b>Quality control</b></div>
+        <div><span class="t-label">Client</span><b>Sample Appraisal Management Co.</b></div>
+        <div><span class="t-label">Subject</span><b>[subject], Sampleton, CA</b></div>
+        <div><span class="t-label">Loan</span><b>SAMPLE-3003</b></div>
+        <div><span class="t-label">Form</span><b>URAR</b></div>
+      </div>
+      <div class="inbox">
+        <div><span class="t-label">The revision request, as received</span><pre class="received">From: Quality Control, Sample Appraisal Management Co.
+Loan: SAMPLE-3003   Subject: [subject], Sampleton, CA 95000
+
+The following items require correction:
+1. Year built is 1987 in the Subject section but 1978 in the sales grid.
+2. Bath count is 2.1 in the Subject section and 2.0 in the sales grid.
+3. Contract price is $412,000. The purchase agreement in our file shows $415,000 per amendment dated 09/30. Please reconcile.
+4. Zoning classification field is blank.
+5. The photo for Comparable 2 shows house number 1407. Comparable 2 is 1417.
+6. Appraiser license expiration date shows 2025.</pre></div>
+        <div><span class="t-label">The appraiser's notes, as typed</span><ul class="notes">
+          <li>Year built: 1978 is right (county record and original permit). Fix page 1.</li>
+          <li>Baths: 2 full + 1 half. Grid was wrong. Now 2.1 in both.</li>
+          <li>Contract: I never received the 09/30 amendment. Received it today from the AMC. Price $415,000, no other terms changed, no concessions. Analysis added. No change to my opinion of value.</li>
+          <li>Zoning: R-1 (single family residential), per city zoning map.</li>
+          <li>Comp 2 photo: wrong MLS photo uploaded. Replaced with the correct front photo of 1417.</li>
+          <li>License: renewed, now expires 11/2027. Updated.</li>
+        </ul></div>
+      </div>
+      <div class="cg-open"><span class="t-label">Opening line</span>Thank you for catching these. All six items have been corrected or addressed, and the revised report is attached.</div>
+      <div class="cg-head" aria-hidden="true"><div class="t-label">No</div><div class="t-label">Condition, as received</div><div class="t-label">Group</div><div class="t-label">Drafted response, edit before signing</div></div>
+      <div class="cg-row">
+        <div class="n">1</div>
+        <div class="c"><span class="vh">Condition: </span>Year built is 1987 in the Subject section but 1978 in the sales grid.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>Corrected to 1978 in the Subject section, matching the sales grid. 1978 is confirmed by county records and the original building permit.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">2</div>
+        <div class="c"><span class="vh">Condition: </span>Bath count is 2.1 in the Subject section and 2.0 in the sales grid.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>The subject has 2 full baths and 1 half bath. The sales grid has been corrected to 2.1.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">3</div>
+        <div class="c"><span class="vh">Condition: </span>Contract price is $412,000. The purchase agreement in our file shows $415,000 per amendment dated 09/30. Please reconcile.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>The 09/30 amendment was not in the appraiser's original assignment package. It has now been received and analyzed. The contract section reflects the amended price of $415,000. No other terms changed and no concessions were noted. The amendment did not change the opinion of value. <span class="flag">[APPRAISER: confirm item 3 reflects your conclusion before sending.]</span></div>
+      </div>
+      <div class="cg-row">
+        <div class="n">4</div>
+        <div class="c"><span class="vh">Condition: </span>Zoning classification field is blank.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>Completed as R-1 (single-family residential), per the city zoning map.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">5</div>
+        <div class="c"><span class="vh">Condition: </span>The photo for Comparable 2 shows house number 1407. Comparable 2 is 1417.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>The incorrect photo has been replaced with the front photo of 1417.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">6</div>
+        <div class="c"><span class="vh">Condition: </span>Appraiser license expiration date shows 2025.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span>Updated to the current expiration date of 11/2027.</div>
+      </div>
+      <div class="cg-value" role="img" aria-label="Opinion of value: hatched out. Appraiser only. Not read, suggested or written by Stip.">
+        <div class="lab" aria-hidden="true"><span class="t-label">Opinion of value</span><br>Reported from your notes. Stip writes no figure.</div>
+        <div class="hz" aria-hidden="true"><span>Appraiser only. Not read, suggested or written by Stip.</span></div>
+      </div>
+      <div class="cg-sum">
+        <div class="t-label">Items<b>6</b></div>
+        <div class="t-label">Answered<b>0</b></div>
+        <div class="t-label">Quick fix<b>5</b></div>
+        <div class="t-label">Your input<b>1</b></div>
+        <div class="t-label">Appraiser only<b>0</b></div>
+        <div class="t-label">Flags<b>1</b></div>
+      </div>
+      <div class="cg-sig" aria-label="Signature strip, left blank for the appraiser">
+        <div><span class="t-label">Appraiser signature</span></div>
+        <div><span class="t-label">State certification #</span></div>
+        <div><span class="t-label">Date of response</span></div>
+      </div>
+      <div class="inset">
+        <h3 class="t-h3">What the draft did not do</h3>
+        <ul class="checks">
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not treat the higher contract price as a reason to revisit the value. It reported the appraiser's own conclusion and flagged it for confirmation.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not apologize at length or add filler. Clerical fixes get a short table.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="s4" aria-labelledby="h-s4">
+    <div class="ml" aria-hidden="true">Sample 4</div>
+    <div class="bd flush">
+      <div class="inset">
+        <p class="t-label">Sample 4 · The borrower's agent sent three sales</p>
+        <h2 class="t-h2" id="h-s4">"Please consider these comps"</h2>
+        <p class="measure">Sample. The request, property, AMC, people and figures below are invented to show the kind of draft Stip produces. They are not from a real assignment. The subject address is replaced with [subject], as we ask you to do. Comparable addresses stay.</p>
+      </div>
+      <div class="meta meta-top">
+        <div><span class="t-label">Request</span><b>Consider additional sales</b></div>
+        <div><span class="t-label">Client</span><b>Sample Home Lending (via AMC portal)</b></div>
+        <div><span class="t-label">Subject</span><b>[subject], Sampleton, FL</b></div>
+        <div><span class="t-label">Loan</span><b>SAMPLE-4004</b></div>
+        <div><span class="t-label">Form</span><b>URAR</b></div>
+      </div>
+      <div class="inbox">
+        <div><span class="t-label">The revision request, as received</span><pre class="received">From: Sample Home Lending, via AMC portal
+Loan: SAMPLE-4004   Subject: [subject], Sampleton, FL 34000
+
+The borrower's agent has provided the following sales, which they believe are more comparable to the subject. Please consider these sales and comment. Revise the report if warranted.
+
+A) 5108 Cedar Glen Ct   closed 04/2026
+B) 221 Marsh Wren Ln    closed 11/2025
+C) 39 Harbor View Dr    pending</pre></div>
+        <div><span class="t-label">The appraiser's notes, as typed</span><ul class="notes">
+          <li>Subject: 1,850 sq ft one-story, built 1996, C3, no pool, interior lot in Heron Point.</li>
+          <li>A) Cedar Glen: 1,910 sq ft, fully remodeled 2025 (C2) per MLS, pool, lake lot. Superior condition, pool and view. Would need large adjustments in 3 categories. My comps 1 and 2 are both C3, no pool, same subdivision.</li>
+          <li>B) Marsh Wren: across Gulf Blvd in Palm Isles, golf course lot, HOA with clubhouse and pool. Different market area and amenity package. Sold 11 months before effective date; I have 3 sales in the subject subdivision within 6 months.</li>
+          <li>C) Harbor View: pending, not closed. I already show 2 pending sales as listings on page 8 for market support. Contract price not available.</li>
+          <li>Conclusion: considered all three. No change to comps or value.</li>
+          <li>Note: if the borrower wants to formally challenge the value, that goes through the lender's reconsideration of value process.</li>
+        </ul></div>
+      </div>
+      <div class="cg-open"><span class="t-label">Opening line</span>Thank you for passing these along. Each sale was considered. Comments are below and have been added to the report as an addendum.</div>
+      <div class="cg-head" aria-hidden="true"><div class="t-label">No</div><div class="t-label">Condition, as received</div><div class="t-label">Group</div><div class="t-label">Drafted response, edit before signing</div></div>
+      <div class="cg-row">
+        <div class="n">A</div>
+        <div class="c"><span class="vh">Condition: </span>5108 Cedar Glen Ct, closed 04/2026.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>5108 Cedar Glen Ct (closed 04/2026).</strong> Considered. MLS records show this home was fully remodeled in 2025 and has an inground pool and a lake lot. The subject has none of these features and was rated C3. Using this sale would require significant adjustments for condition, pool and view. Comparables 1 and 2 are in the subject's subdivision, have similar condition ratings and no pools, and needed smaller adjustments, so they were considered more reliable indicators.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">B</div>
+        <div class="c"><span class="vh">Condition: </span>221 Marsh Wren Ln, closed 11/2025.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>221 Marsh Wren Ln (closed 11/2025).</strong> Considered. This sale is in Palm Isles, across Gulf Blvd, on a golf course lot in an HOA with a clubhouse and community pool. That is a different market area and amenity package from the subject's subdivision. It also closed 11 months before the effective date, while three sales within the subject subdivision closed within the prior 6 months.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">C</div>
+        <div class="c"><span class="vh">Condition: </span>39 Harbor View Dr, pending.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Answered, p. 8</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>39 Harbor View Dr (pending).</strong> This sale has not closed and its contract price is not available. Pending sales in the subject's market are already reported as listings on page 8 for market support.</div>
+      </div>
+      <div class="cg-close"><span class="t-label">Closing, from your notes</span>After considering these sales, the comparables selected and the opinion of value were not changed. If the borrower wishes to formally request a reconsideration of value, that request can be submitted through the lender's reconsideration of value process. <span class="flag">[APPRAISER: confirm your conclusion and whether you want the last paragraph included.]</span></div>
+      <div class="cg-value" role="img" aria-label="Opinion of value: hatched out. Appraiser only. Not read, suggested or written by Stip.">
+        <div class="lab" aria-hidden="true"><span class="t-label">Opinion of value</span><br>Reported from your notes. Stip writes no figure.</div>
+        <div class="hz" aria-hidden="true"><span>Appraiser only. Not read, suggested or written by Stip.</span></div>
+      </div>
+      <div class="cg-sum">
+        <div class="t-label">Items<b>3</b></div>
+        <div class="t-label">Answered<b>1</b></div>
+        <div class="t-label">Quick fix<b>0</b></div>
+        <div class="t-label">Your input<b>2</b></div>
+        <div class="t-label">Appraiser only<b>0</b></div>
+        <div class="t-label">Flags<b>1</b></div>
+      </div>
+      <div class="cg-sig" aria-label="Signature strip, left blank for the appraiser">
+        <div><span class="t-label">Appraiser signature</span></div>
+        <div><span class="t-label">State certification #</span></div>
+        <div><span class="t-label">Date of response</span></div>
+      </div>
+      <div class="inset">
+        <h3 class="t-h3">What the draft did not do</h3>
+        <ul class="checks">
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not treat the agent's sales as a reason to move the value, and it did not argue against the borrower or agent personally.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It took each sale seriously and explained the appraiser's reasoning from the appraiser's notes. Lenders are allowed to ask an appraiser to consider additional comparable sales (Regulation Z, 12 CFR 1026.42(c)(3)(i)), so a reply that considers them and explains the decision is the professional response.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It pointed to the formal reconsideration of value route instead of reopening the analysis informally.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="s5" aria-labelledby="h-s5">
+    <div class="ml" aria-hidden="true">Sample 5</div>
+    <div class="bd flush">
+      <div class="inset">
+        <p class="t-label">Sample 5 · Weights vs commentary, levels, area terms, the pool row</p>
+        <h2 class="t-h2" id="h-s5">A UAD 3.6 field question</h2>
+        <p class="measure">Sample. The request, property, AMC, people and figures below are invented to show the kind of draft Stip produces. They are not from a real assignment. The subject address is replaced with [subject], as we ask you to do. Comparable addresses stay.</p>
+      </div>
+      <div class="meta meta-top">
+        <div><span class="t-label">Request</span><b>Revision #1</b></div>
+        <div><span class="t-label">Client</span><b>Sample Valuation Services (AMC)</b></div>
+        <div><span class="t-label">Subject</span><b>[subject], Sampleton, TX</b></div>
+        <div><span class="t-label">Loan</span><b>SAMPLE-5005</b></div>
+        <div><span class="t-label">Form</span><b>URAR (UAD 3.6)</b></div>
+      </div>
+      <p class="src-job">The four conditions are modeled on issues in Fannie Mae and Freddie Mac, <a href="https://sf.freddiemac.com/docs/pdf/uad-lessons-learned-job-aid.pdf">UAD 3.6 Job Aid: Guidance for Appraisers through Lessons Learned</a> (version 1.0, June 23, 2026), items 1(a) to 1(b), 3, 7 and 8.</p>
+      <div class="inbox">
+        <div><span class="t-label">The revision request, as received</span><pre class="received">From: Collateral Review, Sample Valuation Services (AMC)
+Loan: SAMPLE-5005   Subject: [subject], Sampleton, TX 78000
+Form: URAR (UAD 3.6)
+
+1. Sales Comparison Approach: Comparable Weight is reported as Comp 1 50%, Comp 2 30%, Comp 3 20%. The Reconciliation of Sales Comparison Approach commentary states "all comparables were given equal consideration." Please reconcile.
+2. Unit Interior: Levels in Unit is 2, but Level and Room Detail lists 3 levels (including Basement). Please correct.
+3. Commentary refers to "GLA." Please use UAD 3.6 area terminology consistent with the Area Breakdown.
+4. The inground pool was entered in an added "Other" row in the General Information section of the grid. Please report it in Property Amenities as a Water Feature.</pre></div>
+        <div><span class="t-label">The appraiser's notes, as typed</span><ul class="notes">
+          <li>Weights are what I intended. Comp 1 is closest, most recent and most similar. The "equal consideration" sentence is old canned text from my 2.6 template. Replace it.</li>
+          <li>Basement counts as a level. Levels in Unit should be 3.</li>
+          <li>Replace "GLA" with "finished area above grade" everywhere in my commentary.</li>
+          <li>Pool moved to Property Amenities, Water Feature row. Same $15,000 adjustment, no other change.</li>
+          <li>No change to the opinion of value.</li>
+        </ul></div>
+      </div>
+      <div class="cg-open"><span class="t-label">Opening line</span>Thank you. All four items have been corrected in the revised UAD 3.6 report.</div>
+      <div class="cg-head" aria-hidden="true"><div class="t-label">No</div><div class="t-label">Condition, as received</div><div class="t-label">Group</div><div class="t-label">Drafted response, edit before signing</div></div>
+      <div class="cg-row">
+        <div class="n">1</div>
+        <div class="c"><span class="vh">Condition: </span>Sales Comparison Approach: Comparable Weight is reported as Comp 1 50%, Comp 2 30%, Comp 3 20%. The Reconciliation of Sales Comparison Approach commentary states "all comparables were given equal consideration." Please reconcile.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Needs your input</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Comparable Weight and reconciliation commentary.</strong> The reported weights (Comparable 1 at 50%, Comparable 2 at 30%, Comparable 3 at 20%) reflect the appraiser's analysis. The commentary sentence stating equal consideration was carried over in error and has been replaced with:<blockquote>"Comparable 1 received the most weight (50%) as the closest, most recent and most similar sale. Comparable 2 received 30% and Comparable 3 received 20% because they required larger adjustments."</blockquote><span class="flag">[APPRAISER: edit this sentence so it states your actual reasoning.]</span></div>
+      </div>
+      <div class="cg-row">
+        <div class="n">2</div>
+        <div class="c"><span class="vh">Condition: </span>Unit Interior: Levels in Unit is 2, but Level and Room Detail lists 3 levels (including Basement). Please correct.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Levels in Unit.</strong> Corrected to 3, so it matches the three rows in Level and Room Detail (Basement, Level 1, Level 2).</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">3</div>
+        <div class="c"><span class="vh">Condition: </span>Commentary refers to "GLA." Please use UAD 3.6 area terminology consistent with the Area Breakdown.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Area terminology.</strong> References to "GLA" in the commentary have been replaced with "finished area above grade," consistent with the Area Breakdown.</div>
+      </div>
+      <div class="cg-row">
+        <div class="n">4</div>
+        <div class="c"><span class="vh">Condition: </span>The inground pool was entered in an added "Other" row in the General Information section of the grid. Please report it in Property Amenities as a Water Feature.</div>
+        <div class="g"><span class="vh">Group: </span><span class="gtag">Quick fix</span></div>
+        <div class="r"><span class="vh">Drafted response: </span><strong>Inground pool.</strong> Moved from the added row in General Information to the Property Amenities section as a Water Feature. The adjustment amount is unchanged.</div>
+      </div>
+      <div class="cg-close"><span class="t-label">Closing, from your notes</span>These were reporting corrections. The opinion of value did not change.</div>
+      <div class="cg-value" role="img" aria-label="Opinion of value: hatched out. Appraiser only. Not read, suggested or written by Stip.">
+        <div class="lab" aria-hidden="true"><span class="t-label">Opinion of value</span><br>Reported from your notes. Stip writes no figure.</div>
+        <div class="hz" aria-hidden="true"><span>Appraiser only. Not read, suggested or written by Stip.</span></div>
+      </div>
+      <div class="cg-sum">
+        <div class="t-label">Items<b>4</b></div>
+        <div class="t-label">Answered<b>0</b></div>
+        <div class="t-label">Quick fix<b>3</b></div>
+        <div class="t-label">Your input<b>1</b></div>
+        <div class="t-label">Appraiser only<b>0</b></div>
+        <div class="t-label">Flags<b>1</b></div>
+      </div>
+      <div class="cg-sig" aria-label="Signature strip, left blank for the appraiser">
+        <div><span class="t-label">Appraiser signature</span></div>
+        <div><span class="t-label">State certification #</span></div>
+        <div><span class="t-label">Date of response</span></div>
+      </div>
+      <div class="inset">
+        <h3 class="t-h3">What the draft did not do</h3>
+        <ul class="checks">
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not change the comparable weights. It rewrote the commentary to match the weights the appraiser had already reported, and asked the appraiser to edit the reasoning.</span></li>
+          <li><i class="cb h" aria-hidden="true"></i><span>It did not move the pool adjustment amount. It moved only the row.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="next" aria-labelledby="h-next">
+    <div class="ml" aria-hidden="true">Your turn</div>
+    <div class="bd">
+      <h2 class="t-h2" id="h-next">Send one of yours. The first draft is free.</h2>
+      <p class="measure">Paste or forward a revision request with the borrower name, subject address and loan number removed, plus a few lines of notes. The draft comes back the same business day if it arrives by 2 pm US Central. Each draft is written with Claude, an AI model, and checked line by line by a person before it reaches you.</p>
+      <div class="ctas">
+        <a class="btn" href="index.html#draft">Get a free draft</a>
+        <a class="btn sec2" href="index.html#price">See the price</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <div class="ft" aria-hidden="true">
+    <span>Stip Form ST-1 · Samples · October 2026</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+
+<footer class="legal">
+  <p>Stip. {{BUSINESS_ADDRESS}}. <a href="mailto:{{REPLY_EMAIL}}">{{REPLY_EMAIL}}</a></p>
+  <p>Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC. All samples are invented and are not from real assignments.</p>
+</footer>
+</body>
+</html>

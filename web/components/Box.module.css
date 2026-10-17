@@ -1,0 +1,75 @@
+/* Box with label: DESIGN.md 5.4 */
+.box {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  margin: 0 0 var(--s4);
+}
+.box > :global(.t-label) {
+  display: block;
+  padding: var(--s2) var(--s3);
+  background: var(--tint);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+.entry {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  border-bottom: 1px solid var(--rule2);
+}
+.entry:last-child {
+  border-bottom: 0;
+}
+.entry > * {
+  padding: var(--s2) var(--s3);
+}
+.entry :global(.t-label) {
+  border-right: 1px solid var(--rule2);
+  display: flex;
+  align-items: flex-start;
+}
+.sampleTag {
+  font-family: var(--f-typed);
+  font-size: 0.8125rem;
+  color: var(--ink2);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* The hatched value box: DESIGN.md 5.6 */
+.vrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  border-bottom: 1px solid var(--rule2);
+}
+.vrow span {
+  padding: var(--s2) var(--s3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.vrow i {
+  background: var(--hatch);
+  border-left: 1px solid var(--rule);
+}
+.only {
+  padding: var(--s3);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@media (max-width: 759px) {
+  .entry {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .vrow i {
+    background: none;
+    border: 1px dashed CanvasText;
+  }
+}

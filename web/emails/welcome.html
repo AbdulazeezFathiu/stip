@@ -1,0 +1,234 @@
+<!doctype html>
+<!--
+SUBJECT: Welcome to Stip: how to send your first request
+
+PLACEHOLDERS
+{{FIRST_NAME}}           New member's first name
+{{REPLY_EMAIL}}          Stip's request and reply address on stiphq.com (e.g. drafts@stiphq.com) (requests are forwarded here)
+{{SITE_URL}}             Site root with no trailing slash (e.g. https://stiphq.com); "#draft" is appended for the paste form
+{{NEXT_BILLING_DATE}}    Date of the next $29 charge (e.g. Nov 17, 2026)
+{{BILLING_PORTAL_LINK}}  Stripe customer portal link where the member cancels
+{{FOUNDER_NAME}}         Full name of the person who checks every draft and signs this email
+{{BUSINESS_ADDRESS}}     Postal address of the business, one line
+
+TEMPLATE NOTES
+- No images, no tracking pixels, no tracked links.
+- "Coming" is used for the self-serve paste-and-draft tool only.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Welcome to Stip: how to send your first request</title>
+<style>
+:root { color-scheme: light dark; supported-color-schemes: light dark; }
+body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+@media screen and (max-width: 600px) {
+  .outer { padding: 0 !important; }
+  .sheet { border-left: 0 !important; border-right: 0 !important; }
+  .px { padding-left: 16px !important; padding-right: 16px !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .bg-desk { background-color: #0B0B0A !important; }
+  .bg-paper { background-color: #161615 !important; }
+  .bg-tint { background-color: #1F1F1D !important; }
+  .t-ink { color: #EDEDE8 !important; }
+  .t-ink2 { color: #A9A9A3 !important; }
+  .t-entry { color: #A3BBFF !important; }
+  .b-rule { border-color: #E2E2DC !important; }
+  .b-rule2 { border-color: #3B3B38 !important; }
+}
+[data-ogsb] .bg-desk { background-color: #0B0B0A !important; }
+[data-ogsb] .bg-paper { background-color: #161615 !important; }
+[data-ogsb] .bg-tint { background-color: #1F1F1D !important; }
+[data-ogsc] .t-ink { color: #EDEDE8 !important; }
+[data-ogsc] .t-ink2 { color: #A9A9A3 !important; }
+[data-ogsc] .t-entry { color: #A3BBFF !important; }
+</style>
+</head>
+<body class="bg-desk" bgcolor="#F2F2EE" style="margin:0;padding:0;background-color:#F2F2EE;">
+
+<!-- Hidden preheader -->
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Forward a revision request with a few lines of notes and a drafted reply comes back to you. Here is how.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+<table role="presentation" class="bg-desk" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F2F2EE" style="width:100%;background-color:#F2F2EE;">
+<tr>
+<td class="outer" align="center" valign="top" style="padding:24px 12px;">
+
+<!-- SHEET -->
+<table role="presentation" class="sheet bg-paper b-rule" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background-color:#FFFFFF;border:1px solid #111111;">
+
+<!-- HEADER -->
+<tr>
+<td class="b-rule" style="border-bottom:2px solid #111111;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="px t-ink b-rule" valign="middle" width="96" style="width:96px;padding:16px 16px 16px 24px;border-right:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:26px;font-weight:bold;letter-spacing:3px;color:#111111;">STIP</td>
+<td class="t-ink2" valign="middle" style="padding:16px 16px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Revision response desk</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- INTRO -->
+<tr>
+<td class="px t-ink" style="padding:24px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+<p style="margin:0 0 12px 0;">Hi {{FIRST_NAME}},</p>
+<p style="margin:0 0 12px 0;">Thank you for joining Stip as a founding member. This email covers what your membership includes, how to send a request and what Stip will never do.</p>
+<p style="margin:0;">Drafts are written with Claude, an AI model from Anthropic, and checked line by line by me before they reach you. You edit, sign and send. Stip never sends anything to a client.</p>
+</td>
+</tr>
+
+<!-- MEMBERSHIP: Now / Coming -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td colspan="2" class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">What your membership includes</td>
+</tr>
+<tr>
+<td class="t-ink2 b-rule2" width="58%" style="width:58%;padding:8px 12px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Now</td>
+<td class="t-ink2 b-rule2" width="42%" style="width:42%;padding:8px 12px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Coming</td>
+</tr>
+<tr>
+<td class="b-rule2" valign="top" style="padding:0;border-right:1px solid #C6C6C0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr><td class="t-ink b-rule2" style="padding:12px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">Drafts checked line by line by a person, back the same business day for requests in by 2 pm US Central, Monday to Friday</td></tr>
+<tr><td class="t-ink b-rule2" style="padding:12px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">Unlimited revision requests on your own assignments</td></tr>
+<tr><td class="t-ink" style="padding:12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">A private reply library on request, so drafts sound like you</td></tr>
+</table>
+</td>
+<td valign="top" class="t-ink" style="padding:12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#111111;">The self-serve paste-and-draft tool, at the same price</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- HOW TO SEND A REQUEST -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td colspan="2" class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">How to send a request</td>
+</tr>
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:24px;font-weight:bold;color:#111111;">1</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">Forward the revision request to <a class="t-entry" href="mailto:{{REPLY_EMAIL}}" style="color:#1B3B8C;text-decoration:underline;">{{REPLY_EMAIL}}</a>, or paste it at <a class="t-entry" href="{{SITE_URL}}#draft" style="color:#1B3B8C;text-decoration:underline;">{{SITE_URL}}#draft</a>.</td>
+</tr>
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:24px;font-weight:bold;color:#111111;">2</td>
+<td class="t-ink b-rule2" valign="top" style="padding:14px 16px;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">Remove the borrower name, subject address and loan number. Replace them with <span class="t-entry" style="font-family:'Courier New',Courier,monospace;color:#1B3B8C;">[borrower]</span>, <span class="t-entry" style="font-family:'Courier New',Courier,monospace;color:#1B3B8C;">[subject]</span> and <span class="t-entry" style="font-family:'Courier New',Courier,monospace;color:#1B3B8C;">[loan]</span>. Comparable addresses are fine to leave in.</td>
+</tr>
+<tr>
+<td class="t-ink b-rule2" width="44" valign="top" align="center" style="width:44px;padding:14px 0;border-right:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:24px;font-weight:bold;color:#111111;">3</td>
+<td class="t-ink" valign="top" style="padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">Add a few lines of notes in your own words: what you decided, what changed and what didn't.</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="px t-ink" style="padding:16px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+<p style="margin:0 0 12px 0;">Requests received by 2 pm US Central, Monday to Friday, come back as a drafted reply the same business day. Later requests come back by noon US Central the next business day.</p>
+<p style="margin:0;">The draft answers each item in order. <strong class="t-entry" style="font-family:'Courier New',Courier,monospace;color:#1B3B8C;">[APPRAISER]</strong> flags mark where your call is needed.</p>
+</td>
+</tr>
+
+<!-- WHAT STIP NEVER DOES -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<div class="t-ink" style="padding:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">What Stip never does</div>
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:2px solid #111111;">
+<tr>
+<td class="t-ink b-rule" style="padding:10px 14px;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:22px;font-weight:bold;letter-spacing:1px;color:#111111;">APPRAISER ONLY</td>
+</tr>
+<tr>
+<td class="t-ink" style="padding:12px 14px 14px 14px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+<p style="margin:0 0 8px 0;">Stip never forms, suggests, defends or changes an opinion of value.</p>
+<p style="margin:0 0 8px 0;">Stip never picks comps.</p>
+<p style="margin:0 0 8px 0;">Stip never proposes adjustments, weights or ratings.</p>
+<p style="margin:0 0 12px 0;">Stip never sends anything to your client, AMC or lender.</p>
+<p class="t-ink2" style="margin:0;font-size:15px;line-height:23px;color:#4B4B47;">A request that looks like value pressure is flagged "Appraiser only" and not drafted. The flag points you to the lender's formal reconsideration of value (ROV) process.</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<!-- BILLING -->
+<tr>
+<td class="px" style="padding:24px 24px 0 24px;">
+<table role="presentation" class="b-rule" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border:1px solid #111111;">
+<tr>
+<td colspan="2" class="bg-tint t-ink b-rule" bgcolor="#F2F2EE" style="padding:10px 12px;background-color:#F2F2EE;border-bottom:1px solid #111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#111111;">Billing</td>
+</tr>
+<tr>
+<td class="t-ink2 b-rule2" width="112" valign="top" style="width:112px;padding:12px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Plan</td>
+<td class="t-entry b-rule2" valign="top" style="padding:10px 12px;border-bottom:1px solid #C6C6C0;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:24px;color:#1B3B8C;">Founding member</td>
+</tr>
+<tr>
+<td class="t-ink2 b-rule2" width="112" valign="top" style="width:112px;padding:12px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Price</td>
+<td class="t-entry b-rule2" valign="top" style="padding:10px 12px;border-bottom:1px solid #C6C6C0;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:24px;color:#1B3B8C;">$29 a month, kept while you stay a member</td>
+</tr>
+<tr>
+<td class="t-ink2 b-rule2" width="112" valign="top" style="width:112px;padding:12px;border-right:1px solid #C6C6C0;border-bottom:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Next charge</td>
+<td class="t-entry b-rule2" valign="top" style="padding:10px 12px;border-bottom:1px solid #C6C6C0;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:24px;color:#1B3B8C;">{{NEXT_BILLING_DATE}}</td>
+</tr>
+<tr>
+<td class="t-ink2 b-rule2" width="112" valign="top" style="width:112px;padding:12px;border-right:1px solid #C6C6C0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4B4B47;">Cancel</td>
+<td class="t-entry" valign="top" style="padding:10px 12px;font-family:'Courier New',Courier,monospace;font-size:16px;line-height:24px;color:#1B3B8C;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;">Reply "cancel" or use <a class="t-entry" href="{{BILLING_PORTAL_LINK}}" style="color:#1B3B8C;text-decoration:underline;">{{BILLING_PORTAL_LINK}}</a></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="px t-ink" style="padding:12px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">If you cancel, you are not charged again and you keep drafting until the end of the month you already paid for.</td>
+</tr>
+
+<!-- SIGN-OFF -->
+<tr>
+<td class="px t-ink" style="padding:24px 24px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
+<p style="margin:0 0 12px 0;">I'm a software developer and I am not an appraiser. That is why Stip doesn't touch valuation: the judgment stays with you.</p>
+<p style="margin:0 0 12px 0;">Reply to this email with any question. It comes straight to me.</p>
+<p style="margin:0;">{{FOUNDER_NAME}}<br><span class="t-ink2" style="color:#4B4B47;">Stip</span></p>
+</td>
+</tr>
+
+<!-- FORM FOOTER LINE -->
+<tr>
+<td class="b-rule" style="border-top:1px solid #111111;padding:0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+<tr>
+<td class="px t-ink2" style="padding:10px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:17px;letter-spacing:0.4px;color:#4B4B47;">Stip Form ST-1 &middot; October 2026</td>
+<td class="px t-ink2" align="right" style="padding:10px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:17px;letter-spacing:0.4px;color:#4B4B47;text-align:right;">Page 1 of 1</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!-- /SHEET -->
+
+<!-- LEGAL FOOTER -->
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr>
+<td class="px t-ink2" style="padding:16px 24px 8px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#4B4B47;">
+<p style="margin:0 0 8px 0;">Drafted with Claude and checked by {{FOUNDER_NAME}} before sending.</p>
+<p style="margin:0 0 8px 0;">Privacy: each request and draft is deleted within 7 days of sending the draft, unless you ask to keep the reply in your library. Nothing you send is used to train any AI model, shared or sold, and Stip never contacts your clients.</p>
+<p style="margin:0 0 8px 0;">Stip &middot; {{BUSINESS_ADDRESS}} &middot; <a class="t-entry" href="mailto:{{REPLY_EMAIL}}" style="color:#1B3B8C;text-decoration:underline;">{{REPLY_EMAIL}}</a></p>
+<p style="margin:0 0 8px 0;">You got this email because you became a Stip founding member. To cancel, reply "cancel" or use <a class="t-entry" href="{{BILLING_PORTAL_LINK}}" style="color:#1B3B8C;text-decoration:underline;">the billing page</a>.</p>
+<p style="margin:0;">Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC.</p>
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+</body>
+</html>

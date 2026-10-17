@@ -1,0 +1,57 @@
+/* Buttons: DESIGN.md 5.8 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-form);
+  font-size: 0.9375rem;
+  line-height: 1.1;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  text-align: center;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+.btn:hover {
+  background: var(--entry);
+  border-color: var(--entry);
+  color: var(--paper);
+  text-decoration: none;
+}
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.btn.secondary:hover {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+.btn.sm {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+}
+/* A payment link that isn't configured: same shape, not a link, not clickable. */
+.btn.off {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+@media (max-width: 759px) {
+  :global(.ctas) .btn {
+    width: 100%;
+  }
+}

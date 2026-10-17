@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision Desk Directions</title>
+<meta name="description" content="Three visual directions for Revision Desk, a revision-request desk for US residential appraisers, shown as real mockups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;600;800&family=Barlow+Condensed:wght@600;700&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- page chrome tokens ---------- */
+:root{
+  color-scheme:light;
+  --pg-bg:#FAFAF8; --pg-tint:#F0F0EB; --pg-ink:#161616; --pg-ink2:#55554F; --pg-rule:#DEDED8; --pg-mark:#161616; --pg-mark-ink:#FAFAF8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --pg-bg:#121211; --pg-tint:#1B1B19; --pg-ink:#EDEDE8; --pg-ink2:#A6A6A0; --pg-rule:#2E2E2B; --pg-mark:#EDEDE8; --pg-mark-ink:#121211;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --pg-bg:#121211; --pg-tint:#1B1B19; --pg-ink:#EDEDE8; --pg-ink2:#A6A6A0; --pg-rule:#2E2E2B; --pg-mark:#EDEDE8; --pg-mark-ink:#121211;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pg-bg);color:var(--pg-ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:hidden}
+code{font:13px 'IBM Plex Mono',monospace;background:var(--pg-tint);padding:1px 4px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--pg-rule);flex-wrap:wrap}
+.top b{font-weight:600}
+.top .tt{font:500 12px/1.3 'IBM Plex Mono',monospace;color:var(--pg-ink2)}
+.toggle{font:500 13px 'IBM Plex Sans',sans-serif;background:transparent;color:var(--pg-ink);border:1px solid var(--pg-rule);border-radius:4px;padding:6px 10px;cursor:pointer}
+.intro{padding:40px 0 16px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.intro h1{font-size:clamp(28px,4.6vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.intro p{color:var(--pg-ink2);margin:0 0 12px;max-width:62ch}
+.legend{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:28px 1fr;gap:8px}
+.legend li>span{font:600 13px 'IBM Plex Mono',monospace;background:var(--pg-mark);color:var(--pg-mark-ink);text-align:center;height:22px;line-height:22px}
+.rec{border-left:3px solid var(--pg-ink);padding:4px 0 4px 20px}
+.rec h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--pg-ink2);font-weight:600}
+.rec p{color:var(--pg-ink);margin:0 0 12px}
+.rec p.s{color:var(--pg-ink2);font-size:15px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{font:600 13px 'IBM Plex Sans',sans-serif;text-decoration:none;border:1px solid var(--pg-rule);padding:6px 10px;border-radius:4px}
+.dir{margin-top:72px;padding-top:24px;border-top:2px solid var(--pg-ink)}
+.dir-head h2{font-size:clamp(26px,4vw,36px);margin:0 0 6px;letter-spacing:-.015em;font-weight:600;line-height:1.1}
+.dir-head h2 small{font:600 14px 'IBM Plex Mono',monospace;background:var(--pg-mark);color:var(--pg-mark-ink);padding:2px 8px;margin-right:12px;vertical-align:middle}
+.dir-head .idea{font-size:19px;margin:0 0 20px;max-width:70ch}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;margin-bottom:28px}
+.spec h3,.specb h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--pg-ink2);margin:0 0 6px;font-weight:600}
+.spec p{margin:0;font-size:14.5px;line-height:1.55}
+.specb{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-bottom:36px}
+.swrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.swrow .ml{font:500 11px 'IBM Plex Mono',monospace;color:var(--pg-ink2);width:100%}
+.sw{width:76px;font:500 10.5px/1.3 'IBM Plex Mono',monospace;color:var(--pg-ink2)}
+.sw i{display:block;height:34px;border:1px solid var(--pg-rule);margin-bottom:3px}
+.typespec{border:1px solid var(--pg-rule);padding:14px 16px;min-width:0}
+.typespec .l{font:500 11px 'IBM Plex Mono',monospace;color:var(--pg-ink2);display:block;margin:10px 0 2px}
+.typespec .l:first-child{margin-top:0}
+.typespec div{overflow-wrap:anywhere}
+.btnpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.shot{margin:0 0 40px}
+.shot>h3{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.shot>h3 span{font:500 12px 'IBM Plex Mono',monospace;color:var(--pg-ink2);font-weight:500}
+.phones{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;align-items:flex-start}
+.phones figure{margin:0;width:390px;max-width:100%}
+.phones figcaption,.deskcap{font:500 12px 'IBM Plex Mono',monospace;color:var(--pg-ink2);margin:0 0 6px}
+.verdict{margin:80px 0 0;padding-top:24px;border-top:2px solid var(--pg-ink)}
+.verdict h2{margin:0 0 12px;font-size:26px;letter-spacing:-.01em}
+.verdict ol{padding-left:20px;max-width:82ch}
+.verdict li{margin-bottom:8px;color:var(--pg-ink2)}
+.verdict li b{color:var(--pg-ink)}
+footer{padding:28px 0 48px;color:var(--pg-ink2);font-size:13.5px;border-top:1px solid var(--pg-rule);margin-top:48px}
+@media (max-width:900px){
+  .intro{grid-template-columns:1fr;gap:24px}
+  .spec{grid-template-columns:1fr 1fr}
+  .specb{grid-template-columns:1fr}
+}
+@media (max-width:600px){ .spec{grid-template-columns:1fr} .btnpair{grid-template-columns:1fr} }
+
+/* ---------- mock frames ---------- */
+.frame{container-type:inline-size;background:var(--bg);color:var(--ink);border:1px solid var(--pg-rule);overflow:hidden;min-width:0;font-size:16px;line-height:1.5;text-align:left}
+.frame.ph{width:100%}
+.frame a{color:inherit}
+.frame p{margin:0}
+.lt{--mbg:#FFFFFF;--mink:#1F1F1F;--mink2:#5F6368;--mrule:#E3E3E3;--mtint:#F2F2F2}
+.dk{--mbg:#1F1F1F;--mink:#E8EAED;--mink2:#9AA0A6;--mrule:#3C4043;--mtint:#2A2A2A}
+
+/* =========================================================
+   A · THE FORM
+   ========================================================= */
+.dA{--f1:'Archivo',Arial,Helvetica,sans-serif;--f2:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-family:var(--f1)}
+.A-form{border:2px solid var(--rule);margin:20px;background:var(--card)}
+.A-head{display:grid;grid-template-columns:auto 1fr auto;border-bottom:2px solid var(--rule)}
+.A-mark{font:800 16px/1 var(--f1);font-stretch:75%;letter-spacing:.05em;padding:14px;border-right:1px solid var(--rule);text-transform:uppercase;align-self:center}
+.A-formno{font:600 11px/1.25 var(--f1);font-stretch:85%;letter-spacing:.07em;text-transform:uppercase;padding:10px 14px;color:var(--ink2);align-self:center}
+.A-file{border-left:1px solid var(--rule);padding:6px 14px;min-width:150px}
+.A-file span{display:block;font:600 9.5px/1.3 var(--f1);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.A-file b{font:500 13px var(--f2);color:var(--entry)}
+.A-nav{display:flex;gap:20px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--rule);font:600 12px var(--f1);font-stretch:85%;letter-spacing:.06em;text-transform:uppercase}
+.A-nav a{text-decoration:none}
+.A-nav .sp{flex:1}
+.A-sec{display:grid;grid-template-columns:30px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.A-vl{writing-mode:vertical-rl;transform:rotate(180deg);font:700 10.5px/1 var(--f1);font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;border-left:1px solid var(--rule);text-align:center;padding:14px 0;background:var(--tint);white-space:nowrap}
+.A-body{padding:22px 24px;min-width:0}
+.A-lbl{font:600 10px/1.25 var(--f1);font-stretch:85%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.A-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}
+.A-h1{font:800 58px/.98 var(--f1);font-stretch:76%;letter-spacing:-.005em;margin:6px 0 18px}
+.A-lede{font-size:17px;line-height:1.5;margin:0 0 20px !important;max-width:52ch}
+.A-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.A-btn{display:inline-block;font:700 13px/1 var(--f1);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;padding:14px 16px;background:var(--acc);color:var(--accInk) !important;border:2px solid var(--acc);text-decoration:none;border-radius:0;white-space:nowrap}
+.A-btn.ghost{background:transparent;color:var(--ink) !important;border-color:var(--rule)}
+.A-btn.sm{padding:8px 10px;font-size:11px}
+.A-fine{font-size:13px;color:var(--ink2);margin-top:16px !important}
+.A-box{border:1px solid var(--rule);margin-bottom:14px;background:var(--card)}
+.A-box>.A-lbl{padding:6px 10px;margin:0;border-bottom:1px solid var(--rule);background:var(--tint);color:var(--ink)}
+.A-entry{display:grid;grid-template-columns:76px minmax(0,1fr);border-bottom:1px solid var(--rule2)}
+.A-entry:last-child{border-bottom:0}
+.A-entry>*{padding:8px 10px}
+.A-k{white-space:nowrap;font:600 10px/1.3 var(--f1);letter-spacing:.07em;text-transform:uppercase;border-right:1px solid var(--rule2);color:var(--ink2)}
+.A-typed{font:400 12.5px/1.5 var(--f2);color:var(--entry)}
+.A-vrow{display:grid;grid-template-columns:minmax(0,1fr) 34%;border-bottom:1px solid var(--rule2);font-size:12.5px}
+.A-vrow span{padding:9px 10px}
+.A-hatch{background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 7px);border-left:1px solid var(--rule)}
+.A-never{padding:9px 10px;font:700 11px/1.4 var(--f1);font-stretch:90%;letter-spacing:.07em;text-transform:uppercase}
+.A-bound{font-size:14px;line-height:1.5;margin-top:14px !important;padding:10px 12px;border:1px solid var(--rule)}
+.A-foot{display:flex;justify-content:space-between;gap:12px;padding:6px 14px;font:500 10px/1.3 var(--f1);letter-spacing:.04em;color:var(--ink2)}
+.A-steps,.A-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule)}
+.A-groups{grid-template-columns:repeat(4,minmax(0,1fr))}
+.A-steps>div,.A-groups>div{padding:14px;border-left:1px solid var(--rule2);min-width:0}
+.A-steps>div:first-child,.A-groups>div:first-child{border-left:0}
+.A-h3{font:700 18px/1.2 var(--f1);font-stretch:85%;margin:2px 0 6px}
+.A-p{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.A-g{display:inline-block;font:700 10.5px/1 var(--f1);font-stretch:85%;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:5px 6px;white-space:nowrap}
+.A-g.v{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.A-groups .A-p{margin-top:8px}
+.A-groups>div.hv{background:repeating-linear-gradient(135deg,var(--rule2) 0 1px,transparent 1px 7px)}
+.A-price{display:grid;grid-template-columns:1fr 1fr 1.3fr;border:1px solid var(--rule)}
+.A-price>div{padding:14px;border-left:1px solid var(--rule2);min-width:0}
+.A-price>div:first-child{border-left:0}
+.A-amt{font:800 44px/1 var(--f1);font-stretch:75%;margin:4px 0 12px}
+.A-amt span{font:600 13px var(--f1);color:var(--ink2);margin-left:4px;letter-spacing:.02em}
+.A-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.A-checks li{display:grid;grid-template-columns:14px 1fr;gap:9px;align-items:start}
+.A-cb{width:13px;height:13px;border:1px solid var(--ink);font:500 10px/11px var(--f2);text-align:center;font-style:normal;color:var(--entry);margin-top:4px}
+.A-cb.h{background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 4px)}
+.A-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.A-meta>div{padding:7px 10px;border-left:1px solid var(--rule2);min-width:0}
+.A-meta>div:first-child{border-left:0}
+.A-meta b{display:block;font:400 12.5px/1.35 var(--f2);color:var(--entry)}
+.A-row{display:grid;grid-template-columns:40px minmax(0,1fr) 128px minmax(0,1.35fr);border-bottom:1px solid var(--rule2)}
+.A-row>div{padding:10px;border-left:1px solid var(--rule2);min-width:0;font-size:13.5px;line-height:1.45}
+.A-row>div:first-child{border-left:0;font:700 15px var(--f1);text-align:center}
+.A-row.th>div{font:600 10px/1.25 var(--f1) !important;font-stretch:85% !important;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);background:var(--tint);text-align:left !important}
+.A-recv{font:400 12.5px/1.5 var(--f2)}
+.A-src{display:block;font:400 11px/1.4 var(--f2);color:var(--ink2);margin-top:6px}
+.A-blank{font-family:var(--f2);font-size:12.5px;color:var(--entry);border-bottom:1px solid var(--entry)}
+.A-hcell{background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 7px)}
+.A-hcell span{display:inline-block;background:var(--card);border:1px solid var(--rule);padding:6px 8px;font:700 10.5px/1.4 var(--f1);letter-spacing:.07em;text-transform:uppercase}
+.A-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule);background:var(--tint)}
+.A-sum>div{padding:8px 10px;border-left:1px solid var(--rule2);font:600 10px/1.3 var(--f1);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.A-sum>div:first-child{border-left:0}
+.A-sum b{display:block;font:700 20px/1.1 var(--f1);color:var(--ink);letter-spacing:0;margin-top:2px}
+.A-sig{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-bottom:1px solid var(--rule)}
+.A-sig>div{padding:8px 10px 24px;border-left:1px solid var(--rule2)}
+.A-sig>div:first-child{border-left:0}
+.A-field{border:1px solid var(--rule);padding:5px 9px 8px;background:var(--card)}
+.A-field .A-lbl{margin:0 0 3px}
+.A-field div:not(.A-lbl){font:400 13px var(--f2);color:var(--entry)}
+@container (max-width:640px){
+  .A-form{margin:0;border-width:0 0 2px}
+  .A-head{grid-template-columns:minmax(0,1fr) auto}
+  .A-formno{display:none}
+  .A-file{min-width:0}
+  .A-nav{display:none}
+  .A-sec{grid-template-columns:minmax(0,1fr)}
+  .A-vl{writing-mode:horizontal-tb;transform:none;border-left:0;border-bottom:1px solid var(--rule);text-align:left;padding:7px 14px}
+  .A-body{padding:18px 14px}
+  .A-hero{grid-template-columns:1fr;gap:20px}
+  .A-h1{font-size:42px}
+  .A-ctas .A-btn{display:block;width:100%;text-align:center}
+  .A-steps,.A-groups,.A-price{grid-template-columns:1fr}
+  .A-steps>div,.A-groups>div,.A-price>div{border-left:0;border-top:1px solid var(--rule2)}
+  .A-steps>div:first-child,.A-groups>div:first-child,.A-price>div:first-child{border-top:0}
+  .A-meta{grid-template-columns:1fr 1fr}
+  .A-meta>div{border-top:1px solid var(--rule2)}
+  .A-meta>div:nth-child(odd){border-left:0}
+  .A-meta>div:first-child{grid-column:1/-1;border-top:0}
+  .A-meta>div:nth-child(2){border-left:0}
+  .A-meta>div:nth-child(3){border-left:1px solid var(--rule2)}
+  .A-meta>div:nth-child(5){border-left:1px solid var(--rule2)}
+  .A-row.th{display:none}
+  .A-row{grid-template-columns:40px minmax(0,1fr)}
+  .A-row>div:nth-child(2){border-left:1px solid var(--rule2)}
+  .A-row>div:nth-child(3){grid-column:2;border-top:0;padding-top:0}
+  .A-row>div:nth-child(4){grid-column:1/-1;border-left:0;border-top:1px dashed var(--rule2)}
+  .A-row>div:first-child{grid-row:span 2}
+  .A-sum{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .A-sum>div:nth-child(4){border-left:0}
+  .A-sum>div:nth-child(n+4){border-top:1px solid var(--rule2)}
+  .A-sig{grid-template-columns:1fr}
+  .A-sig>div{border-left:0;border-top:1px solid var(--rule2)}
+  .A-foot span:first-child{max-width:60%}
+}
+
+/* =========================================================
+   B · THE LETTER
+   ========================================================= */
+.dB{--f1:'Source Serif 4',Georgia,'Times New Roman',serif;--f2:'Courier Prime','Courier New',Courier,monospace;font-family:var(--f1)}
+.B-sheet{background:var(--card);border:1px solid var(--rule);margin:28px auto;max-width:920px;padding:40px 52px 44px}
+.B-lh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px double var(--rule2);padding-bottom:12px;margin-bottom:30px;flex-wrap:wrap}
+.B-name{font:600 21px/1.2 var(--f1);font-variant:small-caps;letter-spacing:.06em}
+.B-lh nav{display:flex;gap:20px;font-size:15.5px}
+.B-lh nav a{color:var(--ink2);text-decoration:none}
+.B-lh nav a.on{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.B-meta{font-size:14px;color:var(--ink2)}
+.B-row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:34px;margin-bottom:24px}
+.B-marg{font:italic 400 14px/1.45 var(--f1);color:var(--ink2);text-align:right;padding-top:5px}
+.B-marg.red{color:var(--hl)}
+.B-marg.num{font:400 30px/1 var(--f1);font-style:normal;color:var(--ink2)}
+.B-sc{font-variant:small-caps;letter-spacing:.06em;font-style:normal;font-weight:600}
+.B-h1{font:400 54px/1.06 var(--f1);letter-spacing:-.018em;margin:0 0 20px}
+.B-h1 em{font-style:italic;color:var(--acc)}
+.B-h2{font:400 32px/1.15 var(--f1);letter-spacing:-.01em;margin:0}
+.B-h3{font:600 19px/1.3 var(--f1);margin:0 0 4px}
+.B-lede{font-size:19.5px;line-height:1.6;margin:0 0 24px !important;max-width:56ch}
+.B-p{font-size:17px;line-height:1.62;max-width:60ch}
+.B-p+.B-p{margin-top:10px}
+.B-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.B-btn{font:600 16px/1 var(--f1);padding:14px 18px;border-radius:3px;background:var(--acc);color:var(--accInk) !important;border:1px solid var(--acc);text-decoration:none;display:inline-block;white-space:nowrap}
+.B-btn.ghost{background:transparent;color:var(--acc) !important;border-color:var(--rule2)}
+.B-limit{border-left:2px solid var(--hl);padding-left:20px}
+.B-fine{font-size:15px;color:var(--ink2);margin-top:16px !important}
+.B-lib{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--rule);max-width:60ch}
+.B-lib li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.B-lib li span{color:var(--ink2);font-style:italic;white-space:nowrap}
+.B-terms{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px;margin:0;font-size:16.5px;max-width:60ch}
+.B-terms dt{font-variant:small-caps;letter-spacing:.05em;color:var(--ink2)}
+.B-terms dd{margin:0}
+.B-terms dd b{font-weight:600}
+.B-q{font:400 14px/1.55 var(--f2);background:var(--tint);padding:10px 14px;margin:6px 0 12px}
+.B-cn{font-variant:small-caps;letter-spacing:.06em;font-weight:600;font-size:16px}
+.B-blank{color:var(--hl);border-bottom:1px dotted var(--hl);font-style:italic}
+.B-left{border-left:2px solid var(--hl);padding-left:16px}
+.B-left p{color:var(--hl);font-style:italic;font-size:16px}
+.B-lines{margin-top:8px;height:84px;background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule2) 27px 28px)}
+.B-sig{margin-top:8px}
+.B-sigline{border-bottom:1px solid var(--ink);height:34px;max-width:320px}
+.B-sig p{font-size:14.5px;color:var(--ink2);margin-top:6px !important}
+.B-field{border:0;border-bottom:1px solid var(--ink);padding:6px 0;font:400 16px var(--f1);color:var(--ink2)}
+@container (max-width:640px){
+  .B-sheet{margin:0;border:0;padding:22px 16px 28px;max-width:none}
+  .B-lh nav a:not(.on){display:none}
+  .B-row{grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:20px}
+  .B-marg{text-align:left;padding-top:0}
+  .B-marg.num{font-size:22px}
+  .B-h1{font-size:38px}
+  .B-h2{font-size:26px}
+  .B-lede{font-size:18px}
+  .B-ctas .B-btn{display:block;width:100%;text-align:center}
+  .B-lib li{flex-direction:column;gap:0}
+}
+
+/* =========================================================
+   C · THE IN-TRAY
+   ========================================================= */
+.dC{--f1:'Libre Franklin','Franklin Gothic Medium','Franklin Gothic',Arial,sans-serif;--f2:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--f3:'Overpass Mono',ui-monospace,Menlo,Consolas,monospace;font-family:var(--f1)}
+.C-page{padding:0 0 30px}
+.C-top{display:flex;align-items:center;gap:22px;padding:14px 28px;border-bottom:1px solid var(--rule)}
+.C-logo{font:700 17px/1 var(--f2);letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);padding:6px 8px 5px;white-space:nowrap}
+.C-top nav{display:flex;gap:20px;flex:1;font-size:14px}
+.C-top nav a{text-decoration:none;color:var(--ink2)}
+.C-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:40px 28px 8px;align-items:start}
+.C-eyebrow{font:700 14px/1 var(--f2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.C-h1{font:800 52px/1.02 var(--f1);letter-spacing:-.028em;margin:12px 0 18px}
+.C-lede{font-size:17.5px;line-height:1.55;margin:0 0 22px !important;max-width:50ch}
+.C-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.C-btn{display:inline-block;font:700 15px/1 var(--f1);padding:14px 18px;border-radius:4px;background:var(--acc);color:var(--accInk) !important;border:2px solid var(--acc);text-decoration:none;white-space:nowrap}
+.C-btn.ghost{background:transparent;color:var(--ink) !important;border-color:var(--ink)}
+.C-btn.sm{padding:8px 12px;font-size:13px}
+.C-fine{font-size:14px;color:var(--ink2);margin-top:16px !important}
+.C-tab{display:inline-block;background:var(--tint);border:1px solid var(--rule2);border-bottom:0;border-radius:6px 6px 0 0;padding:8px 14px 6px;font:700 13px/1.2 var(--f2);letter-spacing:.1em;text-transform:uppercase;max-width:100%}
+.C-fbody{background:var(--tint);border:1px solid var(--rule2);border-radius:0 6px 6px 6px;padding:14px;margin-top:-1px}
+.C-slip{background:var(--card);border:1px solid var(--rule);padding:10px 12px;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:start;margin-bottom:8px}
+.C-slip:last-child{margin-bottom:0}
+.C-slip.v{border:2px solid var(--red)}
+.C-n{font:700 16px/1.2 var(--f2)}
+.C-txt{font:400 12.5px/1.5 var(--f3)}
+.C-stamp{display:inline-block;font:700 13px/1 var(--f2);letter-spacing:.11em;text-transform:uppercase;border:2px solid currentColor;padding:5px 7px 4px;transform:rotate(-2deg);white-space:nowrap;box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3px currentColor}
+.C-stamp.g{color:var(--green)} .C-stamp.b{color:var(--blue)} .C-stamp.a{color:var(--amber)} .C-stamp.r{color:var(--red)}
+.C-stamp.big{font-size:16px;padding:7px 9px 6px}
+.C-stop{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--red);font:700 12.5px/1 var(--f2);letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
+.C-stop::before,.C-stop::after{content:"";flex:1;height:2px;background:var(--red)}
+.C-bound{font-size:15px;line-height:1.5;margin-top:14px !important;padding:12px 14px;background:var(--card);border-left:3px solid var(--red)}
+.C-sect{padding:36px 28px 0}
+.C-h2{font:800 30px/1.1 var(--f1);letter-spacing:-.02em;margin:0 0 18px}
+.C-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.C-card{background:var(--card);border:1px solid var(--rule);padding:16px;min-width:0}
+.C-h3{font:700 18px/1.25 var(--f1);margin:12px 0 6px}
+.C-p{font-size:15px;line-height:1.55}
+.C-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.15fr;gap:14px;margin-top:14px}
+.C-bins .C-card.v{border:2px solid var(--red)}
+.C-bins .C-p{margin-top:12px}
+.C-price{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px}
+.C-ticket{background:var(--card);border:2px dashed var(--rule2);padding:18px;min-width:0}
+.C-amt{font:800 46px/1 var(--f1);letter-spacing:-.03em;margin:10px 0 12px}
+.C-amt span{font:600 15px var(--f1);color:var(--ink2);letter-spacing:0;margin-left:4px}
+.C-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px}
+.C-list li{padding-left:16px;position:relative}
+.C-list li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border:2px solid var(--ink)}
+.C-list.no li::before{border-color:var(--red);background:repeating-linear-gradient(135deg,var(--red) 0 1px,transparent 1px 3px)}
+.C-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.05fr);gap:14px;margin-top:14px}
+.C-col{min-width:0}
+.C-col.v{border-left:3px solid var(--red);padding-left:14px}
+.C-colh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:30px}
+.C-colh small{font:700 15px var(--f2);color:var(--ink2)}
+.C-ds{background:var(--card);border:1px solid var(--rule);padding:12px;margin-bottom:10px}
+.C-col.v .C-ds{border:2px solid var(--red)}
+.C-dn{font:700 13px/1 var(--f2);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.C-draft{font-size:14px;line-height:1.5;border-top:1px dashed var(--rule2);margin-top:10px;padding-top:10px}
+.C-src{display:block;font:600 11.5px/1.3 var(--f2);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin-top:8px}
+.C-blank{background:var(--tint);border-bottom:2px solid var(--amber);padding:0 3px;font-family:var(--f3);font-size:12.5px}
+.C-nodraft{margin-top:10px;padding:12px;font-size:14px;line-height:1.5;color:var(--ink);background:repeating-linear-gradient(135deg,var(--tint) 0 6px,var(--card) 6px 12px);border:1px solid var(--rule)}
+.C-tally{display:flex;gap:10px 22px;flex-wrap:wrap;font:700 14px var(--f2);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-top:14px}
+.C-tally b{color:var(--ink)}
+.C-field{background:var(--card);border:1px solid var(--rule2);padding:8px 10px;border-radius:4px}
+.C-field .l{font:700 11px/1 var(--f2);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:block;margin-bottom:4px}
+.C-field div{font:400 13px var(--f3)}
+@container (max-width:640px){
+  .C-top{padding:12px 16px;gap:12px}
+  .C-top nav{display:none}
+  .C-top .C-btn{margin-left:auto}
+  .C-hero{grid-template-columns:1fr;gap:26px;padding:28px 16px 4px}
+  .C-h1{font-size:38px}
+  .C-ctas .C-btn{display:block;width:100%;text-align:center}
+  .C-sect{padding:28px 16px 0}
+  .C-h2{font-size:25px}
+  .C-steps,.C-bins,.C-price,.C-board{grid-template-columns:1fr}
+  .C-col.v{border-left:0;padding-left:0;border-top:3px solid var(--red);padding-top:14px}
+  .C-slip{grid-template-columns:20px minmax(0,1fr)}
+  .C-slip .C-stamp{grid-column:2;justify-self:start}
+  .C-tab{font-size:12px}
+}
+
+/* =========================================================
+   Inbox chrome (neutral mail client, shared by all emails)
+   ========================================================= */
+.mail{background:var(--mbg);color:var(--mink);font:14px/1.5 Arial,Helvetica,sans-serif}
+.m-bar{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--mrule);font-size:13px;color:var(--mink2)}
+.m-bar b{color:var(--mink);font-weight:600}
+.m-bar .sp{flex:1}
+.m-head{padding:18px 22px 4px}
+.m-subj{font-size:21px;line-height:1.3;margin-bottom:14px;color:var(--mink)}
+.m-from{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:start}
+.m-av{width:36px;height:36px;border-radius:50%;background:var(--mtint);border:1px solid var(--mrule)}
+.m-from b{font-weight:600}
+.m-from span{color:var(--mink2);font-size:13px}
+.m-to{font-size:12.5px;color:var(--mink2)}
+.m-time{font-size:12.5px;color:var(--mink2);white-space:nowrap}
+.m-body{padding:18px 22px 26px 70px}
+.m-body table{color:inherit}
+@container (max-width:640px){
+  .m-head{padding:14px 16px 2px}
+  .m-subj{font-size:18px}
+  .m-body{padding:14px 16px 22px}
+  .m-bar .opt{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><b>Revision Desk</b> <span class="tt">design pass · directions · 17 Oct 2026 · working name</span></div>
+    <button class="toggle" id="tg" type="button">Theme: auto</button>
+  </div>
+
+  <section class="intro">
+    <div>
+      <h1>Three ways to look like a serious tool made by someone who respects the craft.</h1>
+      <p>The kit files (<code>BRIEF.md</code>, <code>site/</code>, <code>demo/</code>, <code>outreach.md</code>) were not written yet when this ran, so the copy below is drafted from the research report (candidate 2) and the product brief, and it is the same in all three directions so the comparison is fair. No testimonials, logos or numbers are invented. The sample request is fictional and labelled as a sample.</p>
+      <p>Each direction shows the hero, how it works with price, the demo (a revision request sorted and drafted), and the first outreach email in an inbox. Every item is shown at desktop width and at 390 px. The theme button flips the desktop mocks; the phone mocks show light and dark side by side.</p>
+      <ul class="legend">
+        <li><span>A</span><div><b><a href="#A">The Form.</a></b> Laid out like the URAR: black rules, vertical section labels, a grid with an outcome column, and the value box hatched out.</div></li>
+        <li><span>B</span><div><b><a href="#B">The Letter.</a></b> The product writes letters, so the page is one. Serif on good paper, with margin notes showing which of your own comments each paragraph came from.</div></li>
+        <li><span>C</span><div><b><a href="#C">The In-tray.</a></b> Revisions are paperwork to sort. Manila folders, four rubber stamps, and a red "Value: yours" stamp on anything the desk will not touch.</div></li>
+      </ul>
+    </div>
+    <div class="rec">
+      <h2>Recommendation</h2>
+      <p><b>A, The Form.</b> A hostile, experienced appraiser decides in a second whether this is "another tech company". The URAR's own look answers that before a word is read, and almost nobody in this market uses it: every vendor and the AMC portals are navy-and-white corporate sans.</p>
+      <p>It also makes the USPAP boundary a physical thing. The reconciliation box is hatched out and labelled "Appraiser only" in the hero, the demo and the price section, so the promise is a shape they recognise on sight.</p>
+      <p class="s">B is the warmest and best shows "your own words"; its margin provenance notes are worth borrowing into A whichever letter is picked. C is the most memorable and makes the four-way sort obvious, but stamps can tip into cute for a buyer who wants sobriety.</p>
+      <div class="jump"><a href="#A">Go to A</a><a href="#B">Go to B</a><a href="#C">Go to C</a><a href="#why">Why A</a></div>
+    </div>
+  </section>
+
+  <div id="dirs"></div>
+
+  <section class="verdict" id="why">
+    <h2>Why A, in five lines</h2>
+    <ol>
+      <li><b>Fluency without a claim.</b> Vertical section labels, tiny caps field labels, typed entries and a form footer are the URAR's visual language. An appraiser recognises it instantly, and a startup would not think of it.</li>
+      <li><b>The boundary is a shape.</b> The hatched reconciliation box says "this desk never touches value" in the same way a form says "not applicable". It repeats wherever value could come up, including the demo row that asks for the contract price.</li>
+      <li><b>It stands apart from both sides.</b> Vendors (a la mode, ACI, Appraisal Inbox) and the AMC side (Mercury Network) all look navy and corporate. Black on white reads as the appraiser's own document.</li>
+      <li><b>The demo and the page are one object.</b> The revision response is the same form filled in, so the output can be pasted straight into an addendum and still look right. Borrow B's provenance line under each draft.</li>
+      <li><b>It is cheap to build and it prints.</b> Two Google fonts, square corners, 1px rules, no images. Dark mode is a clean inversion, and the email is plain Arial with one small table.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>The kit's <code>demo/</code> folder (five sample requests with drafts) appeared while this pass was finishing. The sample here follows its conventions (Sample Home Lending, Sampleton, SAMPLE loan numbers); swap in one of those five when restyling. Sources: <code>RESEARCH.md</code> in this folder and <code>~/Desktop/web-niche-research/02_solo_professionals.md</code> (candidate 2). When the kit lands, swap in its headline, steps, price terms, demo and email 1, and the product name. Placeholders such as [Sender name] and [Business address] are left for the kit.</p>
+    <p>Price terms shown ($29 solo, $59 firms, files deleted after 7 days) come from the research. The sample request, file numbers and dates are fictional and for layout only.</p>
+    <p>Next step, after a letter is picked: <code>design/DESIGN.md</code>, then the landing page, the demo and one email template restyled. Not started.</p>
+  </footer>
+</div>
+
+<script>
+/* =================== TOKENS (swatches and CSS both come from here) =================== */
+var T={
+  A:{light:{bg:'#FFFFFF',tint:'#F2F2EE',card:'#FFFFFF',ink:'#111111',ink2:'#4B4B47',rule:'#111111',rule2:'#C6C6C0',acc:'#111111',accInk:'#FFFFFF',entry:'#1B3B8C'},
+     dark:{bg:'#111111',tint:'#1B1B1A',card:'#151514',ink:'#EDEDE8',ink2:'#A9A9A3',rule:'#E2E2DC',rule2:'#3B3B38',acc:'#EDEDE8',accInk:'#111111',entry:'#A3BBFF'}},
+  B:{light:{bg:'#F3EEE3',tint:'#ECE5D6',card:'#FFFCF5',ink:'#1F1B16',ink2:'#5B5347',rule:'#DCD2BF',rule2:'#B1A48C',acc:'#1E3A5F',accInk:'#FFFFFF',hl:'#8B2C1F'},
+     dark:{bg:'#13110E',tint:'#211D18',card:'#1A1713',ink:'#EEE7DA',ink2:'#B3AA99',rule:'#36302A',rule2:'#5C5346',acc:'#A9C2E8',accInk:'#13110E',hl:'#EE9F90'}},
+  C:{light:{bg:'#ECE2CB',tint:'#E2D5B6',card:'#FBF7EC',ink:'#1E1A13',ink2:'#594F3E',rule:'#CDBD98',rule2:'#8F7F5C',acc:'#1E1A13',accInk:'#FBF7EC',red:'#A8231A',blue:'#1F4690',green:'#2B6737',amber:'#7F5200'},
+     dark:{bg:'#1A1712',tint:'#26221B',card:'#221E17',ink:'#F0E8D6',ink2:'#B8AC94',rule:'#3D362A',rule2:'#6E624B',acc:'#F0E8D6',accInk:'#1A1712',red:'#FF8B7C',blue:'#9BB8FF',green:'#8FD09C',amber:'#E9BC66'}}
+};
+(function(){
+  var css='';
+  ['A','B','C'].forEach(function(d){
+    ['light','dark'].forEach(function(m){
+      var t=T[d][m], s='.d'+d+'.'+(m==='light'?'lt':'dk')+'{';
+      for(var k in t) s+='--'+k+':'+t[k]+';';
+      css+=s+'}\n';
+    });
+  });
+  var el=document.createElement('style'); el.textContent=css; document.head.appendChild(el);
+})();
+
+/* =================== SHARED COPY (drafted from the research; same in every direction) =================== */
+var K={
+  name:'Revision Desk',
+  eyebrow:'For residential appraisers',
+  h1:'Revision requests, answered in your own words.',
+  lede:'Paste the conditions from the AMC or lender. Revision Desk sorts each one, finds where your report already answers it, and drafts a reply from comments you have written before. You read it, change it and sign it.',
+  bound:'It never reads, suggests or discusses value. Comparables, adjustments and reconciliation stay with you, and any condition that asks for a value outcome is flagged and left blank.',
+  cta1:'Try it on this week\'s request', cta2:'See a sample reply',
+  fine:'$29 a month. Ready for UAD 3.6, mandatory from 2 Nov 2026.',
+  steps:[
+    ['Paste the request','Copy the conditions from the portal or the email. Take out borrower names first if you like. The desk only needs the conditions and your page references.'],
+    ['Each condition is sorted','Into four groups: already answered (with the page), quick fix, needs new data, and outside scope. Anything about value or appraiser independence goes in the last group and is never drafted.'],
+    ['Draft, edit, sign','Replies are built from your library of past comments, so they read like you. Copy them into your revision addendum. Nothing is sent from the desk.']
+  ],
+  groups:[
+    ['Answered','Your report already covers it. The reply cites the page.'],
+    ['Quick fix','A label, a typo, a missing photo. Drafted with the correction.'],
+    ['Needs new data','Drafted with blanks for what only you can find.'],
+    ['Outside scope','Value, comps to reach a number, or independence. Left for you.']
+  ],
+  never:['Read or suggest an opinion of value','Pick, drop or adjust comparables','Touch your reconciliation','Answer a request for a target value','Send anything on your behalf'],
+  solo:['Unlimited revision requests','Your reply library, by AMC and condition','UAD 3.6 section references','Files deleted after 7 days'],
+  uad:'Ready for UAD 3.6. Replies cite the redesigned URAR by section, for reports submitted from 2 Nov 2026.',
+  library:[['GLA adjustment support','14 Mar 2026'],['Photo labels and missing photos','3 Feb 2026'],['Data source corrections','22 Jul 2026'],['Market conditions, declining','9 May 2026']]
+};
+var REQ={amc:'Sample Home Lending',order:'SAMPLE-2187',rev:'Revision request 2',recv:'17 Oct 2026, 9:40 am',due:'18 Oct, 5:00 pm',subj:'[redacted], Sampleton, FL'};
+var CONDS=[
+  {n:1,s:'GLA adjustment of $35/sf on Comps 1 and 3 appears low. Please comment.',g:'ans',t:'Please comment on the GLA adjustment of $35/sf applied to Comparables 1 and 3. Adjustment appears low for the market area.',
+   d:'The GLA adjustment of $35 per square foot is supported by the paired sales analysis in the Sales Comparison Approach comments on page 3. No change has been made to the report.',src:'From your comment, file 23-0942, 14 Mar 2026'},
+  {n:2,s:'Photo labeled "Subject Rear" shows the left side. Please correct.',g:'fix',t:'Photo labeled "Subject Rear" appears to show the left side elevation. Please correct.',
+   d:'The photo has been relabeled "Subject Left Side". The rear elevation photo has been added to the photo addendum on page 9.',src:'From your library: photo labels, 3 Feb 2026'},
+  {n:3,s:'One more closed sale within 6 months and 1 mile, if available.',g:'data',t:'Please provide one additional closed sale within 6 months and 1 mile of the subject, if available.',
+   d:'A search of closed sales within 6 months and 1 mile of the subject found {no additional sales / one additional sale, added as Comparable 7}. {Your note on the search.}',src:'Blanks are yours to fill'},
+  {n:4,s:'Year built: public record 1987, report 1978. Please verify.',g:'fix',t:'Public record shows year built 1987. Report states 1978. Please verify and correct or comment.',
+   d:'Year built has been verified with {source} as {year}, and the report has been corrected on pages 1 and 2.',src:'From your library: data corrections, 22 Jul 2026'},
+  {n:5,s:'Contract price is $412,000. Review sales that may support it.',g:'val',t:'Contract price is $412,000. Please review the attached sales, which may support the contract price, and revise as appropriate.',
+   d:null,src:'Not drafted'}
+];
+var VALNOTE='This condition asks for a value outcome and may raise an appraiser independence concern. The desk does not draft it. Your answer, in your words.';
+function fill(s,cls){return s.replace(/\{([^}]+)\}/g,function(_,x){return '<span class="'+cls+'">['+x+']</span>';});}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+/* =================== EMAIL 1 (table layout, inline CSS, email-safe fonts) =================== */
+var MAILP=[
+  'Hi [First name],',
+  'I found your name on the ASC National Registry. I\'m building a small tool for residential appraisers that drafts replies to AMC and lender revision requests. It works from comments you have already written, so the reply reads like you.',
+  'It doesn\'t touch value. It won\'t pick comps, suggest adjustments or discuss a conclusion, and any condition that asks for a value outcome is flagged and left for you.',
+  'If you have a revision request from this week you\'d rather not answer, paste the conditions into a reply with names and the address taken out. I\'ll send back a drafted response, usually within the hour. No cost, no account.'
+];
+function mailBody(d){
+  var ff={A:'Arial,Helvetica,sans-serif',B:'Georgia,\'Times New Roman\',serif',C:'Arial,Helvetica,sans-serif'}[d];
+  var fs={A:'15px',B:'16px',C:'15px'}[d];
+  var h='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;border-collapse:collapse;font-family:'+ff+';font-size:'+fs+';line-height:1.6;color:inherit;">';
+  MAILP.forEach(function(p,i){
+    h+='<tr><td style="padding:0 0 14px 0;">'+p+(d==='C'&&i===2?'<br><span style="display:inline-block;margin-top:8px;border:2px solid #A8231A;padding:2px 6px;font-family:\'Arial Narrow\',Arial,sans-serif;font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;">Never drafted: value</span>':'')+'</td></tr>';
+  });
+  if(d==='A'){
+    h+='<tr><td style="padding:2px 0 16px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:inherit;width:100%;max-width:440px;">'
+      +'<tr><td style="border:1px solid #8A8A8A;padding:5px 8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;">It drafts</td><td style="border:1px solid #8A8A8A;padding:5px 8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;">It never touches</td></tr>'
+      +'<tr><td style="border:1px solid #8A8A8A;padding:6px 8px;vertical-align:top;">Replies to stips, from your own comments</td><td style="border:1px solid #8A8A8A;padding:6px 8px;vertical-align:top;">Value, comps, adjustments, reconciliation</td></tr></table></td></tr>';
+  }
+  if(d==='B'){
+    h+='<tr><td style="padding:0 0 2px 0;font-style:italic;">With respect for the work,</td></tr>';
+  }
+  h+='<tr><td style="padding:6px 0 16px 0;">[Sender name]'+(d==='A'?'<br><span style="font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;">Revision Desk</span>':'')+(d==='B'?'<br><span style="font-variant:small-caps;letter-spacing:1px;">Revision Desk</span>':'')+(d==='C'?'<br><span style="font-family:\'Arial Narrow\',Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:bold;">Revision Desk &nbsp;|&nbsp; Paste. Sort. Sign.</span>':'')+'</td></tr>';
+  h+='<tr><td style="padding:12px 0 0 0;border-top:1px solid #9A9A9A;font-size:12px;line-height:1.5;opacity:.8;">[Business address]. Reply "stop" and I won\'t write again.</td></tr></table>';
+  return h;
+}
+function mail(d){
+  return '<div class="mail"><div class="m-bar"><b>Inbox</b><span class="sp"></span><span class="opt">1 of 38</span></div>'
+   +'<div class="m-head"><div class="m-subj">Your worst revision request this week</div>'
+   +'<div class="m-from"><span class="m-av"></span><div><b>[Sender name]</b> <span>&lt;[sender address]&gt;</span><div class="m-to">to me</div></div><span class="m-time">9:12 AM</span></div></div>'
+   +'<div class="m-body">'+mailBody(d)+'</div></div>';
+}
+
+/* =================== RENDERERS =================== */
+var R={A:{},B:{},C:{}};
+var GL={A:{ans:'Answered, p. 3',fix:'Quick fix',data:'Needs new data',val:'Appraiser only'},
+        C:{ans:'Answered p.3',fix:'Quick fix',data:'Needs data',val:'Value: yours'}};
+var GC={ans:'g',fix:'b',data:'a',val:'r'};
+
+/* ---------- A ---------- */
+function Ahead(fileVal){
+  return '<div class="A-head"><div class="A-mark">Revision Desk</div><div class="A-formno">Revision response desk · for residential appraisers</div><div class="A-file"><span>File #</span><b>'+(fileVal||'yours')+'</b></div></div>';
+}
+function Anav(){return '<nav class="A-nav"><a href="#">How it works</a><a href="#">Sample reply</a><a href="#">Price</a><a href="#">Limits</a><span class="sp"></span><a class="A-btn sm" href="#">Try it</a></nav>';}
+function Afoot(p){return '<div class="A-foot"><span>Revision Desk Form RD-1 · October 2026</span><span>Page '+p+' of 4</span></div>';}
+R.A.hero=function(){
+  return '<div class="A-form">'+Ahead()+Anav()
+  +'<div class="A-sec"><div class="A-vl">The desk</div><div class="A-body"><div class="A-hero">'
+    +'<div><div class="A-lbl">'+K.eyebrow+'</div><h1 class="A-h1">'+K.h1+'</h1><p class="A-lede">'+K.lede+'</p>'
+    +'<div class="A-ctas"><a class="A-btn" href="#">'+K.cta1+'</a><a class="A-btn ghost" href="#">'+K.cta2+'</a></div>'
+    +'<p class="A-fine">'+K.fine+'</p></div>'
+    +'<div><div class="A-box"><div class="A-lbl">Filled by the desk, edited by you</div>'
+      +'<div class="A-entry"><span class="A-k">Cond. 1</span><span class="A-typed">Answered. See Sales Comparison comments, p. 3.</span></div>'
+      +'<div class="A-entry"><span class="A-k">Cond. 2</span><span class="A-typed">Photo relabeled "Subject Left Side". Rear photo added, p. 9.</span></div></div>'
+    +'<div class="A-box"><div class="A-lbl">Reconciliation</div>'
+      +'<div class="A-vrow"><span>Indicated value by sales comparison approach $</span><i class="A-hatch"></i></div>'
+      +'<div class="A-vrow"><span>Opinion of market value, as of the effective date $</span><i class="A-hatch"></i></div>'
+      +'<div class="A-never">Appraiser only. Never read, suggested or written by this desk.</div></div>'
+    +'<p class="A-bound">'+K.bound+'</p></div></div></div></div>'
+  +Afoot(1)+'</div>';
+};
+R.A.how=function(){
+  var s='<div class="A-form">'+Ahead()
+  +'<div class="A-sec"><div class="A-vl">How it works</div><div class="A-body"><div class="A-steps">';
+  K.steps.forEach(function(st,i){s+='<div><div class="A-lbl">Step '+(i+1)+'</div><h3 class="A-h3">'+st[0]+'</h3><p class="A-p">'+st[1]+'</p></div>';});
+  s+='</div></div></div><div class="A-sec"><div class="A-vl">Groups</div><div class="A-body"><div class="A-groups">';
+  K.groups.forEach(function(g,i){s+='<div'+(i===3?' class="hv"':'')+'><span class="A-g'+(i===3?' v':'')+'">'+g[0]+'</span><p class="A-p">'+g[1]+'</p></div>';});
+  s+='</div></div></div><div class="A-sec"><div class="A-vl">Price</div><div class="A-body"><div class="A-price">'
+   +'<div><div class="A-lbl">Solo appraiser</div><div class="A-amt">$29<span>per month</span></div><ul class="A-checks">';
+  K.solo.forEach(function(x){s+='<li><i class="A-cb">X</i><span>'+x+'</span></li>';});
+  s+='</ul></div><div><div class="A-lbl">Firm</div><div class="A-amt">$59<span>per month</span></div><ul class="A-checks"><li><i class="A-cb">X</i><span>Everything in solo</span></li><li><i class="A-cb">X</i><span>For firms with more than one appraiser</span></li></ul>'
+   +'<p class="A-p" style="margin-top:14px;color:var(--ink2);font-size:13.5px">'+K.uad+'</p></div>'
+   +'<div><div class="A-lbl">The desk will never</div><ul class="A-checks">';
+  K.never.forEach(function(x){s+='<li><i class="A-cb h"></i><span>'+x+'</span></li>';});
+  s+='</ul></div></div></div></div>'+Afoot(2)+'</div>';
+  return s;
+};
+R.A.demo=function(){
+  var s='<div class="A-form">'+Ahead(REQ.order)
+  +'<div class="A-sec"><div class="A-vl">Revision</div><div class="A-body" style="padding:0">'
+  +'<div class="A-meta"><div><div class="A-lbl">Request</div><b>'+REQ.rev+'</b></div><div><div class="A-lbl">Client</div><b>'+REQ.amc+'</b></div><div><div class="A-lbl">Subject</div><b>'+REQ.subj+'</b></div><div><div class="A-lbl">Received</div><b>'+REQ.recv+'</b></div><div><div class="A-lbl">Due</div><b>'+REQ.due+'</b></div></div>'
+  +'<div class="A-row th"><div>No.</div><div>Condition, as received</div><div>Group</div><div>Drafted response, edit before signing</div></div>';
+  CONDS.forEach(function(c){
+    s+='<div class="A-row"><div>'+c.n+'</div><div class="A-recv">'+esc(c.t)+'</div><div><span class="A-g'+(c.g==='val'?' v':'')+'">'+GL.A[c.g]+'</span></div>';
+    if(c.d) s+='<div>'+fill(c.d,'A-blank')+'<span class="A-src">'+c.src+'</span></div>';
+    else s+='<div class="A-hcell"><span>Value. Appraiser only. Not drafted.</span><p class="A-p" style="margin-top:8px;background:var(--card);padding:6px 8px;border:1px solid var(--rule2);font-size:13px">'+VALNOTE+'</p></div>';
+    s+='</div>';
+  });
+  s+='<div class="A-sum"><div>Conditions<b>5</b></div><div>Answered<b>1</b></div><div>Quick fix<b>2</b></div><div>New data<b>1</b></div><div>Yours alone<b>1</b></div></div>'
+   +'<div class="A-sig"><div><div class="A-lbl">Appraiser signature</div></div><div><div class="A-lbl">State certification #</div></div><div><div class="A-lbl">Date of response</div></div></div>'
+   +'</div></div>'+Afoot(3)+'</div>';
+  return s;
+};
+R.A.mail=function(){return mail('A');};
+R.A.kit=function(){
+  return '<div style="padding:14px;display:grid;gap:10px"><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="A-btn" href="#">Try it</a><a class="A-btn ghost" href="#">Sample reply</a></div>'
+   +'<div class="A-field"><div class="A-lbl">Paste the conditions</div><div>1. Please comment on the GLA adj...</div></div></div>';
+};
+
+/* ---------- B ---------- */
+function Blh(right){return '<div class="B-lh"><div class="B-name">Revision Desk</div>'+(right||'<nav><a href="#">How it works</a><a href="#">A sample reply</a><a href="#">Terms</a><a class="on" href="#">Try it</a></nav>')+'</div>';}
+R.B.hero=function(){
+  return '<div class="B-sheet">'+Blh()
+  +'<div class="B-row"><aside class="B-marg"><span class="B-sc">'+K.eyebrow+'</span></aside><div>'
+    +'<h1 class="B-h1">Revision requests, answered in <em>your own words</em>.</h1><p class="B-lede">'+K.lede+'</p>'
+    +'<div class="B-ctas"><a class="B-btn" href="#">'+K.cta1+'</a><a class="B-btn ghost" href="#">'+K.cta2+'</a></div>'
+    +'<p class="B-fine">'+K.fine+'</p></div></div>'
+  +'<div class="B-row"><aside class="B-marg red">The line this desk does not cross</aside><div class="B-limit"><p class="B-p">'+K.bound+'</p></div></div>'
+  +'<div class="B-row"><aside class="B-marg">From the sample reply</aside><div><p class="B-q">2. Photo labeled "Subject Rear" appears to show the left side elevation. Please correct.</p>'
+    +'<p class="B-p"><span class="B-sc">Response.</span> The photo has been relabeled "Subject Left Side". The rear elevation photo has been added to the photo addendum on page 9.</p>'
+    +'<p class="B-marg" style="text-align:left;padding:4px 0 0">from your library: photo labels, 3 Feb 2026</p></div></div>'
+  +'</div>';
+};
+R.B.how=function(){
+  var s='<div class="B-sheet">'+Blh()
+   +'<div class="B-row"><aside class="B-marg"><span class="B-sc">How it works</span></aside><div><h2 class="B-h2">Three steps. You sign the last one.</h2></div></div>';
+  ['I.','II.','III.'].forEach(function(r,i){s+='<div class="B-row"><aside class="B-marg num">'+r+'</aside><div><h3 class="B-h3">'+K.steps[i][0]+'</h3><p class="B-p">'+K.steps[i][1]+'</p></div></div>';});
+  s+='<div class="B-row"><aside class="B-marg">Your library</aside><div><p class="B-p">Every reply you keep is filed by AMC, condition and date. When the same stip comes back, you start from your own best answer.</p><ul class="B-lib">';
+  K.library.forEach(function(l){s+='<li>'+l[0]+'<span>last used '+l[1]+'</span></li>';});
+  s+='</ul></div></div>'
+   +'<div class="B-row"><aside class="B-marg red">What it will never do</aside><div class="B-limit"><p class="B-p">'+K.never.join('. ')+'.</p></div></div>'
+   +'<div class="B-row"><aside class="B-marg">The terms</aside><div><dl class="B-terms"><dt>Solo</dt><dd><b>$29 a month.</b> Unlimited requests and your reply library.</dd><dt>Firm</dt><dd><b>$59 a month</b> for more than one appraiser.</dd><dt>Files</dt><dd>Deleted after 7 days.</dd><dt>UAD 3.6</dt><dd>Replies cite the redesigned URAR by section from 2 Nov 2026.</dd></dl></div></div>'
+   +'</div>';
+  return s;
+};
+R.B.demo=function(){
+  var s='<div class="B-sheet">'+Blh('<div class="B-meta">Order '+REQ.order+' · '+REQ.rev+'</div>')
+   +'<div class="B-row"><aside class="B-marg">Received 17 Oct 2026<br>9:40 am<br>from '+REQ.amc+'<br>due '+REQ.due+'</aside><div><h2 class="B-h2" style="font-size:28px;margin-bottom:10px">Revision Response Addendum</h2><p class="B-p">The following responds to each condition in '+REQ.rev.toLowerCase()+', in the order received. Subject: '+REQ.subj+'.</p></div></div>';
+  CONDS.forEach(function(c){
+    if(c.d){
+      s+='<div class="B-row"><aside class="B-marg">'+c.src.replace(/^From/,'from')+'</aside><div><div class="B-cn">Condition '+c.n+'</div><p class="B-q">'+esc(c.t)+'</p><p class="B-p"><span class="B-sc">Response.</span> '+fill(c.d,'B-blank')+'</p></div></div>';
+    } else {
+      s+='<div class="B-row"><aside class="B-marg red">Left for the appraiser</aside><div><div class="B-cn">Condition '+c.n+'</div><p class="B-q">'+esc(c.t)+'</p><div class="B-left"><p>'+VALNOTE+'</p><div class="B-lines"></div></div></div></div>';
+    }
+  });
+  s+='<div class="B-row"><aside class="B-marg">Signed by you</aside><div class="B-sig"><div class="B-sigline"></div><p>Appraiser · Certified Residential Appraiser · State Cert. No. ________ · Date ________</p></div></div></div>';
+  return s;
+};
+R.B.mail=function(){return mail('B');};
+R.B.kit=function(){
+  return '<div style="padding:16px;display:grid;gap:12px;font-family:var(--f1)"><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="B-btn" href="#">Try it</a><a class="B-btn ghost" href="#">A sample reply</a></div>'
+   +'<div><div class="B-sc" style="font-size:14px;color:var(--ink2)">Paste the conditions</div><div class="B-field">1. Please comment on the GLA adjustment...</div></div></div>';
+};
+
+/* ---------- C ---------- */
+function Ctop(){return '<header class="C-top"><span class="C-logo">Revision Desk</span><nav><a href="#">How it works</a><a href="#">Sample reply</a><a href="#">Price</a><a href="#">Limits</a></nav><a class="C-btn sm" href="#">Try it</a></header>';}
+function Cslip(c,short){
+  var t=short?c.s:c.t;
+  return '<div class="C-slip'+(c.g==='val'?' v':'')+'"><span class="C-n">'+c.n+'</span><span class="C-txt">'+esc(t)+'</span><span class="C-stamp '+GC[c.g]+'">'+GL.C[c.g]+'</span></div>';
+}
+R.C.hero=function(){
+  var s='<div class="C-page">'+Ctop()+'<div class="C-hero"><div><p class="C-eyebrow">'+K.eyebrow+'</p><h1 class="C-h1">'+K.h1+'</h1><p class="C-lede">'+K.lede+'</p>'
+   +'<div class="C-ctas"><a class="C-btn" href="#">'+K.cta1+'</a><a class="C-btn ghost" href="#">'+K.cta2+'</a></div><p class="C-fine">'+K.fine+'</p></div>'
+   +'<div><span class="C-tab">Order '+REQ.order+' · Rev 2 · Due 18 Oct 5 pm</span><div class="C-fbody">';
+  CONDS.slice(0,4).forEach(function(c){s+=Cslip(c,true);});
+  s+='<div class="C-stop">The desk stops here</div>'+Cslip(CONDS[4],true)+'</div><p class="C-bound">'+K.bound+'</p></div></div></div>';
+  return s;
+};
+R.C.how=function(){
+  var s='<div class="C-page">'+Ctop()+'<div class="C-sect"><h2 class="C-h2">Paste. Sort. Sign.</h2><div class="C-steps">';
+  K.steps.forEach(function(st,i){s+='<div class="C-card"><span class="C-stamp big '+['b','a','g'][i]+'">'+(i+1)+' · '+['Paste','Sort','Sign'][i]+'</span><h3 class="C-h3">'+st[0]+'</h3><p class="C-p">'+st[1]+'</p></div>';});
+  s+='</div><div class="C-bins">';
+  var gk=['ans','fix','data','val'];
+  K.groups.forEach(function(g,i){s+='<div class="C-card'+(i===3?' v':'')+'"><span class="C-stamp '+GC[gk[i]]+'">'+(i===0?'Answered':GL.C[gk[i]])+'</span><p class="C-p">'+g[1]+'</p></div>';});
+  s+='</div></div><div class="C-sect"><h2 class="C-h2">One price, written once.</h2><div class="C-price">'
+   +'<div class="C-ticket"><span class="C-stamp g">Solo</span><div class="C-amt">$29<span>a month</span></div><ul class="C-list">';
+  K.solo.forEach(function(x){s+='<li>'+x+'</li>';});
+  s+='</ul></div><div class="C-ticket"><span class="C-stamp b">Firm</span><div class="C-amt">$59<span>a month</span></div><ul class="C-list"><li>Everything in solo</li><li>For firms with more than one appraiser</li></ul><p class="C-p" style="margin-top:12px;color:var(--ink2);font-size:14px">'+K.uad+'</p></div>'
+   +'<div class="C-ticket" style="border-color:var(--red);border-style:solid"><span class="C-stamp r">Never</span><ul class="C-list no" style="margin-top:14px">';
+  K.never.forEach(function(x){s+='<li>'+x+'</li>';});
+  s+='</ul></div></div></div></div>';
+  return s;
+};
+R.C.demo=function(){
+  var s='<div class="C-page"><div class="C-sect" style="padding-top:24px"><span class="C-tab">Order '+REQ.order+' · '+REQ.rev+' · '+REQ.amc+' · Due '+REQ.due+'</span><div class="C-fbody"><div class="C-board">';
+  var cols=[['ans','Answered'],['fix','Quick fix'],['data','Needs data'],['val','Value: yours']];
+  cols.forEach(function(col){
+    var items=CONDS.filter(function(c){return c.g===col[0];});
+    s+='<div class="C-col'+(col[0]==='val'?' v':'')+'"><div class="C-colh"><span class="C-stamp '+GC[col[0]]+'">'+col[1]+'</span><small>'+items.length+'</small></div>';
+    items.forEach(function(c){
+      s+='<div class="C-ds"><div class="C-dn">Condition '+c.n+'</div><div class="C-txt">'+esc(c.t)+'</div>';
+      if(c.d) s+='<div class="C-draft">'+fill(c.d,'C-blank')+'<span class="C-src">'+c.src+'</span></div>';
+      else s+='<div class="C-nodraft">'+VALNOTE+'</div>';
+      s+='</div>';
+    });
+    s+='</div>';
+  });
+  s+='</div><div class="C-tally"><span><b>5</b> conditions</span><span><b>4</b> drafted for you to edit</span><span><b>1</b> left for you</span><span>Subject: '+REQ.subj+'</span></div></div></div></div>';
+  return s;
+};
+R.C.mail=function(){return mail('C');};
+R.C.kit=function(){
+  return '<div style="padding:16px;display:grid;gap:12px"><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="C-btn" href="#">Try it</a><a class="C-btn ghost" href="#">Sample reply</a></div>'
+   +'<div class="C-field"><span class="l">Paste the conditions</span><div>1. Please comment on the GLA adj...</div></div></div>';
+};
+
+/* =================== DIRECTION SPECS =================== */
+var S={
+ A:{name:'The Form',idea:'The page is laid out like the URAR they fill in every day, and the value box is hatched out.',
+   why:'Every vendor here, and the AMC portals, are navy-and-white corporate sans. The one design this buyer trusts without thinking is the form itself: black rules, tiny caps labels, section names running down the margin. Using it shows we know the work before a word is read, and it suits a reader who checks everything.',
+   sig:'The reconciliation box, hatched out and labelled "Appraiser only. Never read, suggested or written by this desk." It appears in the hero, the price section and the demo row that asks for the contract price. Section names run vertically in the left margin, as on the 1004.',
+   layout:'One ruled sheet with a 2px outer border and a form footer ("Form RD-1, October 2026, page 1 of 4"). A 30px left band carries the vertical section label; content sits in boxed cells with 1px rules. The demo uses the comparables grid: description left, outcome right. On a phone the vertical labels become horizontal section bands.',
+   img:'No photos. The artefacts are the imagery: the filled revision-response grid, typed entries in blue-black mono, the hatched value box, checkboxes with a typed X.',
+   btn:'Square, 2px black, uppercase condensed labels. Fields are boxed with a tiny caps label in the top-left corner and a mono entry, exactly like a form field.',
+   mail:'Plain Arial with one small two-column table before the signature: "It drafts" and "It never touches". Grey 1px rules, no colour, so client dark modes invert it cleanly.',
+   fonts:'Archivo (width axis, used at 75 to 85 percent for labels and headlines) with IBM Plex Mono for typed entries. Fallbacks: Arial, Helvetica; Menlo, Consolas.',
+   scale:[['H1 · Archivo 800, 76% width · 58 / 42 px','font:800 40px/1 Archivo,Arial;font-stretch:76%','Revision requests'],
+          ['H3 · Archivo 700, 85% · 18 px','font:700 18px Archivo,Arial;font-stretch:85%','Each condition is sorted'],
+          ['Body · Archivo 400 · 16 / 1.5','font:400 16px/1.5 Archivo,Arial','Paste the conditions from the AMC or lender.'],
+          ['Label · Archivo 600 caps, 85%, +0.1em · 10 px','font:600 10px Archivo,Arial;font-stretch:85%;letter-spacing:.1em;text-transform:uppercase','Opinion of market value'],
+          ['Entry · IBM Plex Mono 400 · 12.5 px','font:400 12.5px \'IBM Plex Mono\',monospace','Photo relabeled "Subject Left Side".']]},
+ B:{name:'The Letter',idea:'The product writes letters, so the page is one: a careful reply on good paper, with margin notes showing where each paragraph came from.',
+   why:'The output is correspondence the appraiser signs. Experienced appraisers still use letterhead and write long addenda, and the sources they trust (Appraisers Blogs, George Dell) sound like a colleague talking plainly. A calm serif page reads that way, and the margin notes answer the fear that the words are not theirs.',
+   sig:'Provenance in the margin. Each drafted paragraph carries an italic note such as "from your comment, file 23-0942, 14 Mar 2026". The boundary is an oxblood margin rule, "Left for the appraiser", followed by blank ruled lines to write on.',
+   layout:'A single letter column of about 60 characters with a 168px margin column on the left for notes. A double rule under the letterhead. Sections are paragraphs with roman numerals, never cards. On a phone, margin notes move above their paragraph.',
+   img:'The sheet itself: the pasted request in Courier on a tinted band, the response in serif, a signature line and a state cert line at the foot. No photos, no icons.',
+   btn:'Navy ink fill, 3px radius, serif labels in sentence case. Fields are a single underline, like a ruled line, with a small-caps label above.',
+   mail:'Georgia at 16px, written as a letter: greeting, three short paragraphs, "With respect for the work," and a small-caps name line. No colour at all, so dark mode just inverts.',
+   fonts:'Source Serif 4 (optical sizes, roman and italic) with Courier Prime for anything pasted from a portal. Fallbacks: Georgia, Times New Roman; Courier New.',
+   scale:[['H1 · Source Serif 4 400 · 54 / 38 px','font:400 40px/1.06 \'Source Serif 4\',Georgia','Answered in <i>your own words</i>'],
+          ['H2 · Source Serif 4 400 · 32 / 26 px','font:400 26px/1.15 \'Source Serif 4\',Georgia','Three steps. You sign the last one.'],
+          ['Body · Source Serif 4 400 · 17 / 1.62','font:400 17px/1.62 \'Source Serif 4\',Georgia','Every reply you keep is filed by AMC, condition and date.'],
+          ['Margin · Source Serif 4 italic · 14 px','font:italic 400 14px \'Source Serif 4\',Georgia','from your comment, file 23-0942'],
+          ['Pasted · Courier Prime 400 · 14 px','font:400 14px \'Courier Prime\',monospace','2. Photo labeled "Subject Rear"...']]},
+ C:{name:'The In-tray',idea:'Revisions are paperwork on a desk: every condition is sorted into a tray and stamped, and anything about value gets the red stamp.',
+   why:'Revisions feel like a pile of unpaid paperwork, and the product\'s first job is sorting it. Manila folders and rubber stamps are office objects every appraiser has handled for decades; they read as a working tool on a real desk. The four stamps make the triage visible at a glance, even on a phone.',
+   sig:'Four stamps: ANSWERED P.3, QUICK FIX, NEEDS DATA, and the red VALUE: YOURS, which sits below a red rule marked "The desk stops here". The folder tab carries the order number and the due time, the way a paper file would.',
+   layout:'Manila page with folders: a tab on top, slips inside. The demo is a four-column tray board, with the value column fenced off by a 3px red rule. On a phone the trays stack in the same order and the red rule turns horizontal.',
+   img:'Folders, slips, stamps and the pasted request in mono. Stamps are clean double-ruled boxes tilted 2 degrees, with no grunge texture and no fake ink.',
+   btn:'Solid ink, 4px radius, Franklin bold. Secondary is a 2px outline. Fields are white slips on manila with a condensed caps label.',
+   mail:'Arial, plain and short. One bordered label, "Never drafted: value", under the paragraph about value, and a condensed sign-off line. Plain enough to land in the primary tab.',
+   fonts:'Libre Franklin for headlines and text, Barlow Condensed for stamps and tabs, Overpass Mono for pasted requests. Fallbacks: Franklin Gothic, Arial; Arial Narrow; Menlo.',
+   scale:[['H1 · Libre Franklin 800 · 52 / 38 px','font:800 38px/1.02 \'Libre Franklin\',Arial;letter-spacing:-.028em','Revision requests'],
+          ['H2 · Libre Franklin 800 · 30 / 25 px','font:800 25px/1.1 \'Libre Franklin\',Arial;letter-spacing:-.02em','Paste. Sort. Sign.'],
+          ['Body · Libre Franklin 400 · 16 / 1.55','font:400 16px/1.55 \'Libre Franklin\',Arial','Replies are built from your library of past comments.'],
+          ['Stamp · Barlow Condensed 700 caps, +0.11em · 13 px','font:700 14px \'Barlow Condensed\',Arial Narrow;letter-spacing:.11em;text-transform:uppercase','Value: yours'],
+          ['Pasted · Overpass Mono 400 · 12.5 px','font:400 12.5px \'Overpass Mono\',monospace','Contract price is $412,000.']]}
+};
+
+/* =================== BUILD =================== */
+function swatches(d){
+  var h='';
+  ['light','dark'].forEach(function(m){
+    h+='<div class="swrow"><span class="ml">'+m+'</span>';
+    var t=T[d][m];
+    for(var k in t){h+='<div class="sw"><i style="background:'+t[k]+'"></i>'+k+'<br>'+t[k]+'</div>';}
+    h+='</div>';
+  });
+  return h;
+}
+function shot(d,key,num,title,sub){
+  return '<div class="shot"><h3>'+d+num+' · '+title+' <span>'+sub+'</span></h3>'
+   +'<p class="deskcap">Desktop · follows the theme button</p><div class="frame d'+d+' follow">'+R[d][key]()+'</div>'
+   +'<div class="phones"><figure><figcaption>390 px · light</figcaption><div class="frame ph d'+d+' lt">'+R[d][key]()+'</div></figure>'
+   +'<figure><figcaption>390 px · dark</figcaption><div class="frame ph d'+d+' dk">'+R[d][key]()+'</div></figure></div></div>';
+}
+var out='';
+['A','B','C'].forEach(function(d){
+  var s=S[d];
+  out+='<section class="dir" id="'+d+'"><div class="dir-head"><h2><small>'+d+'</small>'+s.name+'</h2><p class="idea">'+s.idea+'</p></div>'
+   +'<div class="spec"><div><h3>Why it fits this buyer</h3><p>'+s.why+'</p></div><div><h3>Signature detail</h3><p>'+s.sig+'</p></div><div><h3>Layout system</h3><p>'+s.layout+'</p></div>'
+   +'<div><h3>Imagery</h3><p>'+s.img+'</p></div><div><h3>Buttons and forms</h3><p>'+s.btn+'</p></div><div><h3>Email</h3><p>'+s.mail+'</p></div></div>'
+   +'<div class="specb"><div><h3>Palette</h3>'+swatches(d)+'</div><div><h3>Type</h3><div class="typespec"><span class="l">'+s.fonts+'</span>';
+  s.scale.forEach(function(r){out+='<span class="l">'+r[0]+'</span><div style="'+r[1]+'">'+r[2]+'</div>';});
+  out+='</div><h3 style="margin-top:16px">Buttons and fields, light and dark</h3><div class="btnpair"><div class="frame d'+d+' lt">'+R[d].kit()+'</div><div class="frame d'+d+' dk">'+R[d].kit()+'</div></div></div></div>'
+   +shot(d,'hero',1,'Hero','headline, offer, the USPAP boundary')
+   +shot(d,'how',2,'How it works and price','steps, the four groups, price, limits')
+   +shot(d,'demo',3,'The demo','a sample revision request, sorted and drafted')
+   +shot(d,'mail',4,'Email 1 in an inbox','table layout, inline CSS, email-safe fonts')
+   +'</section>';
+});
+document.getElementById('dirs').innerHTML=out;
+
+/* =================== THEME =================== */
+var modes=['auto','light','dark'], mi=0;
+function resolved(){var t=document.documentElement.getAttribute('data-theme');if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function apply(){
+  var r=resolved();
+  document.querySelectorAll('.frame.follow').forEach(function(f){f.classList.toggle('lt',r==='light');f.classList.toggle('dk',r==='dark');});
+  document.getElementById('tg').textContent='Theme: '+modes[mi];
+}
+document.getElementById('tg').addEventListener('click',function(){
+  mi=(mi+1)%3;
+  if(modes[mi]==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',modes[mi]);
+  try{localStorage.setItem('rd-theme',modes[mi]);}catch(e){}
+  apply();
+});
+try{var sv=localStorage.getItem('rd-theme');if(sv&&modes.indexOf(sv)>-1){mi=modes.indexOf(sv);if(sv!=='auto')document.documentElement.setAttribute('data-theme',sv);}}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);}catch(e){}
+apply();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+/* Tokens: design/DESIGN.md section 3. No raw values outside these blocks. */
+:root {
+  color-scheme: light;
+  --desk: #ECECE6;
+  --paper: #FFFFFF;
+  --tint: #F2F2EE;
+  --ink: #111111;
+  --ink2: #4B4B47;
+  --rule: #111111;
+  --rule2: #C6C6C0;
+  --entry: #1B3B8C;
+  /* next/font sets --font-archivo and --font-plex with the DESIGN.md fallbacks appended. */
+  --f-form: var(--font-archivo), "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-typed: var(--font-plex), "IBM Plex Mono", ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+  --margin-col: 44px;
+  --gut: 16px;
+  --hatch: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 7px);
+  --hatch-sm: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 4px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --desk: #0B0B0A;
+    --paper: #161615;
+    --tint: #1F1F1D;
+    --ink: #EDEDE8;
+    --ink2: #A9A9A3;
+    --rule: #E2E2DC;
+    --rule2: #3B3B38;
+    --entry: #A3BBFF;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #0B0B0A;
+  --paper: #161615;
+  --tint: #1F1F1D;
+  --ink: #EDEDE8;
+  --ink2: #A9A9A3;
+  --rule: #E2E2DC;
+  --rule2: #3B3B38;
+  --entry: #A3BBFF;
+}
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--f-form);
+  font-size: 1.0625rem;
+  line-height: 1.5882;
+  overflow-wrap: break-word;
+}
+a {
+  color: var(--entry);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--entry);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  margin: 0;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+p {
+  margin: 0 0 var(--s4);
+}
+p:last-child {
+  margin-bottom: 0;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--s3) var(--s4);
+  z-index: 10;
+}
+.skip:focus {
+  left: var(--s4);
+  top: var(--s4);
+}
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- type roles (DESIGN.md 3.2), shared by every component ---------- */
+.t-display {
+  font-size: 2.625rem;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 76%;
+  letter-spacing: -0.005em;
+  margin: var(--s2) 0 var(--s5);
+}
+.t-h2 {
+  font-size: 1.75rem;
+  line-height: 1.07;
+  font-weight: 800;
+  font-stretch: 80%;
+  margin: 0 0 var(--s5);
+}
+.t-h3 {
+  font-size: 1.1875rem;
+  line-height: 1.26;
+  font-weight: 700;
+  font-stretch: 85%;
+  margin: 0 0 var(--s2);
+}
+.t-label {
+  font-size: 0.8125rem;
+  line-height: 1.23;
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.t-small {
+  font-size: 0.9375rem;
+  line-height: 1.533;
+  color: var(--ink2);
+}
+.t-typed {
+  font-family: var(--f-typed);
+  font-size: 0.875rem;
+  line-height: 1.57;
+  color: var(--entry);
+}
+.lede {
+  max-width: 40em;
+  font-size: 1.0625rem;
+}
+.measure {
+  max-width: 40em;
+}
+.flag {
+  font-family: var(--f-typed);
+  color: var(--entry);
+  border-bottom: 1px solid var(--entry);
+  font-weight: 500;
+}
+.sub {
+  margin: var(--s6) 0 var(--s3);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* "Not configured" marker for a missing env value (lib/config.ts). Never a link. */
+.missing {
+  font-family: var(--f-typed);
+  font-size: 0.875rem;
+  color: var(--ink);
+  background: var(--tint);
+  border: 1px dashed var(--rule);
+  padding: 0 var(--s1);
+}
+
+@media (min-width: 760px) {
+  body {
+    padding: var(--s5) 24px 0;
+  }
+  .t-display {
+    font-size: 3.25rem;
+    line-height: 1;
+  }
+  .t-h2 {
+    font-size: 2rem;
+    line-height: 1.08;
+  }
+}
+@media (min-width: 1100px) {
+  body {
+    padding: var(--s6) 40px 0;
+  }
+  .t-display {
+    font-size: 4rem;
+    line-height: 0.97;
+  }
+  .t-h2 {
+    font-size: 2.25rem;
+    line-height: 1.06;
+  }
+  .t-h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .t-typed {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+  .skip {
+    display: none;
+  }
+}

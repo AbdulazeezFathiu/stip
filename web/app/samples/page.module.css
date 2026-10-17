@@ -1,0 +1,114 @@
+/* Samples page (site/samples.html). The condition grid itself is components/ConditionGrid. */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.jump a:hover {
+  background: var(--tint);
+}
+.received {
+  margin: 0;
+  padding: var(--s4);
+  font-family: var(--f-typed);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--paper);
+}
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.notes li {
+  padding: var(--s2) var(--s4);
+  border-bottom: 1px solid var(--rule2);
+  font-family: var(--f-typed);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--entry);
+}
+.notes li:last-child {
+  border-bottom: 0;
+}
+.inbox {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+.inbox > div {
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+}
+.inbox > div:first-child {
+  border-top: 0;
+}
+.inbox :global(.t-label) {
+  display: block;
+  padding: var(--s2) var(--s4);
+  background: var(--tint);
+  border-bottom: 1px solid var(--rule2);
+  color: var(--ink);
+}
+.mini {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s2) 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.mini th,
+.mini td {
+  border: 1px solid var(--rule2);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.mini th {
+  background: var(--tint);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.srcJob {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.533;
+  color: var(--ink2);
+}
+.srcJob a {
+  color: var(--ink2);
+}
+@media (min-width: 1100px) {
+  .inbox {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .inbox > div {
+    border-top: 0;
+  }
+  .inbox > div + div {
+    border-left: 1px solid var(--rule);
+  }
+}

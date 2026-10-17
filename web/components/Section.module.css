@@ -1,0 +1,49 @@
+/* Section with margin label: DESIGN.md 5.3 */
+.sec {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.ml {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: var(--tint);
+  border-left: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 700;
+  font-stretch: 80%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: var(--s5) 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.bd {
+  padding: var(--s6) 40px;
+  min-width: 0;
+}
+.bd.flush {
+  padding: 0;
+}
+.sec.hero {
+  border-bottom-width: 2px;
+}
+
+@media (max-width: 759px) {
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ml {
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    padding: var(--s2) var(--gut);
+  }
+  .bd {
+    padding: var(--s5) var(--gut);
+  }
+}
