@@ -13,7 +13,7 @@ PLACEHOLDERS
 {{RECEIVED_AT}}          When the request arrived, US Central (e.g. Oct 17, 2026, 9:12 am CT)
 {{RETURNED_AT}}          When this draft was sent, US Central (e.g. Oct 17, 2026, 1:40 pm CT)
 {{FOUNDER_NAME}}         Full name of the person who checks every draft
-{{DELETE_ON}}            Date the request and draft are deleted, at most 7 days after sending (e.g. October 24, 2026)
+{{DELETE_ON}}            Date Stip deletes the request and draft from its own systems, at most 7 days after sending (e.g. October 24, 2026)
 {{STRIPE_PAYMENT_LINK}}  Stripe Payment Link for the $29 a month founding membership (free draft only)
 {{BILLING_PORTAL_LINK}}  Stripe customer portal link where members cancel
 {{BUSINESS_ADDRESS}}     Postal address of the business, one line
@@ -305,7 +305,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 <td class="px t-ink2" style="padding:24px 24px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#4B4B47;">
 {{REDACTION_NOTE}}
 <p style="margin:0 0 8px 0;">Drafted with Claude, an AI model from Anthropic, and checked line by line by {{FOUNDER_NAME}} before sending.</p>
-<p style="margin:0;">This request and draft will be deleted on {{DELETE_ON}}, unless you ask to keep the reply in your library. Neither is used to train any AI model, shared or sold, and Stip never contacts your clients.</p>
+<p style="margin:0;">Stip will delete this request and draft from its own systems on {{DELETE_ON}}, unless you ask to keep the reply in your library. Our email provider keeps a copy of emails it delivers for up to 45 days, then deletes it. Neither is used to train any AI model, shared or sold, and Stip never contacts your clients.</p>
 </td>
 </tr>
 

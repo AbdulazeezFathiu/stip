@@ -142,8 +142,8 @@ export function LibraryView() {
           Past requests.
         </h2>
         <p className="t-small measure">
-          Every request you have sent. Its text and draft are deleted within 7 days of sending the draft; the record of
-          it stays.
+          Every request you have sent. Its text and draft are deleted from Stip within 7 days of sending the draft; the
+          record of it stays. Our email provider keeps a copy of emails it delivers for up to 45 days, then deletes it.
         </p>
         <RequestTable rows={requests} />
       </Section>

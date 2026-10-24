@@ -211,7 +211,8 @@ export default function Home() {
             <dd>
               Common identifiers are stripped out before drafting and put back in your copy. Your request is used only
               to write your draft, under terms that don&apos;t allow AI training on it. One
-              person reads it to check the draft. We delete the request and draft within 7 days.{" "}
+              person reads it to check the draft. We delete the request and draft from our own systems within 7 days. Our email
+              provider keeps a copy of emails it delivers for up to 45 days, then deletes it.{" "}
               <a href="/terms">Full privacy details</a>.
             </dd>
           </div>

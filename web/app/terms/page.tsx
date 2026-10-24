@@ -60,8 +60,9 @@ export default function Terms() {
             draft.
           </li>
           <li>
-            We delete your request and the draft within 7 days of sending the draft, unless you ask us to keep the reply
-            in your library.
+            We delete your request and the draft from our own systems within 7 days of sending the draft, unless you ask
+            us to keep the reply in your library. Our email provider keeps a copy of emails it delivers (requests you
+            email to us and drafts we email to you) for up to 45 days, then deletes it.
           </li>
           <li>We never share or sell what you send, and never contact your clients.</li>
           <li>

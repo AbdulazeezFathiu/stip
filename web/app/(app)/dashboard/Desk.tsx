@@ -76,8 +76,9 @@ export function Desk() {
           Past requests and replies.
         </h2>
         <p className="t-small measure">
-          Request text and drafts are deleted within 7 days of sending the draft. The row stays, so you can see what
-          was sent and when. Replies you save go to your <Link href="/library">library</Link>.
+          Request text and drafts are deleted from Stip within 7 days of sending the draft. The row stays, so you can
+          see what was sent and when. Our email provider keeps a copy of emails it delivers for up to 45 days, then
+          deletes it. Replies you save go to your <Link href="/library">library</Link>.
         </p>
         {listError ? <div className={ui.notice}>{listError}</div> : null}
         <RequestTable rows={requests} />

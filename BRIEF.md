@@ -128,7 +128,7 @@ What we do:
 1. **Say it plainly, once and early.** The site and the first email both say the drafts are written with a language model. Don't hide it, and don't use AI as the selling point.
 2. **Draw the boundary in their terms.** It writes correspondence only. The draft says nothing about value except what the appraiser decided, and it flags anything that looks like pressure on value. The page quotes the actual Reg Z text on what lenders may ask (12 CFR 1026.42(c)(3)).
 3. **Make the appraiser's control visible.** Every draft carries `[APPRAISER: confirm]` flags. Nothing is sent from the tool.
-4. **Data respect.** Pasted text isn't used for model training. The free drafts ask for borrower details to be removed, requests and drafts are deleted within 7 days of sending the draft, and the self-serve tool (when it ships) will auto-delete uploads after 7 days. USPAP has confidentiality rules, and sharing assignment details with any third party is a judgment the appraiser makes. Say so, and make redaction the default.
+4. **Data respect.** Pasted text isn't used for model training. The free drafts ask for borrower details to be removed, Stip deletes requests and drafts from its own systems within 7 days of sending the draft (the email provider, Postmark, keeps delivered emails for up to 45 days on the current plan, and the copy says so), and the self-serve tool (when it ships) will auto-delete uploads after 7 days. USPAP has confidentiality rules, and sharing assignment details with any third party is a judgment the appraiser makes. Say so, and make redaction the default.
 5. **Don't argue.** If someone says "I hate AI," agree that it shouldn't appraise, offer the one-line opt-out, and stop (see `outreach.md`).
 6. **No fake proof.** No testimonials, user counts or team. The page names one person and says they're not an appraiser.
 
@@ -178,6 +178,6 @@ What we do:
 1. **Buy the domains** stiphq.com and trystip.com (both looked unregistered on 17 Oct 2026). Watch stipdesk.com (registered July 2026, possible competitor).
 2. **Cutoff and capacity.** The kit promises same business day for requests in by 2 pm US Central. Change it everywhere at once if it doesn't fit your hours, and decide how many members you can serve by hand.
 3. **Fill the settings** listed in `DEPLOY.md` section 4. The reply inbox must not be Subomi's monitored work address.
-4. **Privacy promises are commitments.** The site promises no training on data, deletion within 7 days, and a person checking each draft. Only publish them if you'll keep them. The Anthropic API's commercial terms exclude training on API data; keep it that way.
+4. **Privacy promises are commitments.** The site promises no training on data, deletion from Stip's own systems within 7 days (and says the email provider keeps delivered emails for up to 45 days), and a person checking each draft. Only publish them if you'll keep them. The Anthropic API's commercial terms exclude training on API data; keep it that way.
 5. **USPAP confidentiality check** (section 5). Get one appraiser-educator opinion before the first send.
 6. **Send or not.** Nothing has been sent. The list, copy and schedule are ready for 20 October if you approve.
