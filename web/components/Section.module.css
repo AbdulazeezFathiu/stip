@@ -47,3 +47,10 @@
     padding: var(--s5) var(--gut);
   }
 }
+
+/* On phones the hero needs no margin label: the header already names the page. */
+@media (max-width: 759px) {
+  .hero .ml {
+    display: none;
+  }
+}
