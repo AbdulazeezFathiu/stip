@@ -441,7 +441,7 @@ C) 39 Harbor View Dr    pending`,
     id: "s5",
     label: "Sample 5",
     jump: "5. A UAD 3.6 field question",
-    eyebrow: "Sample 5 · Levels, area terms, the pool row",
+    eyebrow: "Sample 5 · Weights vs commentary, levels, area terms, the pool row",
     title: "A UAD 3.6 field question",
     meta: {
       request: "Revision #1",
@@ -452,30 +452,50 @@ C) 39 Harbor View Dr    pending`,
     },
     srcJob: (
       <>
-        {"The three conditions are modeled on issues in Fannie Mae and Freddie Mac, "}
+        {"The four conditions are modeled on issues in Fannie Mae and Freddie Mac, "}
         <a href="https://sf.freddiemac.com/docs/pdf/uad-lessons-learned-job-aid.pdf">
           UAD 3.6 Job Aid: Guidance for Appraisers through Lessons Learned
         </a>
-        {" (version 1.0, June 23, 2026), items 3, 7 and 8."}
+        {" (version 1.0, June 23, 2026), items 1(a) to 1(b), 3, 7 and 8."}
       </>
     ),
     received: `From: Collateral Review, Sample Valuation Services (AMC)
 Loan: SAMPLE-5005   Subject: [subject], Sampleton, TX 78000
 Form: URAR (UAD 3.6)
 
-1. Unit Interior: Levels in Unit is 2, but Level and Room Detail lists 3 levels (including Basement). Please correct.
-2. Commentary refers to "GLA." Please use UAD 3.6 area terminology consistent with the Area Breakdown.
-3. The inground pool was entered in an added "Other" row in the General Information section of the grid. Please report it in Property Amenities as a Water Feature.`,
+1. Sales Comparison Approach: Comparable Weight is reported as Most for Comp 1 and Less for Comps 2 and 3. The Reconciliation of Sales Comparison Approach commentary states "all comparables were given equal consideration." Please reconcile.
+2. Unit Interior: Levels in Unit is 2, but Level and Room Detail lists 3 levels (including Basement). Please correct.
+3. Commentary refers to "GLA." Please use UAD 3.6 area terminology consistent with the Area Breakdown.
+4. The inground pool was entered in an added "Other" row in the General Information section of the grid. Please report it in Property Amenities as a Water Feature.`,
     notes: [
+      'Weights are what I intended: Most on Comp 1, Less on Comps 2 and 3. Comp 1 is closest, most recent and most similar. The "equal consideration" sentence is old canned text from my 2.6 template. Replace it.',
       "Basement counts as a level. Levels in Unit should be 3.",
       'Replace "GLA" with "finished area above grade" everywhere in my commentary.',
       "Pool moved to Property Amenities, Water Feature row. Same $15,000 adjustment, no other change.",
       "No change to the opinion of value.",
     ],
-    opening: "Thank you. All three items have been corrected in the revised UAD 3.6 report.",
+    opening: "Thank you. All four items have been corrected in the revised UAD 3.6 report.",
     rows: [
       {
         n: "1",
+        condition:
+          'Sales Comparison Approach: Comparable Weight is reported as Most for Comp 1 and Less for Comps 2 and 3. The Reconciliation of Sales Comparison Approach commentary states "all comparables were given equal consideration." Please reconcile.',
+        group: "Needs your input",
+        response: (
+          <>
+            <strong>Comparable Weight and reconciliation commentary.</strong> The reported Comparable Weight (Most for
+            Comparable 1, Less for Comparables 2 and 3) reflects the appraiser&apos;s analysis. The commentary sentence
+            stating equal consideration was carried over in error and has been replaced with:
+            <blockquote>
+              &quot;Comparable 1 was given the most emphasis as the closest, most recent and most similar sale.
+              Comparables 2 and 3 were given less emphasis because they required larger adjustments.&quot;
+            </blockquote>
+            {flag("[APPRAISER: edit this sentence so it states your actual reasoning.]")}
+          </>
+        ),
+      },
+      {
+        n: "2",
         condition:
           "Unit Interior: Levels in Unit is 2, but Level and Room Detail lists 3 levels (including Basement). Please correct.",
         group: "Quick fix",
@@ -487,7 +507,7 @@ Form: URAR (UAD 3.6)
         ),
       },
       {
-        n: "2",
+        n: "3",
         condition: 'Commentary refers to "GLA." Please use UAD 3.6 area terminology consistent with the Area Breakdown.',
         group: "Quick fix",
         response: (
@@ -498,7 +518,7 @@ Form: URAR (UAD 3.6)
         ),
       },
       {
-        n: "3",
+        n: "4",
         condition:
           'The inground pool was entered in an added "Other" row in the General Information section of the grid. Please report it in Property Amenities as a Water Feature.',
         group: "Quick fix",
@@ -511,8 +531,9 @@ Form: URAR (UAD 3.6)
       },
     ],
     closing: <>These were reporting corrections. The opinion of value did not change.</>,
-    summary: { items: 3, answered: 0, quickFix: 3, input: 0, appraiserOnly: 0, flags: 0 },
+    summary: { items: 4, answered: 0, quickFix: 3, input: 1, appraiserOnly: 0, flags: 1 },
     didNot: [
+      "It did not change the Comparable Weight answers. It rewrote the commentary to match the Most and Less answers the appraiser had already reported, and asked the appraiser to edit the reasoning.",
       "It did not move the pool adjustment amount. It moved only the row.",
     ],
   },
