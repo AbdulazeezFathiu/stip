@@ -50,7 +50,7 @@ All are read at build time. A missing or malformed value shows a visible
 | Variable | Was | Needed in browser | Notes |
 |---|---|---|---|
 | `NEXT_PUBLIC_REPLY_EMAIL` | `{{REPLY_EMAIL}}` | yes (form) | Requests inbox, e.g. `drafts@stiphq.com`. Never Subomi's monitored work address. |
-| `FOUNDER_NAME` | `{{FOUNDER_NAME}}` | no | The person who checks every draft. |
+| `PERSONA_NAME`, `CONTACT_EMAIL` | `{{FOUNDER_NAME}}` | no | Optional contact line in the FAQ (persona name and inbox). Never framed as founder or reviewer. |
 | `NEXT_PUBLIC_STRIPE_PAYMENT_LINK` | `{{STRIPE_PAYMENT_LINK}}` | yes | $29/month Payment Link, must start with `https://`. |
 | `BUSINESS_ADDRESS` | `{{BUSINESS_ADDRESS}}` | no | Postal address for the legal footer. |
 | `SITE_URL` | `{{SITE_URL}}` | no | `https://stiphq.com`, used for `og:url`. |
@@ -98,7 +98,7 @@ From the terminal: `cd web && vercel` for a preview, `vercel --prod` for product
 
 ```bash
 # terminal 1: the React build, filled with test values
-NEXT_PUBLIC_REPLY_EMAIL=drafts@stiphq.com FOUNDER_NAME="Sam Example" \
+NEXT_PUBLIC_REPLY_EMAIL=drafts@stiphq.com PERSONA_NAME=Sam CONTACT_EMAIL=sam@stiphq.com \
 NEXT_PUBLIC_STRIPE_PAYMENT_LINK=https://buy.stripe.com/test_example \
 BUSINESS_ADDRESS="1 Example St, Austin, TX 78701" SITE_URL=https://stiphq.com \
   sh -c 'npm run build && npx next start -p 3200'

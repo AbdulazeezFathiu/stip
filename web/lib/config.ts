@@ -32,8 +32,10 @@ function httpsExact(v: string | undefined): string | null {
 export type SiteConfig = {
   /** {{REPLY_EMAIL}}: the requests inbox, e.g. drafts@stiphq.com */
   replyEmail: string | null;
-  /** {{FOUNDER_NAME}}: the person who checks every draft */
-  founderName: string | null;
+  /** PERSONA_NAME: the Stip contact name (a name only; never framed as founder or as the reviewer) */
+  personaName: string | null;
+  /** CONTACT_EMAIL: where questions about Stip itself go (the persona's inbox, not the requests inbox) */
+  contactEmail: string | null;
   /** {{STRIPE_PAYMENT_LINK}}: the $29/month founding membership Payment Link */
   stripePaymentLink: string | null;
   /** {{BUSINESS_ADDRESS}}: postal address for the legal footer */
@@ -46,7 +48,8 @@ export type SiteConfig = {
 
 export const config: SiteConfig = {
   replyEmail: email(process.env.NEXT_PUBLIC_REPLY_EMAIL),
-  founderName: text(process.env.FOUNDER_NAME),
+  personaName: text(process.env.PERSONA_NAME),
+  contactEmail: email(process.env.CONTACT_EMAIL),
   stripePaymentLink: httpsExact(process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK),
   businessAddress: text(process.env.BUSINESS_ADDRESS),
   siteUrl: https(process.env.SITE_URL),
@@ -56,18 +59,19 @@ export const config: SiteConfig = {
 /** Env var names, used by the "not configured" marker so the fix is obvious. */
 export const ENV_NAMES = {
   replyEmail: "NEXT_PUBLIC_REPLY_EMAIL",
-  founderName: "FOUNDER_NAME",
+  personaName: "PERSONA_NAME",
+  contactEmail: "CONTACT_EMAIL",
   stripePaymentLink: "NEXT_PUBLIC_STRIPE_PAYMENT_LINK",
   businessAddress: "BUSINESS_ADDRESS",
   siteUrl: "SITE_URL",
   intakeEndpoint: "NEXT_PUBLIC_INTAKE_ENDPOINT",
 } as const satisfies Record<keyof SiteConfig, string>;
 
-/** Values that must be set before a production deploy. INTAKE_ENDPOINT is optional by design. */
+/** Values that must be set before a production deploy. INTAKE_ENDPOINT, PERSONA_NAME and CONTACT_EMAIL are
+ * optional: the contact line is left out until both are set. */
 export function missingRequired(c: SiteConfig = config): string[] {
   const required: (keyof SiteConfig)[] = [
     "replyEmail",
-    "founderName",
     "stripePaymentLink",
     "businessAddress",
     "siteUrl",

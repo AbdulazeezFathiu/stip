@@ -14,24 +14,12 @@ import {
 } from "@/components/ConditionGrid";
 import { GroupTag } from "@/components/GroupTag";
 import { IntakeForm } from "@/components/IntakeForm";
-import { MailLink, Value } from "@/components/Missing";
+import { MailLink } from "@/components/Missing";
 import { Section } from "@/components/Section";
 import { Sheet } from "@/components/Sheet";
 import { config, ENV_NAMES } from "@/lib/config";
 import s from "./page.module.css";
 
-/* One text run when the name is set, so the line shapes exactly like the HTML. */
-function withFounder(before: string, after: string) {
-  const name = config.founderName;
-  if (name) return <>{before + name + after}</>;
-  return (
-    <>
-      {before}
-      <Value value={null} env={ENV_NAMES.founderName} />
-      {after}
-    </>
-  );
-}
 const stripe = config.stripePaymentLink;
 
 export default function Home() {
@@ -255,10 +243,9 @@ export default function Home() {
         <div className={s.aiNote}>
           <span className="t-label">Who writes the draft</span>
           <p>
-            {withFounder(
-              "Each draft is written with Claude, an AI model made by Anthropic, using only your request and your notes. Then ",
-              " reads it line by line before it reaches you. We say so up front because you should know, and because you sign what you send.",
-            )}
+            Each draft is written with Claude, an AI model made by Anthropic, using only your request and your notes.
+            Then a person reads it line by line before it reaches you. We say so up front because you should know, and
+            because you sign what you send.
           </p>
         </div>
 
@@ -636,10 +623,15 @@ export default function Home() {
           <div>
             <dt>Who is behind this?</dt>
             <dd>
-              {withFounder(
-                "Stip is built by ",
-                ", an independent software developer. I'm not an appraiser, which is exactly why Stip doesn't touch valuation. There's no team page because there's no team yet.",
-              )}
+              Stip is independent software for appraisers. We&apos;re not appraisers, an AMC or a lender, which is
+              exactly why Stip doesn&apos;t touch valuation.
+              {config.personaName && config.contactEmail ? (
+                <>
+                  {" "}
+                  Questions about Stip itself go to {config.personaName} at{" "}
+                  <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+                </>
+              ) : null}
             </dd>
           </div>
         </dl>

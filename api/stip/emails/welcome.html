@@ -8,7 +8,7 @@ PLACEHOLDERS
 {{SITE_URL}}             Site root with no trailing slash (e.g. https://stiphq.com); "#draft" is appended for the paste form
 {{NEXT_BILLING_DATE}}    Date of the next $29 charge (e.g. Nov 17, 2026)
 {{BILLING_PORTAL_LINK}}  Stripe customer portal link where the member cancels
-{{FOUNDER_NAME}}         Full name of the person who checks every draft and signs this email
+{{FOUNDER_NAME}}         The Stip persona name that signs this email (a name only; never founder or reviewer)
 {{BUSINESS_ADDRESS}}     Postal address of the business, one line
 
 TEMPLATE NOTES
@@ -82,7 +82,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 <td class="px t-ink" style="padding:24px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#111111;">
 <p style="margin:0 0 12px 0;">Hi {{FIRST_NAME}},</p>
 <p style="margin:0 0 12px 0;">Thank you for joining Stip as a founding member. This email covers what your membership includes, how to send a request and what Stip will never do.</p>
-<p style="margin:0;">Drafts are written with Claude, an AI model from Anthropic, and checked line by line by me before they reach you. You edit, sign and send. Stip never sends anything to a client.</p>
+<p style="margin:0;">Drafts are written with Claude, an AI model from Anthropic, and checked line by line by a person before they reach you. You edit, sign and send. Stip never sends anything to a client.</p>
 </td>
 </tr>
 
@@ -218,7 +218,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
 <tr>
 <td class="px t-ink2" style="padding:16px 24px 8px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#4B4B47;">
-<p style="margin:0 0 8px 0;">Drafted with Claude and checked by {{FOUNDER_NAME}} before sending.</p>
+<p style="margin:0 0 8px 0;">Drafted with Claude and checked line by line by a person before sending.</p>
 <p style="margin:0 0 8px 0;">Privacy: each request and draft is deleted within 7 days of sending the draft, unless you ask to keep the reply in your library. Nothing you send is used to train any AI model, shared or sold, and Stip never contacts your clients.</p>
 <p style="margin:0 0 8px 0;">Stip &middot; {{BUSINESS_ADDRESS}} &middot; <a class="t-entry" href="mailto:{{REPLY_EMAIL}}" style="color:#1B3B8C;text-decoration:underline;">{{REPLY_EMAIL}}</a></p>
 <p style="margin:0 0 8px 0;">You got this email because you became a Stip founding member. To cancel, reply "cancel" or use <a class="t-entry" href="{{BILLING_PORTAL_LINK}}" style="color:#1B3B8C;text-decoration:underline;">the billing page</a>.</p>
