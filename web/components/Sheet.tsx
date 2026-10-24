@@ -11,13 +11,17 @@ type Props = {
   /** Where the wordmark goes: "#top" on the landing page, "/" elsewhere. */
   homeHref: string;
   formLine: string;
-  fileNo: string;
+  /** The "File #" cell. Left out when not given. */
+  fileNo?: string;
   navLabel: string;
   nav: NavLink[];
   /** Where "Free draft" / "Get a free draft" point. */
   draftHref: string;
-  footerLeft: string;
+  /** The form footer line ("Stip Form ST-1 ..."). Left out when not given. */
+  footerLeft?: string;
   legalNote: string;
+  /** Extra links in the legal footer, e.g. privacy and terms. */
+  legalLinks?: NavLink[];
   children: ReactNode;
 };
 
@@ -34,7 +38,18 @@ function NavA({ href, className, label, children }: { href: string; className?: 
 }
 
 /** The form sheet: header, nav, main, form footer line, then the legal footer on the desk. */
-export function Sheet({ homeHref, formLine, fileNo, navLabel, nav, draftHref, footerLeft, legalNote, children }: Props) {
+export function Sheet({
+  homeHref,
+  formLine,
+  fileNo,
+  navLabel,
+  nav,
+  draftHref,
+  footerLeft,
+  legalNote,
+  legalLinks,
+  children,
+}: Props) {
   return (
     <>
       <a className="skip" href="#main">
@@ -48,10 +63,12 @@ export function Sheet({ homeHref, formLine, fileNo, navLabel, nav, draftHref, fo
           <div className={styles.formline}>
             <span className="t-label">{formLine}</span>
           </div>
-          <div className={styles.file} aria-hidden="true">
-            <span className="t-label">File #</span>
-            <b>{fileNo}</b>
-          </div>
+          {fileNo ? (
+            <div className={styles.file} aria-hidden="true">
+              <span className="t-label">File #</span>
+              <b>{fileNo}</b>
+            </div>
+          ) : null}
           <ButtonLink href={draftHref} size="sm" className={styles.hdBtn}>
             Free draft
           </ButtonLink>
@@ -70,10 +87,12 @@ export function Sheet({ homeHref, formLine, fileNo, navLabel, nav, draftHref, fo
 
         <main id="main">{children}</main>
 
-        <div className={styles.ft} aria-hidden="true">
-          <span>{footerLeft}</span>
-          <span>Page 1 of 1</span>
-        </div>
+        {footerLeft ? (
+          <div className={styles.ft} aria-hidden="true">
+            <span>{footerLeft}</span>
+            <span>Page 1 of 1</span>
+          </div>
+        ) : null}
       </div>
 
       <footer className={styles.legal}>
@@ -82,6 +101,16 @@ export function Sheet({ homeHref, formLine, fileNo, navLabel, nav, draftHref, fo
           <MailLink email={config.replyEmail} />
         </p>
         <p>{legalNote}</p>
+        {legalLinks?.length ? (
+          <p>
+            {legalLinks.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 ? " · " : null}
+                <NavA href={l.href}>{l.label}</NavA>
+              </span>
+            ))}
+          </p>
+        ) : null}
       </footer>
     </>
   );

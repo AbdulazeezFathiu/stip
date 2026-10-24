@@ -1,0 +1,7 @@
+.plist {
+  margin: 0 0 var(--s4);
+  padding-left: 1.2em;
+}
+.plist li {
+  margin-bottom: var(--s2);
+}

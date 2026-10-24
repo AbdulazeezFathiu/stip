@@ -279,7 +279,7 @@ export function IntakeForm({ replyEmail, endpoint }: Props) {
         </div>
         <div className={styles.submitRow}>
           <button className={buttonClass()} type="submit">
-            Send my request
+            {useEndpoint ? "Send my request" : "Open it in my email"}
           </button>
           {useEndpoint ? (
             <p className="t-small" id="send-how">

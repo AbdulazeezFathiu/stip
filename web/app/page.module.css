@@ -1,4 +1,4 @@
-/* Landing page sections (site/index.html). Shared parts live in components/. */
+/* Landing page sections. Shared parts live in components/. */
 
 /* ---------- hero ---------- */
 .heroGrid {
@@ -7,97 +7,69 @@
   gap: var(--s6);
 }
 .fine {
-  margin-top: var(--s4);
+  margin-top: var(--s3);
   font-size: 0.9375rem;
   color: var(--ink2);
 }
 .bound {
-  border: 1px solid var(--rule);
-  padding: var(--s3) var(--s4);
-  font-size: 0.9375rem;
-  line-height: 1.533;
-}
-
-/* ---------- dated table ---------- */
-.dates {
-  border: 1px solid var(--rule);
-  margin: 0 0 var(--s5);
-}
-.dates > div {
-  display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
-  border-bottom: 1px solid var(--rule2);
-}
-.dates > div:last-child {
-  border-bottom: 0;
-}
-.dates dt {
-  padding: var(--s3) var(--s4);
-  background: var(--tint);
-  border-right: 1px solid var(--rule);
-  font-weight: 700;
-  font-stretch: 85%;
-  font-variant-numeric: tabular-nums;
-}
-.dates dd {
-  margin: 0;
-  padding: var(--s3) var(--s4);
-}
-.src {
-  font-size: 0.9375rem;
-  line-height: 1.533;
-  color: var(--ink2);
   margin-top: var(--s5);
-}
-.src a {
-  color: var(--ink2);
-}
-
-/* ---------- quotes: DESIGN.md 5.12 ---------- */
-.quotes {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s4);
-  margin: 0;
-}
-.q {
-  margin: 0;
-  border: 1px solid var(--rule2);
+  border: 1px solid var(--rule);
   border-left: 3px solid var(--ink);
-  padding: var(--s4) var(--s4) var(--s3);
-}
-.q p {
-  margin: 0 0 var(--s2);
-}
-.q cite {
-  display: block;
-  font-style: normal;
+  padding: var(--s3) var(--s4);
   font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--ink2);
-}
-.q cite a {
-  color: var(--ink2);
-}
-.qAfter {
-  margin-top: var(--s4);
-}
-.reg {
-  margin: var(--s5) 0 0;
+  line-height: 1.533;
+  max-width: 34em;
 }
 
-/* ---------- grids of cells ---------- */
+/* the sample request, notes and draft */
+.demo {
+  min-width: 0;
+}
+.demoHead {
+  margin: 0 0 var(--s2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.typed,
+.draft {
+  margin: 0;
+  padding: var(--s3);
+  font-size: 0.9375rem;
+  line-height: 1.533;
+}
+.typed {
+  font-family: var(--f-typed);
+  font-size: 0.875rem;
+  line-height: 1.57;
+  color: var(--ink2);
+}
+.draft {
+  color: var(--entry);
+}
+.demoFoot {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink2);
+}
+
+/* ---------- how it works ---------- */
 .cells {
   display: grid;
   grid-template-columns: 1fr;
   border: 1px solid var(--rule);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.cells > div {
+.cells > li {
   padding: var(--s4);
   border-top: 1px solid var(--rule2);
   min-width: 0;
 }
-.cells > div:first-child {
+.cells > li:first-child {
   border-top: 0;
 }
 .cells :global(.t-label) {
@@ -109,68 +81,11 @@
   line-height: 1.533;
   margin: var(--s2) 0 0;
 }
-.cells .hv {
-  background: var(--hatch);
-}
-.cells .hv .pad {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  padding: var(--s3);
-}
 .aiNote {
-  margin-top: var(--s5);
-  border: 1px solid var(--rule);
-  padding: var(--s4);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s2);
-}
-.aiNote p {
-  margin: 0;
-}
-.aiNote > :global(.t-label) {
-  color: var(--ink);
-}
-
-/* ---------- boundary ---------- */
-.two {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s5);
-}
-.two > div {
-  border: 1px solid var(--rule);
-  padding: var(--s4);
-}
-.two :global(.t-label) {
-  display: block;
-  margin-bottom: var(--s3);
-  color: var(--ink);
-}
-
-/* ---------- intake layout ---------- */
-.intake {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s5);
-}
-.side ol {
-  margin: 0;
-  padding: var(--s3) var(--s4) var(--s3) 2.2em;
+  margin: var(--s5) 0 0;
+  max-width: 44em;
   font-size: 0.9375rem;
   line-height: 1.533;
-}
-.side ol li {
-  margin-bottom: var(--s2);
-}
-.side :global(.t-small) {
-  padding: var(--s3) var(--s4);
-}
-.sideChecks {
-  padding: var(--s3) var(--s4);
-}
-.sideNote {
-  border-top: 1px solid var(--rule2);
 }
 
 /* ---------- price ---------- */
@@ -189,6 +104,10 @@
 .price > div:first-child {
   border-top: 0;
 }
+.price > div > :global(.t-label) {
+  display: block;
+  margin-bottom: var(--s2);
+}
 .amt {
   font-size: 3rem;
   line-height: 1;
@@ -205,17 +124,14 @@
   margin-left: 6px;
   letter-spacing: 0.02em;
 }
-.price > div > :global(.t-label) {
-  display: block;
-  margin-bottom: var(--s2);
-}
 .price .checks {
-  margin-bottom: var(--s5);
+  margin-bottom: var(--s4);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
 .price .btn {
   margin-top: auto;
+  align-self: flex-start;
 }
 .price .note {
   font-size: 0.9375rem;
@@ -223,35 +139,17 @@
   color: var(--ink2);
   margin: 0 0 var(--s4);
 }
-.price .hzbox {
-  margin-top: auto;
-  background: var(--hatch);
-  border: 1px solid var(--rule);
-  padding: var(--s3);
-}
-.price .hzbox span {
-  display: inline-block;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  padding: 6px 10px;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  font-stretch: 90%;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.firm {
-  margin-top: var(--s4);
+.join {
+  margin: auto 0 0;
+  font-size: 0.9375rem;
 }
 
-/* ---------- FAQ, privacy, terms ---------- */
+/* ---------- FAQ ---------- */
 .faq {
   margin: 0;
   border: 1px solid var(--rule);
 }
 .faq > div {
-  display: grid;
-  grid-template-columns: 1fr;
   border-top: 1px solid var(--rule2);
 }
 .faq > div:first-child {
@@ -267,70 +165,37 @@
 .faq dd {
   margin: 0;
   padding: var(--s2) var(--s4) var(--s4);
+  max-width: 48em;
 }
-.plist {
-  margin: 0 0 var(--s4);
-  padding-left: 1.2em;
-}
-.plist li {
-  margin-bottom: var(--s2);
-}
-.cols {
+
+/* ---------- intake layout ---------- */
+.intake {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--s5);
 }
-.cols h3 {
-  margin-bottom: var(--s3);
+.sideChecks {
+  padding: var(--s3) var(--s4);
 }
-.termsCtas {
-  margin-top: var(--s5);
-}
-.sampleChecks {
-  margin-bottom: var(--s5);
+.sideNote {
+  border-top: 1px solid var(--rule2);
+  padding: var(--s3) var(--s4);
 }
 
 /* ---------- breakpoints: DESIGN.md 3.4 ---------- */
-@media (max-width: 759px) {
-  .dates > div {
-    grid-template-columns: 1fr;
-  }
-  .dates dt {
-    border-right: 0;
-    border-bottom: 1px solid var(--rule2);
-  }
-}
 @media (min-width: 760px) {
-  .quotes {
-    grid-template-columns: 1fr 1fr;
-  }
-  .two {
-    grid-template-columns: 1fr 1fr;
-  }
   .cells.c3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .cells.c3 > div {
+  .cells.c3 > li {
     border-top: 0;
     border-left: 1px solid var(--rule2);
   }
-  .cells.c3 > div:first-child {
+  .cells.c3 > li:first-child {
     border-left: 0;
-  }
-  .cells.c4 {
-    grid-template-columns: 1fr 1fr;
-  }
-  .cells.c4 > div {
-    border-left: 1px solid var(--rule2);
-  }
-  .cells.c4 > div:nth-child(odd) {
-    border-left: 0;
-  }
-  .cells.c4 > div:nth-child(2) {
-    border-top: 0;
   }
   .price {
-    grid-template-columns: 1fr 1.25fr;
+    grid-template-columns: 1fr 1.4fr;
   }
   .price > div {
     border-top: 0;
@@ -339,57 +204,18 @@
   .price > div:first-child {
     border-left: 0;
   }
-  .price > div:nth-child(3) {
-    grid-column: 1/-1;
-    border-left: 0;
-    border-top: 1px solid var(--rule2);
-  }
-  .cols {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (min-width: 1100px) {
   .heroGrid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: var(--s7);
     align-items: start;
-  }
-  .cells.c4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .cells.c4 > div {
-    border-top: 0;
-    border-left: 1px solid var(--rule2);
-  }
-  .cells.c4 > div:first-child {
-    border-left: 0;
-  }
-  .cells.c4 > div:nth-child(odd) {
-    border-left: 1px solid var(--rule2);
-  }
-  .cells.c4 > div:first-child {
-    border-left: 0;
   }
   .intake {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     align-items: start;
   }
-  .price {
-    grid-template-columns: 1fr 1.3fr 1fr;
-  }
-  .price > div:nth-child(3) {
-    grid-column: auto;
-    border-top: 0;
-    border-left: 1px solid var(--rule2);
-  }
   .amt {
     font-size: 3.5rem;
-  }
-}
-@media (forced-colors: active) {
-  .cells .hv,
-  .price .hzbox {
-    background: none;
-    border: 1px dashed CanvasText;
   }
 }
