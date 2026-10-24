@@ -48,3 +48,16 @@ describe("config", () => {
     expect(missingRequired()).toEqual([]);
   });
 });
+
+describe("opening-soon mode", () => {
+  it("is closed unless NEXT_PUBLIC_STIP_OPEN is exactly 1", async () => {
+    const { isOpen } = await load({});
+    expect(isOpen(undefined)).toBe(false);
+    expect(isOpen("")).toBe(false);
+    expect(isOpen("0")).toBe(false);
+    expect(isOpen("true")).toBe(false);
+    expect(isOpen(" 1 ")).toBe(true);
+    expect((await load({ NEXT_PUBLIC_STIP_OPEN: "1" })).open).toBe(true);
+    expect((await load({ NEXT_PUBLIC_STIP_OPEN: "" })).open).toBe(false);
+  });
+});

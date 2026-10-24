@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Box, SampleTag } from "@/components/Box";
 import { ButtonLink } from "@/components/Button";
 import { Checks } from "@/components/Checks";
@@ -5,7 +6,7 @@ import { IntakeForm } from "@/components/IntakeForm";
 import { MailLink } from "@/components/Missing";
 import { Section } from "@/components/Section";
 import { Sheet } from "@/components/Sheet";
-import { config, ENV_NAMES } from "@/lib/config";
+import { config, ENV_NAMES, open } from "@/lib/config";
 import s from "./page.module.css";
 
 const stripe = config.stripePaymentLink;
@@ -25,8 +26,9 @@ export default function Home() {
       legalNote="Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC."
       legalLinks={[
         { href: "/samples", label: "Sample replies" },
+        { href: "/guides", label: "Guides" },
         { href: "/terms", label: "Privacy and terms" },
-        { href: "/login", label: "Member sign-in" },
+        ...(open ? [{ href: "/login", label: "Member sign-in" }] : []),
       ]}
     >
       <Section id="top" label="Revision requests" labelledBy="h-top" hero>
@@ -40,10 +42,23 @@ export default function Home() {
               UAD 3.6 brings new kinds of stips. Forward the AMC or lender&apos;s request with a few lines of notes, and
               get back a reply to every item, in your words, the same business day. You edit it, sign it and send it.
             </p>
-            <div className="ctas">
-              <ButtonLink href="#draft">Get a free draft</ButtonLink>
-            </div>
-            <p className={s.fine}>Your first draft is free. No card, no account. Then $29 a month.</p>
+            {open ? (
+              <>
+                <div className="ctas">
+                  <ButtonLink href="#draft">Get a free draft</ButtonLink>
+                </div>
+                <p className={s.fine}>Your first draft is free. No card, no account. Then $29 a month.</p>
+              </>
+            ) : (
+              <>
+                <div className="ctas">
+                  <ButtonLink href="/samples">See five sample replies</ButtonLink>
+                </div>
+                <p className={s.fine}>
+                  <strong>Opening in early November.</strong> The first draft will be free, then $29 a month.
+                </p>
+              </>
+            )}
             <p className={s.bound}>
               <strong>It never touches your value.</strong> No comps picked, no adjustments suggested. A request that
               reads like value pressure is flagged for you and left undrafted.
@@ -93,7 +108,7 @@ export default function Home() {
             <span className="t-label">Step 1</span>
             <h3 className="t-h3">Send the request</h3>
             <p>
-              Paste it into the <a href="#draft">form</a> or forward the email, with a few lines of notes. Swap the
+              Paste it into the {open ? <a href="#draft">form</a> : "form"} or forward the email, with a few lines of notes. Swap the
               borrower name, subject address and loan number for [borrower], [subject] and [loan].
             </p>
           </li>
@@ -129,9 +144,15 @@ export default function Home() {
             <span className="t-label">First draft</span>
             <div className={s.amt}>$0</div>
             <p className={s.note}>One revision request, drafted and checked by a person. No card, no account.</p>
-            <ButtonLink href="#draft" className={s.btn}>
-              Get a free draft
-            </ButtonLink>
+            {open ? (
+              <ButtonLink href="#draft" className={s.btn}>
+                Get a free draft
+              </ButtonLink>
+            ) : (
+              <p className={s.note}>
+                <strong>Opens in early November.</strong>
+              </p>
+            )}
           </div>
           <div>
             <span className="t-label">Membership</span>
@@ -146,16 +167,20 @@ export default function Home() {
                 { text: "Cancel any time. Your $29 price holds as long as you stay." },
               ]}
             />
-            <p className={s.join}>
-              Already tried a draft?{" "}
-              {stripe ? (
-                <a href={stripe}>Join for $29 a month</a>
-              ) : (
-                <ButtonLink href={stripe} variant="secondary" envName={ENV_NAMES.stripePaymentLink}>
-                  Join for $29 a month
-                </ButtonLink>
-              )}
-            </p>
+            {open ? (
+              <p className={s.join}>
+                Already tried a draft?{" "}
+                {stripe ? (
+                  <a href={stripe}>Join for $29 a month</a>
+                ) : (
+                  <ButtonLink href={stripe} variant="secondary" envName={ENV_NAMES.stripePaymentLink}>
+                    Join for $29 a month
+                  </ButtonLink>
+                )}
+              </p>
+            ) : (
+              <p className={s.join}>Membership opens in early November.</p>
+            )}
           </div>
         </div>
       </Section>
@@ -221,32 +246,48 @@ export default function Home() {
         </dl>
       </Section>
 
-      <Section id="draft" label="Free draft" labelledBy="h-draft">
-        <h2 className="t-h2" id="h-draft">
-          Send your worst revision request. The first draft is free.
-        </h2>
-        <p className="measure">
-          No card, no account. Paste it below, or forward it to <MailLink email={config.replyEmail} />.
-        </p>
-        <div className={s.intake}>
-          <IntakeForm replyEmail={config.replyEmail} endpoint={config.intakeEndpoint} />
-          <aside className={s.side} aria-label="Before you send">
-            <Box label="Remove before you send">
-              <Checks
-                className={s.sideChecks}
-                items={[
-                  { text: "Borrower name: write [borrower]" },
-                  { text: "Subject address: write [subject]" },
-                  { text: "Loan or order number: write [loan]" },
-                ]}
-              />
-              <p className={`t-small ${s.sideNote}`}>
-                Comparable addresses can stay. They&apos;re public sales.
-              </p>
-            </Box>
-          </aside>
-        </div>
-      </Section>
+      {open ? (
+        <Section id="draft" label="Free draft" labelledBy="h-draft">
+          <h2 className="t-h2" id="h-draft">
+            Send your worst revision request. The first draft is free.
+          </h2>
+          <p className="measure">
+            No card, no account. Paste it below, or forward it to <MailLink email={config.replyEmail} />.
+          </p>
+          <div className={s.intake}>
+            <IntakeForm replyEmail={config.replyEmail} endpoint={config.intakeEndpoint} />
+            <aside className={s.side} aria-label="Before you send">
+              <Box label="Remove before you send">
+                <Checks
+                  className={s.sideChecks}
+                  items={[
+                    { text: "Borrower name: write [borrower]" },
+                    { text: "Subject address: write [subject]" },
+                    { text: "Loan or order number: write [loan]" },
+                  ]}
+                />
+                <p className={`t-small ${s.sideNote}`}>
+                  Comparable addresses can stay. They&apos;re public sales.
+                </p>
+              </Box>
+            </aside>
+          </div>
+        </Section>
+      ) : (
+        <Section id="draft" label="Opening soon" labelledBy="h-draft">
+          <h2 className="t-h2" id="h-draft">
+            Opening in early November.
+          </h2>
+          <p className="measure">
+            Stip isn&apos;t taking requests yet. The free first draft and the $29 membership both open in early
+            November.
+          </p>
+          <p className="measure">
+            Until then, see what a reply looks like in the <Link href="/samples">five sample replies</Link> (all
+            invented), or read the <Link href="/guides">guides</Link>.
+          </p>
+        </Section>
+      )}
     </Sheet>
   );
 }

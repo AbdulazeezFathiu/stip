@@ -46,6 +46,16 @@ export type SiteConfig = {
   intakeEndpoint: string | null;
 };
 
+/**
+ * NEXT_PUBLIC_STIP_OPEN: "1" when the backend is live and Stip takes requests and payments.
+ * Anything else (the default) is "opening soon" mode: the free-draft form and the Join link are replaced by an
+ * "Opening in early November" panel, and no "not configured" marker is shown anywhere. STIP-GO-LIVE.md has the flip.
+ */
+export function isOpen(v: string | undefined = process.env.NEXT_PUBLIC_STIP_OPEN): boolean {
+  return (v ?? "").trim() === "1";
+}
+export const open = isOpen();
+
 export const config: SiteConfig = {
   replyEmail: email(process.env.NEXT_PUBLIC_REPLY_EMAIL),
   personaName: text(process.env.PERSONA_NAME),

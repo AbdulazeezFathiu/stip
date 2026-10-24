@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { MailLink, Value } from "@/components/Missing";
-import { config, ENV_NAMES } from "@/lib/config";
+import { LegalLine } from "@/components/Missing";
 import styles from "@/components/Sheet.module.css";
 import { AppNav, FileNo } from "./AppNav";
 
@@ -34,10 +33,7 @@ export function AppSheet({ formLine, footer, children }: { formLine: string; foo
         </div>
       </div>
       <footer className={styles.legal}>
-        <p>
-          Stip. <Value value={config.businessAddress} env={ENV_NAMES.businessAddress} />.{" "}
-          <MailLink email={config.replyEmail} />
-        </p>
+        <LegalLine />
         <p>Not affiliated with Fannie Mae, Freddie Mac, The Appraisal Foundation or any AMC.</p>
       </footer>
     </>

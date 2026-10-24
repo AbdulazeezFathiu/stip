@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MailLink } from "@/components/Missing";
 import { Section } from "@/components/Section";
 import { Sheet } from "@/components/Sheet";
-import { config } from "@/lib/config";
+import { config, open } from "@/lib/config";
 import s from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -39,7 +39,11 @@ export default function Terms() {
             Redaction can miss a name that isn&apos;t labelled, so please still remove borrower names, subject addresses
             and loan numbers before sending.
           </li>
-          {useEndpoint ? (
+          {!open ? (
+            <li>
+              Stip isn&apos;t taking requests yet; it opens in early November. Nothing on this site uploads anything.
+            </li>
+          ) : useEndpoint ? (
             <li>
               The form on the home page sends your request to Stip over an encrypted connection. Nothing else on the site
               uploads anything.
@@ -65,9 +69,11 @@ export default function Terms() {
             &quot;remove&quot; and you&apos;ll never hear from us again.
           </li>
         </ul>
-        <p className="measure">
-          Questions: <MailLink email={config.replyEmail} />
-        </p>
+        {open || config.replyEmail ? (
+          <p className="measure">
+            Questions: <MailLink email={config.replyEmail} />
+          </p>
+        ) : null}
       </Section>
 
       <Section id="terms" label="Terms" labelledBy="h-terms">

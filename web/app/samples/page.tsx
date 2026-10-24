@@ -14,7 +14,7 @@ import {
 } from "@/components/ConditionGrid";
 import { Section } from "@/components/Section";
 import { Sheet } from "@/components/Sheet";
-import { config } from "@/lib/config";
+import { config, open } from "@/lib/config";
 import { SAMPLES, SAMPLE_INTRO, type Sample } from "./samples";
 import s from "./page.module.css";
 
@@ -117,22 +117,42 @@ export default function Samples() {
         <SampleSection key={x.id} x={x} />
       ))}
 
-      <Section id="next" label="Your turn" labelledBy="h-next">
-        <h2 className="t-h2" id="h-next">
-          Send one of yours. The first draft is free.
-        </h2>
-        <p className="measure">
-          Paste or forward a revision request with the borrower name, subject address and loan number removed, plus a
-          few lines of notes. The draft comes back the same business day if it arrives by 2 pm US Central. Each draft is
-          written with Claude, an AI model, and checked line by line by a person before it reaches you.
-        </p>
-        <div className="ctas">
-          <ButtonLink href="/#draft">Get a free draft</ButtonLink>
-          <ButtonLink href="/#price" variant="secondary">
-            See the price
-          </ButtonLink>
-        </div>
-      </Section>
+      {open ? (
+        <Section id="next" label="Your turn" labelledBy="h-next">
+          <h2 className="t-h2" id="h-next">
+            Send one of yours. The first draft is free.
+          </h2>
+          <p className="measure">
+            Paste or forward a revision request with the borrower name, subject address and loan number removed, plus a
+            few lines of notes. The draft comes back the same business day if it arrives by 2 pm US Central. Each draft is
+            written with Claude, an AI model, and checked line by line by a person before it reaches you.
+          </p>
+          <div className="ctas">
+            <ButtonLink href="/#draft">Get a free draft</ButtonLink>
+            <ButtonLink href="/#price" variant="secondary">
+              See the price
+            </ButtonLink>
+          </div>
+        </Section>
+      ) : (
+        <Section id="next" label="Opening soon" labelledBy="h-next">
+          <h2 className="t-h2" id="h-next">
+            Stip opens in early November.
+          </h2>
+          <p className="measure">
+            Stip isn&apos;t taking requests yet. When it opens, you paste or forward a revision request with the
+            borrower name, subject address and loan number removed, plus a few lines of notes, and the first draft is
+            free. Each draft is written with Claude, an AI model, and checked line by line by a person before it
+            reaches you.
+          </p>
+          <div className="ctas">
+            <ButtonLink href="/#how">How it works</ButtonLink>
+            <ButtonLink href="/#price" variant="secondary">
+              See the price
+            </ButtonLink>
+          </div>
+        </Section>
+      )}
     </Sheet>
   );
 }

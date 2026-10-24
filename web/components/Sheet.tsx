@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ButtonLink } from "./Button";
-import { MailLink, Value } from "./Missing";
-import { config, ENV_NAMES } from "@/lib/config";
+import { LegalLine } from "./Missing";
+import { open } from "@/lib/config";
 import styles from "./Sheet.module.css";
 
 type NavLink = { href: string; label: string };
@@ -15,7 +15,7 @@ type Props = {
   fileNo?: string;
   navLabel: string;
   nav: NavLink[];
-  /** Where "Free draft" / "Get a free draft" point. */
+  /** Where "Free draft" / "Get a free draft" point (labelled "Opening soon" until NEXT_PUBLIC_STIP_OPEN=1). */
   draftHref: string;
   /** The form footer line ("Stip Form ST-1 ..."). Left out when not given. */
   footerLeft?: string;
@@ -70,7 +70,7 @@ export function Sheet({
             </div>
           ) : null}
           <ButtonLink href={draftHref} size="sm" className={styles.hdBtn}>
-            Free draft
+            {open ? "Free draft" : "Opening soon"}
           </ButtonLink>
         </header>
         <nav className={styles.nav} aria-label={navLabel}>
@@ -81,7 +81,7 @@ export function Sheet({
           ))}
           <span className={styles.sp}></span>
           <ButtonLink href={draftHref} size="sm" className={styles.navBtn}>
-            Get a free draft
+            {open ? "Get a free draft" : "Opening soon"}
           </ButtonLink>
         </nav>
 
@@ -96,10 +96,7 @@ export function Sheet({
       </div>
 
       <footer className={styles.legal}>
-        <p>
-          Stip. <Value value={config.businessAddress} env={ENV_NAMES.businessAddress} />.{" "}
-          <MailLink email={config.replyEmail} />
-        </p>
+        <LegalLine />
         <p>{legalNote}</p>
         {legalLinks?.length ? (
           <p>
