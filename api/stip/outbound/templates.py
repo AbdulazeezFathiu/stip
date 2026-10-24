@@ -133,11 +133,19 @@ class Rendered:
     text: str
 
 
+def footer_line() -> str:
+    """'Stip, <address>, <reply email>'; without an address (transactional mail needs none) just Stip and the email."""
+    s = get_settings()
+    return ", ".join(p for p in ("Stip", s.business_address.strip(), s.reply_email) if p)
+
+
 def _common(t: str, extra: dict[str, str]) -> str:
     s = get_settings()
+    if not s.business_address.strip():
+        t = t.replace("{{BUSINESS_ADDRESS}} &middot; ", "")
     values = {
         "FOUNDER_NAME": s.founder_name,
-        "BUSINESS_ADDRESS": s.business_address or "Business address not configured",
+        "BUSINESS_ADDRESS": s.business_address,
         "REPLY_EMAIL": s.reply_email,
         "SITE_URL": s.site_url.rstrip("/"),
         **extra,
@@ -242,7 +250,7 @@ def render_draft_ready(
         f"Drafted with Claude, an AI model from Anthropic, and checked line by line by a person before sending.",
         f"This request and draft will be deleted on {delete_on}, unless you ask to keep the reply in your library.",
         "",
-        f"Stip, {s.business_address}, {s.reply_email}",
+        footer_line(),
     ]
     return Rendered(subject=subject, html=t, text="\n".join(text_lines))
 
@@ -335,6 +343,5 @@ def render_notice(
     text = "\n\n".join(
         [*paragraphs, *(f"{k}: {v}" for k, v in (facts or [])), *([f"{button[0]}: {button[1]}"] if button else [])]
     )
-    s = get_settings()
-    text += f"\n\nStip, {s.business_address}, {s.reply_email}"
+    text += "\n\n" + footer_line()
     return Rendered(subject=subject, html=t, text=text)

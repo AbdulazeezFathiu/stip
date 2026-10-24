@@ -133,7 +133,9 @@ class Settings(BaseSettings):
                 out.append("POSTMARK_SERVER_TOKEN")
             if self.ai_backend == "anthropic" and not self.anthropic_api_key:
                 out.append("STIP_ANTHROPIC_API_KEY (or ANTHROPIC_API_KEY)")
-            for name in ("stripe_webhook_secret", "stripe_price_id", "business_address"):
+            # No business_address here: Stip's emails are transactional (drafts, sign-in, receipts), which CAN-SPAM
+            # doesn't require an address on. Cold email is the seller's, and the hub gates it on STIP_BUSINESS_ADDRESS.
+            for name in ("stripe_webhook_secret", "stripe_price_id"):
                 if not getattr(self, name):
                     out.append("STIP_" + name.upper())
             if not self.stripe_secret_key and not self.payment_link_mode:

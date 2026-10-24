@@ -111,3 +111,12 @@ def test_portal_goes_to_the_login_page_without_a_key(client, env, db, monkeypatc
     acct.stripe_customer_id = "cus_test"
     db.flush()
     assert billing.portal_url(acct) == "https://billing.stripe.com/p/login/test?prefilled_email=pat%40example.com"
+
+
+def test_emails_without_an_address_drop_it_cleanly(monkeypatch):
+    from stip.outbound.templates import footer_line
+
+    monkeypatch.setenv("STIP_BUSINESS_ADDRESS", "")
+    get_settings.cache_clear()
+    assert footer_line() == "Stip, drafts@stiphq.com"
+    assert "STIP_BUSINESS_ADDRESS" not in get_settings().problems()
