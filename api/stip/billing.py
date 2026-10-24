@@ -85,6 +85,11 @@ def checkout_url(db: Session, account: Account, user: User) -> str:
 def portal_url(account: Account) -> str:
     if not account.stripe_customer_id:
         return site("/settings")
+    s = get_settings()
+    if not s.stripe_secret_key and s.stripe_portal_login_url:
+        # payment-link mode: Stripe's portal login page (they confirm their email there)
+        email = next((u.email for u in account.users if u.email), "")
+        return s.stripe_portal_login_url + ("?" + urlencode({"prefilled_email": email}) if email else "")
     stripe, key = _stripe()
     session = stripe.billing_portal.Session.create(
         api_key=key, customer=account.stripe_customer_id, return_url=site("/settings")

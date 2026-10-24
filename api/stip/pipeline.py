@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from . import accounts
 from .ai.client import DraftError
-from .ai.drafting import PROMPT_VERSION, run_draft
+from .ai.drafting import PROMPT_VERSION, DailyCapReached, check_daily_cap, run_draft
 from .config import get_settings
 from .db import session_scope
 from .guard import check_draft, request_warnings
@@ -144,6 +144,23 @@ def draft_request(db: Session, req: RevisionRequest, now: datetime | None = None
     now = now or utcnow()
     if req.status not in ("queued", "failed"):
         raise PipelineError("not_draftable", 409)
+    try:
+        check_daily_cap(db, req, now)
+    except DailyCapReached as e:
+        # The spend guard: no model call, no attempt used. It waits as queued; the worker looks again every
+        # 10 minutes (no cost) and drafts it once the UTC day turns. Alert once, tell the appraiser once.
+        if req.error_kind != e.kind:
+            accounts.event(db, "draft.capped", f"{req.ref}: daily AI cap reached ({e.kind}); waiting",
+                           level="alert", account_id=req.account_id, request_id=req.id)
+            log("ai.cap", level="warning", ref=req.ref, kind=e.kind)
+        req.status = "queued"
+        req.error_kind = e.kind
+        req.last_attempt_at = now
+        if not req.delay_notice_sent:
+            _delay_email(db, req)
+            req.delay_notice_sent = True
+        db.flush()
+        return req
     req.status = "drafting"
     req.attempts += 1
     req.last_attempt_at = now

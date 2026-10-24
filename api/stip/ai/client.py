@@ -81,6 +81,8 @@ class AnthropicDraftClient:
             messages=[{"role": "user", "content": user}],
             output_config={"format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
         )
+        if s.ai_effort:
+            kwargs["output_config"]["effort"] = s.ai_effort
         try:
             if s.ai_server_fallbacks:
                 resp = self._client.beta.messages.create(

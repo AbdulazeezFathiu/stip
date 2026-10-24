@@ -106,13 +106,17 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 | `STIP_POSTMARK_MESSAGE_STREAM` | outbound | Transactional stream |
 | `STIP_AI_BACKEND` | stub | `anthropic` in production; `stub` drafts offline and is what tests use |
 | `STIP_DRAFT_MODEL` | claude-sonnet-5-5 | Drafting model |
-| `STIP_AI_TIMEOUT_SECONDS`, `STIP_AI_MAX_RETRIES`, `STIP_AI_MAX_TOKENS` | 120, 3, 16000 | Per-call timeout and SDK retries |
+| `STIP_ANTHROPIC_API_KEY` | | Stip's own key; read before the shared `ANTHROPIC_API_KEY`, so no other product on the host spends it |
+| `STIP_DRAFT_MODEL`, `STIP_AI_EFFORT` | claude-sonnet-5-5, medium | Model and effort per draft |
+| `STIP_AI_TIMEOUT_SECONDS`, `STIP_AI_MAX_RETRIES`, `STIP_AI_MAX_TOKENS` | 120, 2, 8000 | Per-call timeout, SDK retries (with backoff), output cap |
+| `STIP_AI_DAILY_CAP_PER_ACCOUNT`, `STIP_AI_DAILY_CAP_GLOBAL` | 6, 30 | Model calls per appraiser and in total per UTC day. Past a cap a request waits as queued (no call, no attempt used), the admin feed gets one alert and the appraiser one delay email; it drafts after midnight UTC |
 | `STIP_AI_SERVER_FALLBACKS` | true | Server-side refusal fallback (`fallbacks: "default"`) |
 | `STIP_STRIPE_SECRET_KEY` | | Restricted key: Checkout Sessions, Customers, Subscriptions (read), Billing Portal |
 | `STIP_STRIPE_WEBHOOK_SECRET` | | `whsec_...` of the endpoint above |
 | `STIP_STRIPE_PRICE_ID` | | `price_1URLprItIqiu5PpOewXljkED` ($29/month, product `prod_VSGMW9dA5qV4L2`). Not secret |
 | `STIP_STRIPE_PAYMENT_LINK` | | `https://buy.stripe.com/fZuaEYaET6Cl3Xa3A00gw04`. Used, with `client_reference_id` and `prefilled_email`, only if the secret key isn't set |
-| `STIP_STRIPE_PAYMENT_LINK_ID` | | Optional `plink_...` of that link, so its checkouts are recognised without an API lookup |
+| `STIP_STRIPE_PAYMENT_LINK_ID` | | `plink_1URLqGItIqiu5PpOmY2atyg7`, so its checkouts are recognised without an API lookup |
+| `STIP_STRIPE_PORTAL_LOGIN_URL` | | Stripe's no-code portal login page. With the link and its id, this is "payment-link mode": production runs without `STIP_STRIPE_SECRET_KEY` |
 | `STIP_STRIPE_PRODUCT_TAG` | stip | `metadata.product` on Stip's Stripe objects |
 | `STIP_CUTOFF_HOUR_CT`, `STIP_SAME_DAY_DUE_HOUR_CT`, `STIP_NEXT_DAY_DUE_HOUR_CT` | 14, 17, 12 | The same-day rule in US Central |
 | `STIP_HOLIDAYS` | | Comma list of `YYYY-MM-DD` treated as non-business days |

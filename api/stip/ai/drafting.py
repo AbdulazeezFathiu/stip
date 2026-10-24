@@ -13,9 +13,10 @@ from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..log import log
-from ..models import AiCall, LibraryReply, RevisionRequest
+from ..models import AiCall, LibraryReply, RevisionRequest, utcnow
 from ..redact import redact
 from .client import Completion, DraftError, get_client
+from datetime import datetime
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 PROMPT_VERSION = "draft-v1"
@@ -75,6 +76,30 @@ def validate(data: dict) -> dict:
         "items": items,
         "closing": str(data.get("closing", "") or "").strip(),
     }
+
+
+class DailyCapReached(DraftError):
+    """The spend guard said no. Not a failure of the request: it waits (queued) for the next UTC day."""
+
+
+def calls_today(db: Session, account_id: int | None = None, now: datetime | None = None) -> int:
+    """Model calls since 00:00 UTC, ok or not (a failed call can still cost tokens)."""
+    start = (now or utcnow()).replace(hour=0, minute=0, second=0, microsecond=0)
+    q = db.query(AiCall).filter(AiCall.created_at >= start)
+    if account_id is not None:
+        q = q.join(RevisionRequest, AiCall.request_id == RevisionRequest.id).filter(
+            RevisionRequest.account_id == account_id)
+    return q.count()
+
+
+def check_daily_cap(db: Session, req: RevisionRequest, now: datetime | None = None) -> None:
+    """Raise DailyCapReached before a model call that would pass STIP_AI_DAILY_CAP_GLOBAL or
+    STIP_AI_DAILY_CAP_PER_ACCOUNT. A cap of 0 stops all drafting."""
+    s = get_settings()
+    if calls_today(db, now=now) >= s.ai_daily_cap_global:
+        raise DailyCapReached("daily_cap_global")
+    if calls_today(db, account_id=req.account_id, now=now) >= s.ai_daily_cap_per_account:
+        raise DailyCapReached("daily_cap_account")
 
 
 def run_draft(db: Session, req: RevisionRequest) -> dict:

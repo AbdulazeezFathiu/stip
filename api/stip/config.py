@@ -26,7 +26,8 @@ class Settings(BaseSettings):
     log_level: str = Field("INFO", validation_alias=AliasChoices("STIP_LOG_LEVEL", "LOG_LEVEL"))
     session_secret: str = Field("dev-only-not-secret", validation_alias="SESSION_SECRET")  # signs cookies and links
     database_url: str = Field(f"sqlite:///{API_DIR / 'stip.db'}", validation_alias="DATABASE_URL")
-    anthropic_api_key: str = Field("", validation_alias="ANTHROPIC_API_KEY")
+    # Stip's own key first, so the shared host can give Stip a key no other product reads (and spends).
+    anthropic_api_key: str = Field("", validation_alias=AliasChoices("STIP_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"))
     postmark_server_token: str = Field("", validation_alias="POSTMARK_SERVER_TOKEN")
 
     site_url: str = "http://localhost:3000"  # where the web app lives; magic links point here
@@ -57,11 +58,18 @@ class Settings(BaseSettings):
 
     # --- AI ---
     ai_backend: str = "stub"  # stub | anthropic
+    # Sonnet-class: about half the price of Opus per token, and the drafts are structured, short replies that
+    # a person edits anyway. Opus only if review shows Sonnet drafts need heavy rewriting.
     draft_model: str = "claude-sonnet-5-5"
+    ai_effort: str = "medium"  # low | medium | high; caps thinking spend per draft ("" leaves the model default)
     ai_timeout_seconds: float = 120.0
-    ai_max_retries: int = 3
-    ai_max_tokens: int = 16000
+    ai_max_retries: int = 2  # SDK retries, with its own exponential backoff; worker retries are 10 min apart
+    ai_max_tokens: int = 8000  # thinking + the JSON draft; a 15-item request needs about 3,000
     ai_server_fallbacks: bool = True  # server-side refusal fallback ("default" routing)
+
+    # --- AI spend guard (UTC day; every model call counts, failed ones too) ---
+    ai_daily_cap_per_account: int = 6  # model calls per appraiser per day
+    ai_daily_cap_global: int = 30  # model calls across all appraisers per day (about $3 at most on Sonnet)
 
     # --- Stripe ---
     stripe_secret_key: str = ""
@@ -70,6 +78,9 @@ class Settings(BaseSettings):
     stripe_payment_link: str = ""  # public link; fallback when the API key is not set
     stripe_payment_link_id: str = ""  # plink_... of that link, so its checkouts are recognised offline
     stripe_product_tag: str = "stip"  # metadata product=... on our Stripe objects
+    # Stripe's no-code customer portal login page (billing.stripe.com/p/login/...): where "manage billing" goes
+    # while no secret key is set (payment-link mode). The appraiser signs in there with their email.
+    stripe_portal_login_url: str = ""
 
     # --- same-day rule (US Central) ---
     cutoff_hour_ct: int = 14  # 2 pm
@@ -90,6 +101,10 @@ class Settings(BaseSettings):
     session_days: int = 30
     magic_link_minutes: int = 20
     email_link_days: int = 30
+
+    @property
+    def payment_link_mode(self) -> bool:
+        return bool(self.stripe_payment_link and self.stripe_payment_link_id and self.stripe_portal_login_url)
 
     @property
     def is_production(self) -> bool:
@@ -117,10 +132,14 @@ class Settings(BaseSettings):
             if self.email_backend == "postmark" and not self.postmark_server_token:
                 out.append("POSTMARK_SERVER_TOKEN")
             if self.ai_backend == "anthropic" and not self.anthropic_api_key:
-                out.append("ANTHROPIC_API_KEY")
-            for name in ("stripe_secret_key", "stripe_webhook_secret", "stripe_price_id", "business_address"):
+                out.append("STIP_ANTHROPIC_API_KEY (or ANTHROPIC_API_KEY)")
+            for name in ("stripe_webhook_secret", "stripe_price_id", "business_address"):
                 if not getattr(self, name):
                     out.append("STIP_" + name.upper())
+            if not self.stripe_secret_key and not self.payment_link_mode:
+                # payment-link mode: the link carries metadata product=stip, the webhook links the payment to the
+                # account, and billing changes go through Stripe's portal login page. No API key needed.
+                out.append("STIP_STRIPE_SECRET_KEY (or STIP_STRIPE_PAYMENT_LINK + _PAYMENT_LINK_ID + _PORTAL_LOGIN_URL)")
             if not self.admin_emails:
                 out.append("STIP_ADMIN_EMAILS")
         return out

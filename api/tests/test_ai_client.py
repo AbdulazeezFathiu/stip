@@ -63,7 +63,8 @@ def test_request_shape(configured, monkeypatch):
     assert fake.client_kwargs == {"api_key": "sk-ant-test-offline", "timeout": 90.0, "max_retries": 4}
     kw = fake.beta.messages.kwargs
     assert kw["model"] == "claude-sonnet-5-5"
-    assert kw["output_config"] == {"format": {"type": "json_schema", "schema": DRAFT_SCHEMA}}
+    assert kw["output_config"] == {"format": {"type": "json_schema", "schema": DRAFT_SCHEMA}, "effort": "medium"}
+    assert kw["max_tokens"] == 8000
     assert kw["fallbacks"] == "default" and kw["betas"] == ["server-side-fallback-2026-07-01"]
     assert "thinking" not in kw and "temperature" not in kw
     assert out.data == GOOD and out.input_tokens == 1200 and out.output_tokens == 300
