@@ -90,8 +90,13 @@ class Settings(BaseSettings):
     next_day_due_hour_ct: int = 12  # noon next business day
     holidays: str = ""  # comma list of YYYY-MM-DD with no same-day service
 
+    # --- the agency's draft reviewer (stip/routes/agency.py) ---
+    agency_token: str = ""  # bearer for /stip/agency/*; empty = that API is off
+    agency_review_daily_cap: int = 30  # reviewer decisions per UTC day (approve, edit, escalate); same as the AI cap
+
     # --- reviewer alerts (stip/review_alerts.py; no AI) ---
-    review_alert_to: str = ""  # comma list; empty = STIP_ADMIN_EMAILS
+    # comma list; empty = STIP_ADMIN_EMAILS; "none" = no emails (the agency's reviewer picks drafts up itself)
+    review_alert_to: str = ""
     review_alert_tz: str = "Africa/Lagos"  # the reviewer's time zone for the times in the alert
     review_alert_batch_minutes: int = 10  # requests reaching the queue within this of the last alert share one email
     review_reminder_minutes: int = 90  # reminder this long before the same-day cutoff, if anything is unreviewed

@@ -32,6 +32,8 @@ FOOTER = "You got this email because you review Stip drafts (STIP_REVIEW_ALERT_T
 
 def recipients() -> list[str]:
     s = get_settings()
+    if s.review_alert_to.strip().lower() == "none":
+        return []
     return s.list_of(s.review_alert_to) or sorted(s.admin_email_set)
 
 
