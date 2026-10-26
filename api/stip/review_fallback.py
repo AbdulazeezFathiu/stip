@@ -83,7 +83,7 @@ def act(db: Session, req: RevisionRequest, now: datetime | None = None) -> str:
         return "held"
     kind = "review.edited" if verdict == "edit" else "review.approved"
     accounts.event(db, kind, f"fallback: {req.ref} {'edited and ' if verdict == 'edit' else ''}approved by Stip's own "
-                   f"check {fmt_ct(req.due_at)} due; no agency decision by then", account_id=req.account_id,
+                   f"check (due {fmt_ct(req.due_at)}; no agency decision by then)", account_id=req.account_id,
                    request_id=req.id)
     log("review.fallback", ref=req.ref, action="edited" if verdict == "edit" else "approved")
     return "edited" if verdict == "edit" else "approved"
