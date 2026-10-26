@@ -2,6 +2,7 @@
 title: "UAD 3.6 common errors and how to answer the revision request"
 description: "Common UAD 3.6 errors listed in the GSEs' Lessons Learned job aid, and how to word a short, factual reply to a revision request that leaves the value alone."
 date: 2026-10-24
+updated: 2026-10-26
 hub_item: 365daf74b8154492beccc71b7d320d2a
 hub_version: 3
 ---
@@ -75,7 +76,7 @@ You'll see "over 1,600 fields" quoted for 3.6 on [AppraisersForum](https://appra
 
 ## About Stip
 
-Stip opens in early November. It drafts replies to revision requests like these: you send the request with a few lines of notes and get back a draft in your words, to edit, sign and send. Drafts are written with Claude (Anthropic), and every draft is checked line by line against your request and notes before it reaches you. Stip never forms, suggests, defends or changes an opinion of value, and doesn't pick or adjust comparables. It flags anything that looks like value pressure as "Appraiser only" and doesn't draft it. You stay responsible for every word you send. To see what a reply looks like, read the [sample replies](/samples), all invented.
+Stip drafts replies to revision requests like these, in your words, the same business day: it writes correspondence only and never touches the value. [Your first draft is free: no card, no signup.](/#draft)
 
 ## Sources
 

@@ -65,6 +65,13 @@ describe("published guides (content/guides)", () => {
   it("has the approved UAD 3.6 guide", () => {
     expect(guides.map((g) => g.slug)).toContain("uad-3-6-common-errors-revision-requests");
   });
+  it("the UAD 3.6 guide closes with the free first draft, linked to the form", () => {
+    const g = getGuide("uad-3-6-common-errors-revision-requests")!;
+    const about = g.markdown.slice(g.markdown.indexOf("## About Stip"), g.markdown.indexOf("## Sources"));
+    expect(about).toContain("[Your first draft is free: no card, no signup.](/#draft)");
+    expect(about).not.toMatch(/opens in/i);
+    expect(g.updated).toBe("2026-10-26");
+  });
   for (const meta of guides) {
     const g = getGuide(meta.slug)!;
     const text = `${g.title}\n${g.description}\n${g.markdown}`;
@@ -73,10 +80,10 @@ describe("published guides (content/guides)", () => {
       expect(text).not.toMatch(/[—–]/); // no em or en dashes
       expect(text).not.toMatch(/<[a-z!/]/i); // Markdown only
     });
-    it(`${g.slug}: doesn't push signups while Stip is closed`, () => {
-      expect(text).not.toMatch(/buy\.stripe\.com|\/#draft|\]\(\/\)|\/login|free draft|first request free/i);
+    it(`${g.slug}: links only to the free-draft form, samples, guides or terms (Stip is open)`, () => {
+      expect(text).not.toMatch(/buy\.stripe\.com|\]\(\/\)|\/login|opens in early November/i);
       for (const [, href] of text.matchAll(/\]\(([^)]+)\)/g)) {
-        expect(href, href).toMatch(/^(https:\/\/|\/(samples|guides|terms)\b)/);
+        expect(href, href).toMatch(/^(https:\/\/|\/#draft$|\/(samples|guides|terms)\b)/);
       }
     });
   }
