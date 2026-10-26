@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     # Stip's own key first, so the shared host can give Stip a key no other product reads (and spends).
     anthropic_api_key: str = Field("", validation_alias=AliasChoices("STIP_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"))
     postmark_server_token: str = Field("", validation_alias="POSTMARK_SERVER_TOKEN")
+    # Outbound only (Postmark keeps inbound): Stip's own key first, like the Anthropic one.
+    resend_api_key: str = Field("", validation_alias=AliasChoices("STIP_RESEND_API_KEY", "RESEND_API_KEY"))
 
     site_url: str = "http://localhost:3000"  # where the web app lives; magic links point here
     cors_origins: str = ""  # comma list; only needed if the form posts cross-origin
@@ -51,7 +53,7 @@ class Settings(BaseSettings):
     inbound_rate_per_sender_hour: int = 20
 
     # --- outbound email ---
-    email_backend: str = "file"  # file | postmark
+    email_backend: str = "file"  # file | postmark | resend (outbound only; inbound is always Postmark)
     email_outbox_dir: str = str(API_DIR / "outbox")
     email_templates_dir: str = str(Path(__file__).resolve().parent / "emails")  # copies of web/emails
     postmark_message_stream: str = "outbound"
@@ -131,6 +133,10 @@ class Settings(BaseSettings):
                 out.append("STIP_INBOUND_WEBHOOK_TOKEN")
             if self.email_backend == "postmark" and not self.postmark_server_token:
                 out.append("POSTMARK_SERVER_TOKEN")
+            if self.email_backend == "resend" and not self.resend_api_key:
+                out.append("STIP_RESEND_API_KEY (or RESEND_API_KEY)")
+            if self.email_backend not in ("file", "postmark", "resend"):
+                out.append("STIP_EMAIL_BACKEND (file, postmark or resend)")
             if self.ai_backend == "anthropic" and not self.anthropic_api_key:
                 out.append("STIP_ANTHROPIC_API_KEY (or ANTHROPIC_API_KEY)")
             # No business_address here: Stip's emails are transactional (drafts, sign-in, receipts), which CAN-SPAM

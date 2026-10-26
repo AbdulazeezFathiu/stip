@@ -100,7 +100,8 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 | `STIP_INBOUND_BASIC_USER`, `STIP_INBOUND_BASIC_PASSWORD` | | Optional basic auth on the inbound webhook |
 | `STIP_INBOUND_MAX_BYTES` | 10485760 | Larger inbound posts get 413 |
 | `STIP_INBOUND_RATE_PER_MINUTE`, `STIP_INBOUND_RATE_PER_SENDER_HOUR` | 60, 20 | Inbound rate limits |
-| `STIP_EMAIL_BACKEND` | file | `file` writes .eml files and never sends; `postmark` sends |
+| `STIP_EMAIL_BACKEND` | file | `file` writes .eml files and never sends; `postmark` or `resend` sends. Inbound is always Postmark (in.stiphq.com) |
+| `STIP_RESEND_API_KEY` | | Read only with `STIP_EMAIL_BACKEND=resend` (`RESEND_API_KEY` also accepted) |
 | `STIP_EMAIL_OUTBOX_DIR` | api/outbox | For `file` |
 | `STIP_EMAIL_TEMPLATES_DIR` | stip/emails | The kit's HTML templates |
 | `STIP_POSTMARK_MESSAGE_STREAM` | outbound | Transactional stream |

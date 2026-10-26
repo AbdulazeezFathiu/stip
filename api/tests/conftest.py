@@ -39,6 +39,8 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("STIP_EMAIL_OUTBOX_DIR", str(tmp_path / "outbox"))
     monkeypatch.setenv("STIP_AI_BACKEND", "stub")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+    for name in ("STIP_ANTHROPIC_API_KEY", "STIP_RESEND_API_KEY", "RESEND_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("STIP_STRIPE_SECRET_KEY", "")
     monkeypatch.setenv("STIP_STRIPE_WEBHOOK_SECRET", WEBHOOK_SECRET)
     monkeypatch.setenv("STIP_STRIPE_PRICE_ID", PRICE)
