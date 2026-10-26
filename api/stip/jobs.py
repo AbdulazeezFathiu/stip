@@ -3,7 +3,7 @@
     stip.jobs.run_retention()   # the 7-day deletion; returns {"requests": n, "inbound": n}
     stip.jobs.run_jobs()        # retention, then retries of failed drafts
 
-Or from a shell: `python -m stip.jobs [retention|retry|all]`, or inside the web process with
+Or from a shell: `python -m stip.jobs [retention|retry|alerts|all]`, or inside the web process with
 STIP_RUN_SCHEDULER=1. Run it at least every 15 minutes (STIP_JOB_INTERVAL_SECONDS): deletions are
 due one hour before the 7-day mark, so a 15-minute schedule always deletes inside 7 days.
 """
@@ -27,6 +27,14 @@ def run_retention() -> dict:
         return _run_retention(db)
 
 
+def run_review_alerts() -> dict:
+    """Email the reviewer about drafts waiting in /admin (stip/review_alerts.py). No AI calls."""
+    from .review_alerts import run
+
+    with session_scope() as db:
+        return run(db)
+
+
 def run_jobs() -> dict:
     with session_scope() as db:
         deleted = _run_retention(db)
@@ -42,6 +50,8 @@ def main(argv: list[str]) -> int:
     which = argv[1] if len(argv) > 1 else "all"
     if which == "retention":
         run_retention()
+    elif which == "alerts":
+        run_review_alerts()
     elif which == "retry":
         with session_scope() as db:
             retry_failed(db)

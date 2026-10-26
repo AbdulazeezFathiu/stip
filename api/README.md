@@ -102,6 +102,9 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 | `STIP_INBOUND_RATE_PER_MINUTE`, `STIP_INBOUND_RATE_PER_SENDER_HOUR` | 60, 20 | Inbound rate limits |
 | `STIP_EMAIL_BACKEND` | file | `file` writes .eml files and never sends; `postmark` or `resend` sends. Inbound is always Postmark (in.stiphq.com) |
 | `STIP_RESEND_API_KEY` | | Read only with `STIP_EMAIL_BACKEND=resend` (`RESEND_API_KEY` also accepted) |
+| `STIP_REVIEW_ALERT_TO` | (admin emails) | Who gets the "drafts to review" email (stip/review_alerts.py, no AI). Empty = `STIP_ADMIN_EMAILS` |
+| `STIP_REVIEW_ALERT_TZ` | Africa/Lagos | Time zone for the times in that email (CT is shown too) |
+| `STIP_REVIEW_ALERT_BATCH_MINUTES`, `STIP_REVIEW_REMINDER_MINUTES`, `STIP_REVIEW_ALERT_INTERVAL_SECONDS` | 10, 90, 60 | Requests within 10 min of the last alert share one email; one reminder 90 min before the 2 pm CT cutoff if anything is unreviewed; checked every 60 s by the in-process scheduler |
 | `STIP_EMAIL_OUTBOX_DIR` | api/outbox | For `file` |
 | `STIP_EMAIL_TEMPLATES_DIR` | stip/emails | The kit's HTML templates |
 | `STIP_POSTMARK_MESSAGE_STREAM` | outbound | Transactional stream |
@@ -143,7 +146,7 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 
 ## Gaps Subomi should know about
 
-- **Third-party retention.** Stip deletes its copy within 7 days. Postmark keeps message content (inbound and outbound) for 45 days by default: 7 days needs a paid add-on, so the privacy copy (site, dashboard, emails) now says so: Stip deletes its own copy within 7 days, and the email provider keeps delivered emails for up to 45 days. If the add-on is bought later, set both streams to 7 days and the copy can drop that sentence. Anthropic's API keeps inputs and outputs for a limited period under its commercial terms (no training): confirm the current period, and consider asking for zero data retention. The site's promise reads as Stip's own deletion; it should not be stretched to cover these.
+- **Third-party retention.** Stip deletes its copy within 7 days. Outbound email goes through Resend, which keeps sent emails for 30 days on every plan (resend.com/pricing). Inbound goes through Postmark, which keeps message content for 45 days by default (7 days is a paid add-on). The privacy copy (site, dashboard, emails, pack) says exactly that: up to 30 days for emails we send, up to 45 days for emails sent to us. Anthropic's API keeps inputs and outputs for a limited period under its commercial terms (no training): confirm the current period, and consider asking for zero data retention. The site's promise reads as Stip's own deletion; it should not be stretched to cover these.
 - **Attachments aren't read.** A PDF-only revision request gets an automatic "paste the text" reply and an admin alert.
 - **Site copy.** The FAQ now answers "Is there an app or a login?" with the desk and the email sign-in, and Privacy lists redaction under the drafts that run today. What is still marked coming (the instant self-serve tool and report uploads) is genuinely not built. The old static `site/` is a visual reference only and was not changed.
 - **The library vs the brief.** The task asked for a library of past requests and replies; the site promises the library keeps only reply text. The code follows the site: past requests appear as records (text deleted after 7 days), saved replies keep their text.

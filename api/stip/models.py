@@ -155,6 +155,7 @@ class RevisionRequest(Base):
     last_attempt_at: Mapped[datetime | None] = mapped_column(TZDateTime(), nullable=True)
     error_kind: Mapped[str | None] = mapped_column(String(64), nullable=True)  # never customer text
     delay_notice_sent: Mapped[bool] = mapped_column(Boolean, default=False)
+    review_alerted_at: Mapped[datetime | None] = mapped_column(TZDateTime(), nullable=True)  # reviewer emailed
     prompt_version: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
     item_count: Mapped[int] = mapped_column(Integer, default=0)

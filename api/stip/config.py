@@ -90,6 +90,13 @@ class Settings(BaseSettings):
     next_day_due_hour_ct: int = 12  # noon next business day
     holidays: str = ""  # comma list of YYYY-MM-DD with no same-day service
 
+    # --- reviewer alerts (stip/review_alerts.py; no AI) ---
+    review_alert_to: str = ""  # comma list; empty = STIP_ADMIN_EMAILS
+    review_alert_tz: str = "Africa/Lagos"  # the reviewer's time zone for the times in the alert
+    review_alert_batch_minutes: int = 10  # requests reaching the queue within this of the last alert share one email
+    review_reminder_minutes: int = 90  # reminder this long before the same-day cutoff, if anything is unreviewed
+    review_alert_interval_seconds: int = 60  # how often the scheduler checks
+
     # --- retention ---
     retention_days: int = 7
     retention_safety_minutes: int = 60  # delete this much before the 7-day mark

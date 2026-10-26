@@ -44,14 +44,29 @@ _thread: threading.Thread | None = None
 
 
 def _scheduler() -> None:
-    from .jobs import run_jobs
+    import time
 
-    interval = get_settings().job_interval_seconds
-    while not _stop.wait(interval):
-        try:
-            run_jobs()
-        except Exception as e:  # noqa: BLE001 - keep the loop alive, log the kind only
-            log("jobs.error", level="error", error_kind=type(e).__name__)
+    from .jobs import run_jobs, run_review_alerts
+
+    s = get_settings()
+    interval = s.job_interval_seconds
+    tick = max(10, min(s.review_alert_interval_seconds, interval))
+    next_jobs = time.monotonic() + interval
+    alert_pause_until = 0.0
+    while not _stop.wait(tick):
+        now = time.monotonic()
+        if now >= alert_pause_until:
+            try:
+                run_review_alerts()
+            except Exception as e:  # noqa: BLE001 - keep the loop alive; back off so a broken mailer isn't hammered
+                log("review_alerts.error", level="error", error_kind=type(e).__name__)
+                alert_pause_until = now + 600
+        if now >= next_jobs:
+            next_jobs = now + interval
+            try:
+                run_jobs()
+            except Exception as e:  # noqa: BLE001 - keep the loop alive, log the kind only
+                log("jobs.error", level="error", error_kind=type(e).__name__)
 
 
 def startup() -> None:
