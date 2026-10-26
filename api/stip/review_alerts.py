@@ -6,8 +6,8 @@
 - Reminder: once per business day, STIP_REVIEW_REMINDER_MINUTES before the same-day cutoff (2 pm CT), if anything
   is still waiting.
 
-Runs from the in-process scheduler every STIP_REVIEW_ALERT_INTERVAL_SECONDS. Recipients: STIP_REVIEW_ALERT_TO, or
-STIP_ADMIN_EMAILS when that is empty. Times are shown in STIP_REVIEW_ALERT_TZ (Africa/Lagos) and in CT.
+Runs from the in-process scheduler every STIP_REVIEW_ALERT_INTERVAL_SECONDS. Recipients: STIP_REVIEW_ALERT_TO only (empty or
+"none" = no emails; the default). Times are shown in STIP_REVIEW_ALERT_TZ (Africa/Lagos) and in CT.
 """
 
 from __future__ import annotations
@@ -27,14 +27,16 @@ from .timeutil import CT, cutoff_status, fmt_ct
 WAITING = ("review", "blocked")
 ALERT_KIND = "review_alert"
 REMINDER_KIND = "review_reminder"
-FOOTER = "You got this email because you review Stip drafts (STIP_REVIEW_ALERT_TO / STIP_ADMIN_EMAILS)."
+FOOTER = "You got this email because this address is listed in STIP_REVIEW_ALERT_TO."
 
 
 def recipients() -> list[str]:
+    """Only addresses listed in STIP_REVIEW_ALERT_TO. Nothing by default, and never the admins as a fallback: since
+    26 Oct 2026 the agency's reviewer picks drafts up itself (wake topic stip_review) and Subomi gets no Stip email."""
     s = get_settings()
     if s.review_alert_to.strip().lower() == "none":
         return []
-    return s.list_of(s.review_alert_to) or sorted(s.admin_email_set)
+    return s.list_of(s.review_alert_to)
 
 
 def fmt_local(dt: datetime | None) -> str:

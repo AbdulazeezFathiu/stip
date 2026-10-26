@@ -102,7 +102,9 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 | `STIP_INBOUND_RATE_PER_MINUTE`, `STIP_INBOUND_RATE_PER_SENDER_HOUR` | 60, 20 | Inbound rate limits |
 | `STIP_EMAIL_BACKEND` | file | `file` writes .eml files and never sends; `postmark` or `resend` sends. Inbound is always Postmark (in.stiphq.com) |
 | `STIP_RESEND_API_KEY` | | Read only with `STIP_EMAIL_BACKEND=resend` (`RESEND_API_KEY` also accepted) |
-| `STIP_REVIEW_ALERT_TO` | (admin emails) | Who gets the "drafts to review" email (stip/review_alerts.py, no AI). Empty = `STIP_ADMIN_EMAILS` |
+| `STIP_REVIEW_ALERT_TO` | (nobody) | Who gets the "drafts to review" email (stip/review_alerts.py, no AI). Empty or `none` = no emails: the agency's reviewer picks drafts up itself. `STIP_ADMIN_EMAILS` only grants `/admin` access and is never emailed |
+| `STIP_AGENCY_TOKEN` | | Bearer for `/stip/agency/review/*` (the agency's reviewer); the hub's `SELLER_STIP_AGENCY_TOKEN` holds the same value. Empty = that API is off |
+| `STIP_AGENCY_REVIEW_DAILY_CAP` | 30 | Reviewer decisions per UTC day; at the cap the queue reads empty |
 | `STIP_REVIEW_ALERT_TZ` | Africa/Lagos | Time zone for the times in that email (CT is shown too) |
 | `STIP_REVIEW_ALERT_BATCH_MINUTES`, `STIP_REVIEW_REMINDER_MINUTES`, `STIP_REVIEW_ALERT_INTERVAL_SECONDS` | 10, 90, 60 | Requests within 10 min of the last alert share one email; one reminder 90 min before the 2 pm CT cutoff if anything is unreviewed; checked every 60 s by the in-process scheduler |
 | `STIP_EMAIL_OUTBOX_DIR` | api/outbox | For `file` |

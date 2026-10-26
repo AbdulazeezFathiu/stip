@@ -95,7 +95,8 @@ class Settings(BaseSettings):
     agency_review_daily_cap: int = 30  # reviewer decisions per UTC day (approve, edit, escalate); same as the AI cap
 
     # --- reviewer alerts (stip/review_alerts.py; no AI) ---
-    # comma list; empty = STIP_ADMIN_EMAILS; "none" = no emails (the agency's reviewer picks drafts up itself)
+    # comma list of who gets "drafts to review" emails; empty or "none" = nobody (the default: the agency's
+    # reviewer picks drafts up itself, and STIP_ADMIN_EMAILS only grants /admin access, never email)
     review_alert_to: str = ""
     review_alert_tz: str = "Africa/Lagos"  # the reviewer's time zone for the times in the alert
     review_alert_batch_minutes: int = 10  # requests reaching the queue within this of the last alert share one email
