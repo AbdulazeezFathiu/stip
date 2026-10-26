@@ -22,7 +22,7 @@ from . import log as logmod
 from .config import get_settings
 from .db import Base, get_engine, is_sqlite, session_scope
 from .log import log
-from .routes import admin, agency, app as app_routes, auth, inbound
+from .routes import admin, agency, app as app_routes, auth, inbound, stats
 
 router = APIRouter()
 router.include_router(auth.router)
@@ -30,6 +30,7 @@ router.include_router(inbound.router)
 router.include_router(app_routes.router)
 router.include_router(admin.router)
 router.include_router(agency.router)
+router.include_router(stats.router)
 
 
 @router.get("/stip/healthz", tags=["ops"])
