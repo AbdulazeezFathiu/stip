@@ -137,6 +137,7 @@ def request_detail_for_admin(req: RevisionRequest, owner_email: str = "") -> dic
         edited=req.draft_edited is not None,
         restored_preview=restore_draft(req.current_draft, mapping) if req.current_draft else None,
         feedback=req.feedback,
+        review_check={k: v for k, v in (req.review_check or {}).items() if k != "edited_draft"} or None,
     )
     return out
 

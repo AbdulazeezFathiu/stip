@@ -85,7 +85,8 @@ def test_check_then_approve(agency, env, db):
     assert agency.post(f"/stip/agency/review/{ref}/decision", headers=H,
                        json={"decision": "approve", "summary": "x"}).json()["detail"] == "check_first"
     c = agency.post(f"/stip/agency/review/{ref}/check", headers=H).json()
-    assert c["ok"] and c["verdict"] == "approve" and all(c["checks"].values())
+    assert c["ok"] and c["verdict"] == "approve" and all(c["checks"].values()) and c["failed_checks"] == []
+    assert "reasons" not in c and "escalate_reason" not in c  # the model's words stay in Stip
     _no_text(c)
     kw = agency.rv.review_kwargs
     assert kw["model"] == "claude-sonnet-5-5" and kw["max_tokens"] == 6000 and kw["effort"] == "low"
@@ -102,10 +103,14 @@ def test_check_then_approve(agency, env, db):
     assert sorted(c.prompt_version for c in calls) == ["draft-v1", "review-v1"]
 
 
-def test_decision_must_match_check(agency):
+def test_decision_must_match_check(agency, db):
     agency.rv.verdict = "escalate"
     ref = _request(agency)
-    agency.post(f"/stip/agency/review/{ref}/check", headers=H)
+    c = agency.post(f"/stip/agency/review/{ref}/check", headers=H).json()
+    assert c["verdict"] == "escalate" and "matches_notes" in c["failed_checks"] and "reasons" not in c
+    req = db.query(RevisionRequest).filter_by(ref=ref).one()
+    db.refresh(req)
+    assert req.review_check["escalate_reason"] == "notes contradict item 3"  # kept for /admin
     r = agency.post(f"/stip/agency/review/{ref}/decision", headers=H, json={"decision": "approve", "summary": "x"})
     assert r.status_code == 409 and r.json()["detail"] == "check_said_escalate"
 

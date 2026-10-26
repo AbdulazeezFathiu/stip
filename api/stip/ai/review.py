@@ -1,8 +1,8 @@
 """The review check: one model call, on Stip's own key, that reads a redacted draft against the redacted request and
 notes and returns a verdict (approve, edit with replaced fields, or escalate) with per-check findings.
 
-Called from the agency API (/stip/agency/review/{ref}/check). The agency sees only the verdict, the checks, the
-reasons and which fields an edit replaces; the text stays here. The result is stored on the request
+Called from the agency API (/stip/agency/review/{ref}/check). The agency sees only the verdict, the per-check booleans and
+which fields an edit replaces; the text, the reasons and the escalate reason stay here (and show in /admin). The result is stored on the request
 (review_check) with a hash of the draft it judged, so a decision can only apply the verdict to that same draft.
 Spend: its own daily cap (STIP_AI_REVIEW_DAILY_CAP) and at most STIP_REVIEW_CHECKS_PER_REQUEST checks per draft;
 every call is an AiCall row (tokens, model, prompt version review-v1), never text.
@@ -128,8 +128,10 @@ def run_check(db: Session, req: RevisionRequest, now: datetime | None = None) ->
 
 
 def public_view(check: dict | None) -> dict | None:
-    """What the agency may see: no draft text."""
+    """What the agency may see: the verdict, the per-check booleans, which fields an edit replaces and the usage.
+    Never the reasons or the escalate reason (the model can quote the text in them despite the prompt); those stay
+    here and show in /admin."""
     if not check:
         return None
-    return {k: check[k] for k in ("verdict", "checks", "reasons", "escalate_reason", "changed", "model",
-                                  "input_tokens", "output_tokens", "checked_at")}
+    return {k: check[k] for k in ("verdict", "checks", "changed", "model", "input_tokens", "output_tokens",
+                                  "checked_at")} | {"failed_checks": [k for k, v in check["checks"].items() if not v]}
