@@ -30,7 +30,7 @@ class Reviewer(StubDraftClient):
             return super().complete(system=system, user=user, model=model)
         self.review_calls += 1
         self.review_kwargs = {"model": model, "max_tokens": max_tokens, "effort": effort, "user": user}
-        return Completion(data={"verdict": self.verdict, "checks": {k: self.verdict == "approve" for k in REVIEW_CHECKS},
+        return Completion(data={"verdict": self.verdict, "checks": {k: self.verdict == "approve" or k == "redaction_ok" for k in REVIEW_CHECKS},
                                 "reasons": ["item 2 states a page the notes don't give"] if self.verdict != "approve" else ["all items checked"],
                                 "edits": self.edits, "escalate_reason": "notes contradict item 3" if self.verdict == "escalate" else ""},
                           input_tokens=3000, output_tokens=400, model="claude-sonnet-5-5")

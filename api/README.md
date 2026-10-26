@@ -106,6 +106,7 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 | `STIP_AGENCY_TOKEN` | | Bearer for `/stip/agency/review/*` (the agency's reviewer); the hub's `SELLER_STIP_AGENCY_TOKEN` holds the same value. Empty = that API is off |
 | `STIP_AGENCY_REVIEW_DAILY_CAP` | 30 | Reviewer decisions per UTC day; at the cap the queue reads empty |
 | `STIP_REVIEW_MODEL`, `STIP_REVIEW_EFFORT`, `STIP_REVIEW_MAX_TOKENS` | claude-sonnet-5-5, low, 6000 | The review check (stip/ai/review.py, prompt review-v1): one call per draft on Stip's own key, redacted text only |
+| `STIP_REVIEW_FALLBACK_MINUTES` | 75 | Hands-off fallback (stip/review_fallback.py): with no decision this long before a draft is due, Stip runs the check itself and applies approve or edit, or holds it (delayed email; escalation in Wren's brief). 0 = off |
 | `STIP_AI_REVIEW_DAILY_CAP`, `STIP_REVIEW_CHECKS_PER_REQUEST` | 30, 2 | Review calls per UTC day (apart from the 30 drafting calls), and per draft |
 | `STIP_REVIEW_ALERT_TZ` | Africa/Lagos | Time zone for the times in that email (CT is shown too) |
 | `STIP_REVIEW_ALERT_BATCH_MINUTES`, `STIP_REVIEW_REMINDER_MINUTES`, `STIP_REVIEW_ALERT_INTERVAL_SECONDS` | 10, 90, 60 | Requests within 10 min of the last alert share one email; one reminder 90 min before the 2 pm CT cutoff if anything is unreviewed; checked every 60 s by the in-process scheduler |

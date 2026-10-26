@@ -28,11 +28,16 @@ def run_retention() -> dict:
 
 
 def run_review_alerts() -> dict:
-    """Email the reviewer about drafts waiting in /admin (stip/review_alerts.py). No AI calls."""
+    """Email the reviewer about drafts waiting in /admin (stip/review_alerts.py, no AI calls), then the hands-off
+    fallback (stip/review_fallback.py: Stip's own check, 75 minutes before a draft is due)."""
     from .review_alerts import run
+    from .review_fallback import run as run_fallback
 
     with session_scope() as db:
-        return run(db)
+        out = run(db)
+    with session_scope() as db:
+        out["fallback"] = run_fallback(db)
+    return out
 
 
 def run_jobs() -> dict:

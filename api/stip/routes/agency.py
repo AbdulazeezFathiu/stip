@@ -132,6 +132,17 @@ def _get(db: Session, ref: str) -> RevisionRequest:
     return req
 
 
+@router.get("/review/escalations", dependencies=[Depends(agency_auth)])
+def escalations(db: Session = Depends(get_db)):
+    """Drafts held for a person (agency or fallback escalations) still waiting: event id, ref, source, due. No text.
+    The seller mirrors the fallback ones into its escalations, for Wren's daily brief."""
+    rows = (db.query(Event, RevisionRequest).join(RevisionRequest, Event.request_id == RevisionRequest.id)
+            .filter(Event.kind == "review.escalated", RevisionRequest.status.in_(WAITING))
+            .order_by(Event.id).all())
+    return {"items": [{"event_id": e.id, "ref": r.ref, "source": "fallback" if e.detail.startswith("fallback:") else "agency",
+                       "due_ct": fmt_ct(r.due_at), "escalated_at": e.created_at.isoformat()} for e, r in rows]}
+
+
 @router.get("/review/{ref}", dependencies=[Depends(agency_auth)])
 def detail(ref: str, db: Session = Depends(get_db)):
     req = _get(db, ref)
