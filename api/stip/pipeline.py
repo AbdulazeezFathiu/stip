@@ -128,7 +128,7 @@ def _payment_needed_email(db: Session, req: RevisionRequest, account: Account) -
         paragraphs=[
             "Thank you for sending another request. Your first draft was the free one, so this one is on hold.",
             "Founding membership is $29 a month, cancel any time. Once you join, this request goes straight into drafting, and every request after it too.",
-            "If you don't join, Stip deletes the request from its own systems within 7 days. Our email provider keeps a copy of emails it delivers for up to 45 days, then deletes it.",
+            "If you don't join, Stip deletes the request from its own systems within 7 days. Our email providers keep copies for a limited time, then delete them: up to 30 days for emails we send you, and up to 45 days for emails you send us.",
         ],
         facts=[("Request", req.ref), ("Received", fmt_ct(req.received_at))],
         button=("Become a founding member", checkout_link(account)),

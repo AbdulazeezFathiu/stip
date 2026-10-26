@@ -175,9 +175,7 @@ only answers the kinds of requests lenders are allowed to make under
 Reg Z (consider more sales, explain or support, correct errors) and
 flags anything else. On confidentiality: I ask for requests with the
 borrower, address and loan number removed, and I delete the request
-and the draft from my own systems within 7 days of sending it. My email
-provider keeps a copy of emails it delivers for up to 45 days, then
-deletes it. If you'd want anything else from a USPAP standpoint, I'd
+and the draft from my own systems within 7 days of sending it. My email providers keep copies for up to 30 days (emails I send) and 45 days (emails sent to me), then delete them. If you'd want anything else from a USPAP standpoint, I'd
 like to hear it.
 ```
 
@@ -187,8 +185,7 @@ like to hear it.
 For the free drafts: I only need the request text with identifiers
 removed, plus your notes. It's used to write your draft, it isn't used
 to train any model, and I delete it from my own systems within 7 days
-of sending the draft. My email provider keeps a copy of emails it
-delivers for up to 45 days, then deletes it. The full details are on the site under Privacy: {{SITE_URL}}#privacy
+of sending the draft. My email providers keep copies for up to 30 days (emails I send) and 45 days (emails sent to me), then delete them. The full details are on the site under Privacy: {{SITE_URL}}#privacy
 ```
 
 ### 4. "How much?" / "Send me the link"

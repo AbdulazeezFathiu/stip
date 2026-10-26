@@ -2,8 +2,9 @@
 
 Site (Privacy): "We delete your request and the draft from our own systems within 7 days of sending the
 draft, unless you ask us to keep the reply in your library." Draft email: "Stip will delete this request
-and draft from its own systems on {{DELETE_ON}}". The copy also says the email provider (Postmark) keeps
-delivered emails for up to 45 days; that is Postmark's retention, not this module's. Self-serve section: "Your reply library keeps only the reply
+and draft from its own systems on {{DELETE_ON}}". The copy also says the email providers keep copies for up to
+30 days (Resend, emails Stip sends) and 45 days (Postmark inbound, emails sent to Stip); that is their retention, not
+this module's. Self-serve section: "Your reply library keeps only the reply
 text you choose to save, and you can delete it at any time."
 
 So, per request, `delete_after` is set to (sent_at + 7 days - RETENTION_SAFETY_MINUTES) when the draft

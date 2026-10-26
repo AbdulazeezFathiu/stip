@@ -61,8 +61,7 @@ export default function Terms() {
           </li>
           <li>
             We delete your request and the draft from our own systems within 7 days of sending the draft, unless you ask
-            us to keep the reply in your library. Our email provider keeps a copy of emails it delivers (requests you
-            email to us and drafts we email to you) for up to 45 days, then deletes it.
+            us to keep the reply in your library. Our email providers keep copies of emails for a limited time, then delete them: Resend, which delivers the emails we send you, for up to 30 days, and Postmark, which receives the requests you email to us, for up to 45 days.
           </li>
           <li>We never share or sell what you send, and never contact your clients.</li>
           <li>
