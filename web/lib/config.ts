@@ -78,12 +78,12 @@ export const ENV_NAMES = {
 } as const satisfies Record<keyof SiteConfig, string>;
 
 /** Values that must be set before a production deploy. INTAKE_ENDPOINT, PERSONA_NAME and CONTACT_EMAIL are
- * optional: the contact line is left out until both are set. */
+ * optional: the contact line is left out until both are set. BUSINESS_ADDRESS is optional too: the footer leaves
+ * it out until a postal address exists (it gates cold email, not the site). */
 export function missingRequired(c: SiteConfig = config): string[] {
   const required: (keyof SiteConfig)[] = [
     "replyEmail",
     "stripePaymentLink",
-    "businessAddress",
     "siteUrl",
   ];
   return required.filter((k) => c[k] === null).map((k) => ENV_NAMES[k]);

@@ -28,7 +28,7 @@ describe("config", () => {
       siteUrl: null,
       intakeEndpoint: null,
     });
-    expect(missingRequired()).toHaveLength(4);
+    expect(missingRequired()).toHaveLength(3);
   });
   it("reads valid values and derives the endpoint origin", async () => {
     const { config, endpointOrigin, missingRequired } = await load({

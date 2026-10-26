@@ -1,4 +1,4 @@
-import { config, ENV_NAMES, open } from "@/lib/config";
+import { config, open } from "@/lib/config";
 
 /**
  * Shown wherever a {{PLACEHOLDER}} env value is missing, so an unconfigured build is
@@ -20,15 +20,16 @@ export function Value({ value, env }: { value: string | null; env: string }) {
 }
 
 /**
- * The legal footer's first line: "Stip. <address>. <reply email>". Once Stip is open (NEXT_PUBLIC_STIP_OPEN=1)
- * a missing value shows its "not configured" marker as before; in opening-soon mode it is simply left out.
+ * The legal footer's first line: "Stip. <address>. <reply email>". The postal address is optional (Stip's emails
+ * are transactional, and cold email stays off until it exists), so a missing address is simply left out. Once Stip
+ * is open (NEXT_PUBLIC_STIP_OPEN=1) a missing reply email still shows its "not configured" marker.
  */
 export function LegalLine() {
   const { businessAddress, replyEmail } = config;
   if (open) {
     return (
       <p>
-        Stip. <Value value={businessAddress} env={ENV_NAMES.businessAddress} />. <MailLink email={replyEmail} />
+        Stip.{businessAddress ? <> {businessAddress}.</> : null} <MailLink email={replyEmail} />
       </p>
     );
   }
