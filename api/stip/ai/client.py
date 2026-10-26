@@ -41,6 +41,36 @@ DRAFT_SCHEMA: dict = {
 }
 
 
+REVIEW_CHECKS = ("matches_request", "matches_notes", "no_value_change", "no_invented_facts", "flags_where_needed",
+                 "redaction_ok", "plain_wording")
+
+REVIEW_SCHEMA: dict = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["approve", "edit", "escalate"]},
+        "checks": {
+            "type": "object",
+            "properties": {k: {"type": "boolean"} for k in REVIEW_CHECKS},
+            "required": list(REVIEW_CHECKS),
+            "additionalProperties": False,
+        },
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "edits": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"target": {"type": "string"}, "text": {"type": "string"}},
+                "required": ["target", "text"],
+                "additionalProperties": False,
+            },
+        },
+        "escalate_reason": {"type": "string"},
+    },
+    "required": ["verdict", "checks", "reasons", "edits", "escalate_reason"],
+    "additionalProperties": False,
+}
+
+
 class DraftError(Exception):
     def __init__(self, kind: str):
         super().__init__(kind)
@@ -56,7 +86,8 @@ class Completion:
 
 
 class DraftClient(Protocol):
-    def complete(self, *, system: str, user: str, model: str) -> Completion: ...
+    def complete(self, *, system: str, user: str, model: str, schema: dict | None = None,
+                 max_tokens: int | None = None, effort: str | None = None) -> Completion: ...
 
 
 class AnthropicDraftClient:
@@ -71,18 +102,21 @@ class AnthropicDraftClient:
             api_key=s.anthropic_api_key, timeout=s.ai_timeout_seconds, max_retries=s.ai_max_retries
         )
 
-    def complete(self, *, system: str, user: str, model: str) -> Completion:
+    def complete(self, *, system: str, user: str, model: str, schema: dict | None = None,
+                 max_tokens: int | None = None, effort: str | None = None) -> Completion:
+        """Defaults are the draft's (DRAFT_SCHEMA, STIP_AI_MAX_TOKENS, STIP_AI_EFFORT); the review check passes its own."""
         a = self._anthropic
         s = get_settings()
         kwargs: dict = dict(
             model=model,
-            max_tokens=s.ai_max_tokens,
+            max_tokens=max_tokens or s.ai_max_tokens,
             system=system,
             messages=[{"role": "user", "content": user}],
-            output_config={"format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
+            output_config={"format": {"type": "json_schema", "schema": schema or DRAFT_SCHEMA}},
         )
-        if s.ai_effort:
-            kwargs["output_config"]["effort"] = s.ai_effort
+        effort = s.ai_effort if effort is None else effort
+        if effort:
+            kwargs["output_config"]["effort"] = effort
         try:
             if s.ai_server_fallbacks:
                 resp = self._client.beta.messages.create(
@@ -143,12 +177,18 @@ class StubDraftClient:
         self.last_user: str | None = None
         self.last_system: str | None = None
 
-    def complete(self, *, system: str, user: str, model: str) -> Completion:
+    def complete(self, *, system: str, user: str, model: str, schema: dict | None = None,
+                 max_tokens: int | None = None, effort: str | None = None) -> Completion:
         self.calls += 1
         self.last_user = user
         self.last_system = system
         if self.fail_with:
             raise DraftError(self.fail_with)
+        if schema is not None and schema is not DRAFT_SCHEMA:  # the review check: a clean approve
+            return Completion(data={"verdict": "approve", "checks": {k: True for k in REVIEW_CHECKS},
+                                    "reasons": ["stub: every item matches the request and notes"],
+                                    "edits": [], "escalate_reason": ""},
+                              input_tokens=len(user) // 4, output_tokens=60, model="stub")
         if self.fixed is not None:
             return Completion(data=json.loads(json.dumps(self.fixed)), input_tokens=100, output_tokens=50, model="stub")
         request = _tag(user, "request")

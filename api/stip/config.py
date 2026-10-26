@@ -69,6 +69,13 @@ class Settings(BaseSettings):
     ai_max_tokens: int = 8000  # thinking + the JSON draft; a 15-item request needs about 3,000
     ai_server_fallbacks: bool = True  # server-side refusal fallback ("default" routing)
 
+    # --- the review check (stip/ai/review.py): a second, smaller call per draft, on the same Stip key ---
+    review_model: str = "claude-sonnet-5-5"  # Sonnet-class; Haiku 4.5 rejects the effort setting
+    review_effort: str = "low"  # a checklist pass over a short draft
+    review_max_tokens: int = 6000  # thinking + the verdict and any replaced fields
+    ai_review_daily_cap: int = 30  # review calls per UTC day, apart from the 30 drafting calls
+    review_checks_per_request: int = 2  # a draft is checked at most this often (a retry after a failed call)
+
     # --- AI spend guard (UTC day; every model call counts, failed ones too) ---
     ai_daily_cap_per_account: int = 6  # model calls per appraiser per day
     ai_daily_cap_global: int = 30  # model calls across all appraisers per day (about $3 at most on Sonnet)

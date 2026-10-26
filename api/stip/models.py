@@ -179,6 +179,7 @@ class RevisionRequest(Base):
     draft_edited: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # after admin edits, redacted
     guard: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # value-guard result incl. excerpts
     feedback: Mapped[str | None] = mapped_column(Text, nullable=True)
+    review_check: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # stip/ai/review.py; has draft text
 
     account: Mapped[Account] = relationship()
 

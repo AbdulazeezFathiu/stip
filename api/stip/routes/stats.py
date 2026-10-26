@@ -32,7 +32,8 @@ def _counts(db: Session, start: datetime | None, end: datetime | None) -> dict:
     received = req.count()
     free = req.filter(RevisionRequest.is_free.is_(True)).count()
     generated = window(db.query(func.count(func.distinct(AiCall.request_id)))
-                       .filter(AiCall.ok.is_(True), AiCall.request_id.isnot(None)), AiCall.created_at).scalar() or 0
+                       .filter(AiCall.ok.is_(True), AiCall.request_id.isnot(None),
+                               ~AiCall.prompt_version.like("review-%")), AiCall.created_at).scalar() or 0
     sent = window(db.query(RevisionRequest).filter(RevisionRequest.sent_at.isnot(None)), RevisionRequest.sent_at)
     delivered = sent.count()
     delivered_free = sent.filter(RevisionRequest.is_free.is_(True)).count()

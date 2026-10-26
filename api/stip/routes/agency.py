@@ -1,15 +1,20 @@
 """The agency's draft reviewer (the seller's `reviewer` role): a server-to-server API on the review queue.
 
-Auth: "Authorization: Bearer <STIP_AGENCY_TOKEN>". Unset token = the API is off (404). The reviewer sees only the
-redacted request, notes and draft (identifiers are [subject], [loan], ...): no names, addresses or emails.
+Auth: "Authorization: Bearer <STIP_AGENCY_TOKEN>". Unset token = the API is off (404). The agency never sees
+appraiser text: the reading is done here, by the review check (stip/ai/review.py), a model call on Stip's own
+Anthropic key under the API's commercial terms. The agency orchestrates: it asks for the check, then applies the
+verdict or escalates, and logs why.
 
-    GET  /stip/agency/review/queue          drafts waiting (review or blocked), not yet escalated
-    GET  /stip/agency/review/{ref}          one draft with the redacted request, notes, guard and warnings
+    GET  /stip/agency/review/queue          drafts waiting (review or blocked), not yet escalated, with any verdict
+    GET  /stip/agency/review/{ref}          one draft's metadata: due, counts, guard rules, the check's verdict
+    POST /stip/agency/review/{ref}/check    run the review check (one model call): verdict, checks, reasons,
+                                            which fields an edit replaces
     POST /stip/agency/review/{ref}/decision {"decision": "approve" | "edit" | "escalate", "summary": "...",
-                                             "checks": {...}, "draft": {...} (edit only)}
+                                             "checks": {...}}
 
-approve sends the current draft; edit saves the reviewer's version (the value guard runs again) and sends it if the
-guard passes; escalate leaves it for Subomi in /admin. Every decision is an Event (the /admin activity feed and
+approve sends the draft when the check said approve; edit sends the check's edited draft (the value guard runs
+again) when the check said edit; both need a check of the draft as it is now. escalate leaves it for Subomi in
+/admin, at any time. Every decision is an Event (the /admin activity feed and
 the audit trail) and counts toward STIP_AGENCY_REVIEW_DAILY_CAP (UTC day); at the cap the queue reads empty and
 decisions are refused, so the reviewer stops.
 """
@@ -28,6 +33,8 @@ from ..config import get_settings
 from ..db import get_db
 from ..log import log
 from ..models import Account, Event, RevisionRequest, User, utcnow
+from ..ai.client import DraftError
+from ..ai.review import ReviewRefused, draft_hash, public_view, run_check
 from ..pipeline import PipelineError, approve, save_edit
 from ..timeutil import fmt_ct
 from ..views import due_info
@@ -95,7 +102,16 @@ def _summary(r: RevisionRequest, now: datetime) -> dict:
         "received_ct": fmt_ct(r.received_at), "due_ct": fmt_ct(r.due_at), "due_at": r.due_at.isoformat(),
         "minutes_to_due": int((r.due_at - now).total_seconds() // 60), "due_state": due.get("state"),
         "items": r.item_count, "flags": r.flag_count, "guard_blocked": r.status == "blocked",
+        "check": _current_check(r),
     }
+
+
+def _current_check(r: RevisionRequest) -> dict | None:
+    """The stored verdict, only if it judged the draft as it is now."""
+    c = r.review_check
+    if not c or c.get("draft_hash") != draft_hash(r.current_draft):
+        return None
+    return public_view(c)
 
 
 @router.get("/review/queue", dependencies=[Depends(agency_auth)])
@@ -119,22 +135,37 @@ def _get(db: Session, ref: str) -> RevisionRequest:
 @router.get("/review/{ref}", dependencies=[Depends(agency_auth)])
 def detail(ref: str, db: Session = Depends(get_db)):
     req = _get(db, ref)
+    guard = req.guard or {}
     return {
         **_summary(req, utcnow()),
         "escalated": req.id in _escalated_ids(db),
-        "form": req.form_type, "client_due": req.client_due, "source": req.source,
-        "request_redacted": req.request_text, "notes_redacted": req.notes_text,
+        "form": req.form_type, "source": req.source,
         "redaction_counts": req.redaction_counts, "warnings": req.warnings,
-        "guard": req.guard, "draft": req.current_draft, "draft_original": req.draft,
+        "guard": {"blocked": bool(guard.get("blocked")), "rules": [f.get("rule") for f in guard.get("findings") or []]},
         "edited": req.draft_edited is not None,
     }
+
+
+@router.post("/review/{ref}/check", dependencies=[Depends(agency_auth)])
+def check(ref: str, db: Session = Depends(get_db)):
+    req = _get(db, ref)
+    if req.id in _escalated_ids(db):
+        raise HTTPException(409, "already_escalated")
+    try:
+        c = run_check(db, req)
+    except ReviewRefused as e:
+        raise HTTPException(e.status, e.code) from e
+    except DraftError as e:
+        db.commit()  # keep the AiCall row: a failed call still counts
+        raise HTTPException(502, f"review_failed:{e.kind}") from e
+    db.commit()
+    return {"ok": True, "ref": req.ref, **public_view(c)}
 
 
 class DecisionIn(BaseModel):
     decision: str
     summary: str = Field("", max_length=2000)  # what was checked and why; stored in the audit trail
-    checks: dict = Field(default_factory=dict)  # e.g. {"matches_notes": true, "no_value_change": true, ...}
-    draft: dict | None = None
+    checks: dict = Field(default_factory=dict)  # optional; the check's own findings are logged with the decision
 
 
 @router.post("/review/{ref}/decision", dependencies=[Depends(agency_auth)])
@@ -151,8 +182,17 @@ def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
         raise HTTPException(409, "already_escalated")
     if req.status not in WAITING:
         raise HTTPException(409, "not_in_review")
-    checks = ", ".join(f"{k}={'yes' if v is True else 'no' if v is False else v}" for k, v in body.checks.items())
+    current = req.review_check if (req.review_check or {}).get("draft_hash") == draft_hash(req.current_draft) else None
+    found = (current or {}).get("checks") or body.checks
+    checks = ", ".join(f"{k}={'yes' if v is True else 'no' if v is False else v}" for k, v in found.items())
+    if current:
+        checks = f"check={current['verdict']}" + (f", {checks}" if checks else "")
     note = f"{body.summary.strip()} [{checks}]" if checks else body.summary.strip()
+    if body.decision in ("approve", "edit"):
+        if not current:
+            raise HTTPException(409, "check_first")
+        if current["verdict"] != body.decision:
+            raise HTTPException(409, f"check_said_{current['verdict']}")
 
     if body.decision == "escalate":
         accounts.event(db, "review.escalated", f"{req.ref}: agency reviewer escalated: {note}", level="alert",
@@ -163,10 +203,8 @@ def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
 
     reviewer = reviewer_user(db)
     if body.decision == "edit":
-        if not body.draft:
-            raise HTTPException(422, "draft_required")
         try:
-            save_edit(db, req, body.draft)
+            save_edit(db, req, current["edited_draft"])
         except PipelineError as e:
             db.rollback()
             raise HTTPException(e.status, e.code) from e
@@ -174,14 +212,16 @@ def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
             accounts.event(db, "review.edit_blocked", f"{req.ref}: reviewer's edit still fails the value guard",
                            level="alert", account_id=req.account_id, request_id=req.id)
             db.commit()
-            return {"ok": False, "refused": "blocked_by_value_guard", "ref": req.ref, "guard": req.guard,
-                    "next_step": "fix the findings and edit again, or escalate"}
+            return {"ok": False, "refused": "blocked_by_value_guard", "ref": req.ref,
+                    "guard_rules": [f.get("rule") for f in (req.guard or {}).get("findings") or []],
+                    "next_step": "escalate"}
     try:
         approve(db, req, reviewer)
     except PipelineError as e:
         db.commit()  # keep a status change to "blocked"
-        return {"ok": False, "refused": e.code, "ref": req.ref, "guard": req.guard,
-                "next_step": "edit the draft to clear the guard findings, or escalate"}
+        return {"ok": False, "refused": e.code, "ref": req.ref,
+                "guard_rules": [f.get("rule") for f in (req.guard or {}).get("findings") or []],
+                "next_step": "run the check again if the draft changed, or escalate"}
     kind = "review.edited" if body.decision == "edit" else "review.approved"
     accounts.event(db, kind, f"{req.ref}: agency reviewer {'edited and ' if body.decision == 'edit' else ''}approved: {note}",
                    account_id=req.account_id, request_id=req.id)

@@ -28,7 +28,7 @@ from .config import get_settings
 from .log import log
 from .models import DeletionLog, InboundMessage, RevisionRequest, utcnow
 
-REQUEST_FIELDS = ("request_text", "notes_text", "redactions", "draft", "draft_edited", "guard", "feedback")
+REQUEST_FIELDS = ("request_text", "notes_text", "redactions", "draft", "draft_edited", "guard", "feedback", "review_check")
 INBOUND_FIELDS = ("subject", "text_body", "html_body", "raw")
 
 

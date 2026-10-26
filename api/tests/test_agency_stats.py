@@ -21,6 +21,7 @@ def test_counts_today_and_yesterday(agency, db):  # noqa: F811
     today = utcnow().date().isoformat()
     ref = _request(agency)
     _request(agency, email="lee@valuers.example")
+    agency.post(f"/stip/agency/review/{ref}/check", headers=H)
     agency.post(f"/stip/agency/review/{ref}/decision", headers=H,
                 json={"decision": "approve", "summary": "Checked items against notes; no value language."})
     acct = db.query(Account).first()

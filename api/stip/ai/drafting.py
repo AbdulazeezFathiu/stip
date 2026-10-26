@@ -85,7 +85,8 @@ class DailyCapReached(DraftError):
 def calls_today(db: Session, account_id: int | None = None, now: datetime | None = None) -> int:
     """Model calls since 00:00 UTC, ok or not (a failed call can still cost tokens)."""
     start = (now or utcnow()).replace(hour=0, minute=0, second=0, microsecond=0)
-    q = db.query(AiCall).filter(AiCall.created_at >= start)
+    # drafting calls only: the review check has its own cap (stip/ai/review.py, STIP_AI_REVIEW_DAILY_CAP)
+    q = db.query(AiCall).filter(AiCall.created_at >= start, ~AiCall.prompt_version.like("review-%"))
     if account_id is not None:
         q = q.join(RevisionRequest, AiCall.request_id == RevisionRequest.id).filter(
             RevisionRequest.account_id == account_id)
