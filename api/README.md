@@ -1,6 +1,6 @@
 # Stip backend
 
-The working product behind stiphq.com: revision requests come in by email (or the site's form, or the dashboard), identifiers are removed, Claude drafts a reply, a value check runs, a person reviews and approves it, and the draft goes back to the appraiser by email with the identifiers restored. Request text is deleted within 7 days of sending the draft.
+The working product behind stiphq.com: revision requests come in by email (or the site's form, or the dashboard), identifiers are removed, Claude drafts a reply, a value check runs, the agency's reviewer checks and approves it (or escalates it to a person), and the draft goes back to the appraiser by email with the identifiers restored. Request text is deleted within 7 days of sending the draft.
 
 Python 3.12, FastAPI, SQLAlchemy 2, Alembic, Postgres (SQLite in development). It is a **mountable package**: production runs it inside the shared host (one Render web service in Frankfurt for every product), with every route under `/stip` and every table in the Postgres schema `stip`.
 
@@ -136,7 +136,7 @@ Shared with the other products (no prefix): `DATABASE_URL`, `SESSION_SECRET`, `A
 
 **The value boundary.** The prompt (`stip/ai/prompts/draft-v1.md`) forbids stating, changing, suggesting, defending or supporting a value. `stip/guard.py` then checks every sentence of every draft: a value term with change, suggestion or advocacy language, or with a figure, blocks the draft. The only value sentence allowed is a plain no-change line ("the opinion of value was not changed") backed by the appraiser's notes or followed by an `[APPRAISER: confirm ...]` flag. A blocked draft sits in the queue as "Blocked: value" with the findings; it can't be approved until it is edited and passes (checked again at approval). All five kit samples pass; 14 adversarial drafts are blocked (tests).
 
-**A person checks every draft.** Nothing is emailed until the admin approves it. The queue shows the same-day cutoff (2 pm US Central), each item's age, its due time and whether it is overdue.
+**Every draft is checked before it is sent.** Nothing is emailed until the agency's reviewer (the seller's `reviewer` role, through `/stip/agency/review`, `STIP_AGENCY_TOKEN`) or an admin approves it; the reviewer escalates what it can't decide, and those stay in `/admin`. The queue shows the same-day cutoff (2 pm US Central), each item's age, its due time and whether it is overdue.
 
 **Retention (site: "We delete your request and the draft from our own systems within 7 days of sending the draft, unless you ask us to keep the reply in your library").** At sending, `delete_after` = sent + 7 days - 60 minutes. The job clears the request, notes, redaction mapping, draft, edits, guard excerpts, feedback and the raw inbound email, and logs a `DeletionLog` row. The library keeps only reply text the appraiser chose to save, redacted, until they delete it. Requests that never get a draft are cleared 7 days after they close; feedback and cancel emails 7 days after arrival. The appraiser can also delete a request at once. The record (ref, dates, counts) stays so the dashboard can show history.
 

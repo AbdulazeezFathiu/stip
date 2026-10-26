@@ -56,8 +56,7 @@ export default function Terms() {
           )}
           <li>
             What you send is used only to write your draft. It&apos;s processed by Claude through Anthropic&apos;s API,
-            under commercial terms that don&apos;t allow it to be used to train models. One person reads it to check the
-            draft.
+            under commercial terms that don&apos;t allow it to be used to train models. A separate review step reads it to check the draft, and a person sees it only if that check can&apos;t decide.
           </li>
           <li>
             We delete your request and the draft from our own systems within 7 days of sending the draft, unless you ask

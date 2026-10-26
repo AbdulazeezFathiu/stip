@@ -43,8 +43,7 @@ export function Desk() {
               </div>
             ) : null}
             <p className="lede">
-              Forward a revision request to your own address, or paste it below. Add a few lines of notes. A person
-              reads every draft before it comes back to you by email.
+              Forward a revision request to your own address, or paste it below. Add a few lines of notes. Every draft is checked line by line against your request and notes before it comes back to you by email.
             </p>
             <Box label="Your forwarding address">
               <Entry k="Forward to">

@@ -247,7 +247,7 @@ def render_draft_ready(
         text_lines += [redaction_note, ""]
     s = get_settings()
     text_lines += [
-        f"Drafted with Claude, an AI model from Anthropic, and checked line by line by a person before sending.",
+        f"Drafted with Claude, an AI model from Anthropic, and checked line by line against your request and notes before sending.",
         f"This request and draft will be deleted on {delete_on}, unless you ask to keep the reply in your library.",
         "",
         footer_line(),

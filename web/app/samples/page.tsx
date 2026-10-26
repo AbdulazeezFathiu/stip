@@ -125,7 +125,7 @@ export default function Samples() {
           <p className="measure">
             Paste or forward a revision request with the borrower name, subject address and loan number removed, plus a
             few lines of notes. The draft comes back the same business day if it arrives by 2 pm US Central. Each draft is
-            written with Claude, an AI model, and checked line by line by a person before it reaches you.
+            written with Claude, an AI model, and checked line by line against your request and notes before it reaches you.
           </p>
           <div className="ctas">
             <ButtonLink href="/#draft">Get a free draft</ButtonLink>
@@ -142,7 +142,7 @@ export default function Samples() {
           <p className="measure">
             Stip isn&apos;t taking requests yet. When it opens, you paste or forward a revision request with the
             borrower name, subject address and loan number removed, plus a few lines of notes, and the first draft is
-            free. Each draft is written with Claude, an AI model, and checked line by line by a person before it
+            free. Each draft is written with Claude, an AI model, and checked line by line against your request and notes before it
             reaches you.
           </p>
           <div className="ctas">

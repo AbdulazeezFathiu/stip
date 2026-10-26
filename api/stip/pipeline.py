@@ -2,7 +2,7 @@
 
   intake    -> redact (identifiers out, mapping stored) -> entitlement (member / first free / hold)
   draft     -> Claude, from redacted text only -> value guard -> review queue (review or blocked)
-  approve   -> a person (admin) edits and approves; guard must pass -> restore identifiers -> email
+  approve   -> the agency's reviewer (or an admin) edits and approves; guard must pass -> restore identifiers -> email
   retention -> request, notes, mapping, draft and raw email deleted within 7 days of sending
 """
 
@@ -108,7 +108,7 @@ def _received_email(db: Session, req: RevisionRequest, account: Account) -> None
     removed = describe(req.redactions)
     paras = [
         f"Got it. Your drafted reply for {req.ref} is due back by {fmt_ct(req.due_at)}.",
-        "A person reads every draft line by line before it reaches you.",
+        "Every draft is checked line by line against your request and notes before it reaches you.",
     ]
     if removed:
         paras.append(f"Before drafting, Stip removed {removed} from what the AI model sees. They are put back in the draft you receive.")
@@ -210,7 +210,7 @@ def _delay_email(db: Session, req: RevisionRequest) -> None:
         title="Your draft is delayed",
         preheader=f"{req.ref} is taking longer than usual. Nothing is lost.",
         paragraphs=[
-            f"Drafting {req.ref} hit a problem on our side. Nothing is lost, and the person who checks every draft has been alerted.",
+            f"Drafting {req.ref} hit a problem on our side. Nothing is lost, and we've been alerted.",
             f"We're working to get it to you by {fmt_ct(req.due_at)}. If it will be later than that, we'll tell you.",
             "If your client's deadline is tight, reply to this email and say so.",
         ],

@@ -1,4 +1,4 @@
-"""Redaction before anything reaches the AI, and restoration after a person approves.
+"""Redaction before anything reaches the AI, and restoration after the reviewer approves.
 
 What the site promises (web/app/page.tsx, Privacy): "Pasted text and uploaded files will be redacted
 for common identifiers before drafting, and you'll see what was removed." The form and steps name the

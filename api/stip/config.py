@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # --- AI ---
     ai_backend: str = "stub"  # stub | anthropic
     # Sonnet-class: about half the price of Opus per token, and the drafts are structured, short replies that
-    # a person edits anyway. Opus only if review shows Sonnet drafts need heavy rewriting.
+    # the reviewer edits anyway. Opus only if review shows Sonnet drafts need heavy rewriting.
     draft_model: str = "claude-sonnet-5-5"
     ai_effort: str = "medium"  # low | medium | high; caps thinking spend per draft ("" leaves the model default)
     ai_timeout_seconds: float = 120.0

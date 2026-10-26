@@ -131,7 +131,7 @@ export default function Home() {
         </ol>
         <p className={s.aiNote}>
           <strong>Who writes it:</strong> each draft is written with Claude, an AI model made by Anthropic, using only
-          your request and your notes. A person then reads every line before it reaches you.
+          your request and your notes. Every draft is then checked line by line against your request and notes before it reaches you.
         </p>
       </Section>
 
@@ -143,7 +143,7 @@ export default function Home() {
           <div>
             <span className="t-label">First draft</span>
             <div className={s.amt}>$0</div>
-            <p className={s.note}>One revision request, drafted and checked by a person. No card, no account.</p>
+            <p className={s.note}>One revision request, drafted and checked line by line. No card, no account.</p>
             {open ? (
               <ButtonLink href="#draft" className={s.btn}>
                 Get a free draft
@@ -210,8 +210,7 @@ export default function Home() {
             <dt>What happens to what I send?</dt>
             <dd>
               Common identifiers are stripped out before drafting and put back in your copy. Your request is used only
-              to write your draft, under terms that don&apos;t allow AI training on it. One
-              person reads it to check the draft. We delete the request and draft from our own systems within 7 days. Our email providers keep copies for a limited time, then delete them: up to 30 days for emails we send you, and up to 45 days for emails you send us.{" "}
+              to write your draft, under terms that don&apos;t allow AI training on it. A separate review step reads it to check the draft, and a person sees it only if that check can't decide. We delete the request and draft from our own systems within 7 days. Our email providers keep copies for a limited time, then delete them: up to 30 days for emails we send you, and up to 45 days for emails you send us.{" "}
               <a href="/terms">Full privacy details</a>.
             </dd>
           </div>

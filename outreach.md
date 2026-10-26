@@ -46,7 +46,7 @@ I'll send back a drafted reply, free, the same business day if it
 reaches me by 2 pm Central.
 
 To be upfront: the drafts are written with an AI model (Claude) and
-checked line by line by me before they reach you. I'm a software
+checked line by line against your request and notes before they reach you. I'm a software
 developer and I'm not an appraiser.
 
 {{FOUNDER_NAME}}
@@ -112,7 +112,7 @@ reports start coming back with conditions.
 
 If you'd rather just start: founding membership is $29 a month, cancel
 any time, and it covers every revision request on your own assignments,
-drafted the same business day and checked by me. The $29 holds for as
+drafted the same business day and checked line by line. The $29 holds for as
 long as you stay.
 {{STRIPE_PAYMENT_LINK}}
 
@@ -193,8 +193,7 @@ of sending the draft. My email providers keep copies for up to 30 days (emails I
 ```
 It's $29 a month as a founding member, cancel any time, and that price
 holds for as long as you stay: {{STRIPE_PAYMENT_LINK}}
-It covers every revision request on your own assignments, drafted the
-same business day and checked by me. Happy to do a free draft first if
+It covers every revision request on your own assignments, drafted the same business day and checked line by line. Happy to do a free draft first if
 you'd rather see it work.
 ```
 

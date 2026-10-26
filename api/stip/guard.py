@@ -4,7 +4,7 @@ Rule (binding): Stip never changes, argues for or suggests a value. So any sente
 puts a value term (opinion of value, market value, appraised value, indicated value, final value,
 "the value", valuation, ...) together with change, suggestion or advocacy language is a finding,
 and any finding blocks the draft. A blocked draft sits in the review queue and cannot be approved
-until a person edits it and the guard passes.
+until the reviewer edits it and the guard passes.
 
 One narrow form is allowed, because it is the appraiser's own decision being reported, which the
 drafting rules require: a plain no-change statement ("the opinion of value was not changed",

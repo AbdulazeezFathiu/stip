@@ -32,7 +32,7 @@ Each fact was checked against Fannie Mae and Freddie Mac documents. Fannie Mae's
 **What the appraiser gets today**
 - They paste a request into the form on the site, or forward the AMC or lender email to `{{REPLY_EMAIL}}`, with the borrower name, subject address and loan number replaced by [borrower], [subject] and [loan], plus a few lines of notes.
 - A drafted reply comes back by email **the same business day** if the request arrives by **2 pm US Central, Monday to Friday**; later requests come back by noon US Central the next business day.
-- Each draft is written with Claude using the drafting prompt (`demo/README.md`) and only the request and notes, then **read line by line by a person** ({{FOUNDER_NAME}}) before it is sent. Say this plainly: "drafted with Claude, checked by me".
+- Each draft is written with Claude using the drafting prompt (`demo/README.md`) and only the request and notes, then **checked line by line against the request and notes** by a separate review step (never claimed as a person) before it is sent. Say this plainly: "drafted with Claude, checked by me".
 - Each item is sorted first: already answered (with page), quick fix, needs your input, or independence concern (flagged "Appraiser only", not drafted).
 - A private library of past replies, kept on request, so later drafts sound like them.
 - Knows the UAD 3.6 terms and the GSEs' published common errors, and handles 2.6 too.
