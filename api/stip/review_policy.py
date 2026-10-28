@@ -65,7 +65,10 @@ def hold(db: Session, req: RevisionRequest, why: str, prefix: str = "fallback") 
 def close_not_a_request(db: Session, req: RevisionRequest, prefix: str = "fallback") -> None:
     from .routes.agency import reviewer_user
 
-    reject(db, req, reviewer_user(db), NOT_A_REQUEST_NOTE)
+    note = NOT_A_REQUEST_NOTE
+    if utcnow() > req.due_at:
+        note = "Sorry for the slow reply.\n\n" + note
+    reject(db, req, reviewer_user(db), note)
     accounts.event(db, "review.closed", f"{prefix}: {req.ref} closed: not a revision request (no draft sent; "
                    f"the sender was asked to reply with a request)", account_id=req.account_id, request_id=req.id)
     log("review.closed", ref=req.ref, source=prefix)

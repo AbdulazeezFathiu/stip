@@ -125,7 +125,8 @@ def test_not_a_request_is_closed_with_a_note(agency, db, env):  # noqa: F811
     req = _req(db, ref)
     assert req.status == "rejected" and not emails_of_kind(env, "draft") and not emails_of_kind(env, "delayed")
     (note,) = emails_of_kind(env, "closed")
-    assert "couldn't find an appraisal revision request" in note.get_body(preferencelist=("plain",)).get_content()
+    body = note.get_body(preferencelist=("plain",)).get_content()
+    assert "couldn't find an appraisal revision request" in body and "Sorry for the slow reply" not in body
     assert db.get(Account, req.account_id).free_draft_available  # the free draft wasn't used
     assert agency.rv.revise_calls == 0
     assert agency.get("/stip/agency/review/escalations", headers=H).json()["items"] == []
