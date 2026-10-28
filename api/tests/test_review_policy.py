@@ -201,7 +201,7 @@ def test_late_draft_apologises_on_time_doesnt(agency, db, env):  # noqa: F811
     assert len(drafts) == 2 and "later than we promised" not in html_of(drafts[-1])
 
 
-def test_a_check_stored_before_review_v2_is_classified(agency, db, env):  # noqa: F811
+def test_a_check_stored_before_review_v2_is_redone(agency, db, env):  # noqa: F811
     _script(agency, FIXABLE, OK)
     ref = _request(agency)
     agency.post(f"/stip/agency/review/{ref}/check", headers=H)
@@ -211,4 +211,5 @@ def test_a_check_stored_before_review_v2_is_classified(agency, db, env):  # noqa
     req.review_check = legacy
     db.commit()
     r = agency.post(f"/stip/agency/review/{ref}/resolve", headers=H).json()
-    assert r["outcome"] == "approved" and r["revisions_used"] == 1
+    # Checked again under review-v2 (which approves here) instead of guessing the old check's kind.
+    assert r["outcome"] == "approved" and r["revisions_used"] == 0 and agency.rv.review_calls == 2

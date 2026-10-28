@@ -37,7 +37,9 @@ NOT_A_REQUEST_NOTE = (
 
 def current_check(req: RevisionRequest) -> dict | None:
     c = req.review_check
-    return c if c and c.get("draft_hash") == draft_hash(req.current_draft) else None
+    if not c or "escalate_kind" not in c:  # stored before review-v2: check again so the model classifies it
+        return None
+    return c if c.get("draft_hash") == draft_hash(req.current_draft) else None
 
 
 def hold(db: Session, req: RevisionRequest, why: str, prefix: str = "fallback") -> None:
