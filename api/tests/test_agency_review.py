@@ -100,7 +100,7 @@ def test_check_then_approve(agency, env, db):
     ev = db.query(Event).filter_by(kind="review.approved", request_id=req.id).one()
     assert "check=approve" in ev.detail and "matches_notes=yes" in ev.detail
     calls = db.query(AiCall).filter_by(request_id=req.id).all()
-    assert sorted(c.prompt_version for c in calls) == ["draft-v1", "review-v1"]
+    assert sorted(c.prompt_version for c in calls) == ["draft-v1", "review-v2"]
 
 
 def test_decision_must_match_check(agency, db):
@@ -151,7 +151,7 @@ def test_bad_edit_target_fails_the_check(agency, db):
     agency.rv.verdict, agency.rv.edits = "edit", [{"target": "99", "text": "x"}]
     r = agency.post(f"/stip/agency/review/{ref}/check", headers=H)
     assert r.status_code == 502 and "review_bad_target" in r.json()["detail"]
-    assert db.query(AiCall).filter_by(prompt_version="review-v1", ok=False).count() == 1
+    assert db.query(AiCall).filter_by(prompt_version="review-v2", ok=False).count() == 1
 
 
 def test_stale_check_after_admin_edit(agency, db):
@@ -193,7 +193,7 @@ def test_review_caps(agency, monkeypatch):
 
 def test_checks_per_request(agency):
     ref = _request(agency)
-    for _ in range(2):
+    for _ in range(4):
         assert agency.post(f"/stip/agency/review/{ref}/check", headers=H).status_code == 200
     r = agency.post(f"/stip/agency/review/{ref}/check", headers=H)
     assert r.status_code == 429 and r.json()["detail"] == "review_checks_used_up"

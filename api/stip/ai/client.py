@@ -65,8 +65,9 @@ REVIEW_SCHEMA: dict = {
             },
         },
         "escalate_reason": {"type": "string"},
+        "escalate_kind": {"type": "string", "enum": ["", "fixable", "not_a_request", "unsafe"]},
     },
-    "required": ["verdict", "checks", "reasons", "edits", "escalate_reason"],
+    "required": ["verdict", "checks", "reasons", "edits", "escalate_reason", "escalate_kind"],
     "additionalProperties": False,
 }
 

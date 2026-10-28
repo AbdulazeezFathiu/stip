@@ -280,6 +280,8 @@ def approve(db: Session, req: RevisionRequest, admin: User, now: datetime | None
         checkout_link=checkout_link(account),
         portal_link=portal_link(account),
         redaction_note=redaction_note,
+        late_note=(f"Sorry this is later than we promised: it was due {fmt_ct(req.due_at)}. Thank you for waiting."
+                   if now > req.due_at else ""),
     )
     send(db, to=req.deliver_to, rendered=rendered, kind="draft", account=account, request=req)
     req.status = "sent"

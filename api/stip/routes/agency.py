@@ -34,7 +34,7 @@ from ..db import get_db
 from ..log import log
 from ..models import Account, Event, RevisionRequest, User, utcnow
 from ..ai.client import DraftError
-from ..ai.review import ReviewRefused, draft_hash, public_view, run_check
+from ..ai.review import ReviewRefused, draft_hash, public_view, revisions_used, run_check, run_revise
 from ..pipeline import PipelineError, approve, save_edit
 from ..timeutil import fmt_ct
 from ..views import due_info
@@ -42,7 +42,7 @@ from ..views import due_info
 router = APIRouter(prefix="/stip/agency", tags=["agency"])
 
 WAITING = ("review", "blocked")
-DECISION_KINDS = ("review.approved", "review.edited", "review.escalated")
+DECISION_KINDS = ("review.approved", "review.edited", "review.escalated", "review.closed")
 REVIEWER_EMAIL = "reviewer@agency.invalid"  # the system user approvals are recorded under; can never sign in
 
 
@@ -69,7 +69,9 @@ def reviewer_user(db: Session) -> User:
 
 
 def _escalated_ids(db: Session) -> set[int]:
+    """Drafts held for a person: an unresolved review.escalated event (reopen resolves it and hands the draft back)."""
     return {rid for (rid,) in db.query(Event.request_id).filter(Event.kind == "review.escalated",
+                                                                  Event.resolved.is_(False),
                                                                   Event.request_id.isnot(None)).all()}
 
 
@@ -137,9 +139,10 @@ def escalations(db: Session = Depends(get_db)):
     """Drafts held for a person (agency or fallback escalations) still waiting: event id, ref, source, due. No text.
     The seller mirrors the fallback ones into its escalations, for Wren's daily brief."""
     rows = (db.query(Event, RevisionRequest).join(RevisionRequest, Event.request_id == RevisionRequest.id)
-            .filter(Event.kind == "review.escalated", RevisionRequest.status.in_(WAITING))
+            .filter(Event.kind == "review.escalated", Event.resolved.is_(False), RevisionRequest.status.in_(WAITING))
             .order_by(Event.id).all())
     return {"items": [{"event_id": e.id, "ref": r.ref, "source": "fallback" if e.detail.startswith("fallback:") else "agency",
+                       "kind": ((r.review_check or {}).get("escalate_kind") or "check_unavailable"),
                        "due_ct": fmt_ct(r.due_at), "escalated_at": e.created_at.isoformat()} for e, r in rows]}
 
 
@@ -154,6 +157,8 @@ def detail(ref: str, db: Session = Depends(get_db)):
         "redaction_counts": req.redaction_counts, "warnings": req.warnings,
         "guard": {"blocked": bool(guard.get("blocked")), "rules": [f.get("rule") for f in guard.get("findings") or []]},
         "edited": req.draft_edited is not None,
+        "revisions_used": revisions_used(db, req),
+        "revisions_left": max(0, get_settings().review_revisions_per_request - revisions_used(db, req)),
     }
 
 
@@ -183,8 +188,8 @@ class DecisionIn(BaseModel):
 def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
     s = get_settings()
     req = _get(db, ref)
-    if body.decision not in ("approve", "edit", "escalate"):
-        raise HTTPException(422, "decision must be approve, edit or escalate")
+    if body.decision not in ("approve", "edit", "escalate", "close"):
+        raise HTTPException(422, "decision must be approve, edit, escalate or close")
     if not body.summary.strip():
         raise HTTPException(422, "summary_required")
     if decisions_today(db) >= s.agency_review_daily_cap:
@@ -205,9 +210,24 @@ def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
         if current["verdict"] != body.decision:
             raise HTTPException(409, f"check_said_{current['verdict']}")
 
+    kind = (current or {}).get("escalate_kind") or ""
+    if body.decision == "close":
+        if kind != "not_a_request":
+            raise HTTPException(409, "close_needs_not_a_request_check")
+        from ..review_policy import close_not_a_request
+        close_not_a_request(db, req, "agency")
+        db.commit()
+        log("review.agency", ref=req.ref, decision="close")
+        return {"ok": True, "ref": req.ref, "status": req.status, "decision": "close"}
+
     if body.decision == "escalate":
-        accounts.event(db, "review.escalated", f"{req.ref}: agency reviewer escalated: {note}", level="alert",
-                       account_id=req.account_id, request_id=req.id)
+        # A person is only for what a fresh draft can't fix. Ordinary failures go back to the reviser first.
+        from ..review_policy import can_revise, hold
+        if kind == "fixable" and can_revise(db, req):
+            raise HTTPException(409, "revise_first")
+        if kind == "not_a_request":
+            raise HTTPException(409, "close_instead")
+        hold(db, req, f"agency reviewer escalated: {note}", "agency")
         db.commit()
         log("review.agency", ref=req.ref, decision="escalate")
         return {"ok": True, "ref": req.ref, "status": req.status, "decision": "escalate"}
@@ -239,3 +259,67 @@ def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
     db.commit()
     log("review.agency", ref=req.ref, decision=body.decision, items=req.item_count, flags=req.flag_count)
     return {"ok": True, "ref": req.ref, "status": req.status, "decision": body.decision, "sent_ct": fmt_ct(req.sent_at)}
+
+
+@router.post("/review/{ref}/revise", dependencies=[Depends(agency_auth)])
+def revise(ref: str, db: Session = Depends(get_db)):
+    """A fresh draft on Stip's own key from the request, the notes and the last check's findings (only after a check
+    whose failures are fixable, or a value-guard block). The new draft needs a new check before any decision."""
+    req = _get(db, ref)
+    if req.id in _escalated_ids(db):
+        raise HTTPException(409, "already_escalated")
+    try:
+        run_revise(db, req)
+    except ReviewRefused as e:
+        db.commit()
+        raise HTTPException(e.status, e.code) from e
+    except DraftError as e:
+        db.commit()
+        raise HTTPException(502, f"revise_failed:{e.kind}") from e
+    accounts.event(db, "review.revised", f"agency: {req.ref} redrafted after the check's findings "
+                   f"(revision {revisions_used(db, req)})", account_id=req.account_id, request_id=req.id)
+    db.commit()
+    return {"ok": True, "ref": req.ref, "status": req.status, "revisions_used": revisions_used(db, req),
+            "guard_blocked": req.status == "blocked", "next_step": "check"}
+
+
+@router.post("/review/{ref}/resolve", dependencies=[Depends(agency_auth)])
+def resolve_one(ref: str, db: Session = Depends(get_db)):
+    """Run the whole policy now (stip/review_policy.py): check, revise and re-check as needed, then send, close or
+    hold. Returns what happened (approved, edited, closed, held) and the final check's booleans."""
+    from ..review_policy import resolve
+    s = get_settings()
+    req = _get(db, ref)
+    if decisions_today(db) >= s.agency_review_daily_cap:
+        raise HTTPException(429, "daily_review_cap")
+    if req.id in _escalated_ids(db):
+        raise HTTPException(409, "already_escalated")
+    if req.status not in WAITING:
+        raise HTTPException(409, "not_in_review")
+    what = resolve(db, req, utcnow(), "agency")
+    db.commit()
+    log("review.agency", ref=req.ref, decision="resolve", outcome=what)
+    return {"ok": what != "held", "ref": req.ref, "outcome": what, "status": req.status,
+            "revisions_used": revisions_used(db, req), "check": _current_check(req) or public_view(req.review_check)}
+
+
+class ReopenIn(BaseModel):
+    summary: str = Field(..., min_length=1, max_length=2000)
+
+
+@router.post("/review/{ref}/reopen", dependencies=[Depends(agency_auth)])
+def reopen(ref: str, body: ReopenIn, db: Session = Depends(get_db)):
+    """Hand an escalated draft back to the review queue (its escalation events are resolved, with a note)."""
+    req = _get(db, ref)
+    if req.status not in WAITING:
+        raise HTTPException(409, "not_in_review")
+    evs = db.query(Event).filter(Event.kind == "review.escalated", Event.request_id == req.id,
+                                 Event.resolved.is_(False)).all()
+    if not evs:
+        raise HTTPException(409, "not_escalated")
+    for e in evs:
+        e.resolved = True
+    accounts.event(db, "review.reopened", f"agency: {req.ref} handed back to review: {body.summary.strip()}",
+                   account_id=req.account_id, request_id=req.id)
+    db.commit()
+    return {"ok": True, "ref": req.ref, "reopened": len(evs)}

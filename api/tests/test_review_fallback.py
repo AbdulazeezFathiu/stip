@@ -34,7 +34,7 @@ def test_approves_inside_the_window(agency, db, env):  # noqa: F811
     assert req.status == "sent" and emails_of_kind(env, "draft")
     ev = db.query(Event).filter_by(kind="review.approved", request_id=req.id).one()
     assert ev.detail.startswith("fallback:")
-    assert db.query(AiCall).filter_by(request_id=req.id, prompt_version="review-v1").count() == 1
+    assert db.query(AiCall).filter_by(request_id=req.id, prompt_version="review-v2").count() == 1
 
 
 def test_reuses_a_current_check(agency, db, env):  # noqa: F811
@@ -79,7 +79,8 @@ def test_escalate_holds_emails_once_and_lists(agency, db, env):  # noqa: F811
     assert ev.detail.startswith("fallback:") and ev.level == "alert"
     # Held drafts leave the queue: no second check, no second email.
     assert run(db, req.due_at - timedelta(minutes=5)) == {"approved": 0, "edited": 0, "held": 0}
-    assert len(emails_of_kind(env, "delayed")) == 1 and agency.rv.review_calls == 1
+    # The failures were ordinary (fixable): two fresh drafts and checks first, then the hold.
+    assert len(emails_of_kind(env, "delayed")) == 1 and agency.rv.review_calls == 3
     items = agency.get("/stip/agency/review/escalations", headers=H).json()["items"]
     assert [(i["ref"], i["source"]) for i in items] == [(ref, "fallback")]
     assert "Heron" not in str(items) and "dana@" not in str(items)

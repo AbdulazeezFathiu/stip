@@ -75,7 +75,8 @@ class Settings(BaseSettings):
     review_max_tokens: int = 6000  # thinking + the verdict and any replaced fields
     ai_review_daily_cap: int = 30  # review calls per UTC day, apart from the 30 drafting calls
     review_fallback_minutes: int = 75  # Stip checks and acts itself this long before the due time (0 = off)
-    review_checks_per_request: int = 2  # a draft is checked at most this often (a retry after a failed call)
+    review_checks_per_request: int = 4  # checks per request: the first, one after each revision, one retry
+    review_revisions_per_request: int = 2  # fresh redrafts after a fixable check failure (stip/ai/review.py)
 
     # --- AI spend guard (UTC day; every model call counts, failed ones too) ---
     ai_daily_cap_per_account: int = 6  # model calls per appraiser per day

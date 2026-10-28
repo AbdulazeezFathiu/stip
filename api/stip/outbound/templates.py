@@ -167,8 +167,12 @@ def render_draft_ready(
     checkout_link: str,
     portal_link: str,
     redaction_note: str,
+    late_note: str = "",
 ) -> Rendered:
     t = _load("draft-ready.html")
+    if late_note:  # one plain line under the greeting when the draft went out after its due time
+        hi = '<p style="margin:0 0 12px 0;">Hi {{FIRST_NAME}},</p>'
+        t = t.replace(hi, hi + f'\n<p style="margin:0 0 12px 0;">{_esc(late_note)}</p>', 1)
     items = draft.get("items") or []
     flags = count_flags(draft)
     item_noun = "item" if len(items) == 1 else "items"
@@ -228,6 +232,7 @@ def render_draft_ready(
     text_lines = [
         f"Hi {first_name or 'there'},",
         "",
+        *([late_note, ""] if late_note else []),
         "Your drafted reply is below. Edit anything that doesn't sound like you. The [APPRAISER] flags mark where your call is needed.",
         "Nothing has been sent to your client. You sign it and send it.",
         "",
