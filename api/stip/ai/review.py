@@ -157,6 +157,13 @@ def classify(check: dict, said: str | None = None) -> str:
     return "fixable"
 
 
+def kind_of(check: dict | None) -> str:
+    """The check's escalate_kind; derived for checks stored before review-v2 (they have no such key)."""
+    if not check:
+        return ""
+    return check["escalate_kind"] if "escalate_kind" in check else classify(check)
+
+
 def revisions_used(db: Session, req: RevisionRequest) -> int:
     return db.query(AiCall).filter(AiCall.request_id == req.id, AiCall.prompt_version == REVISE_VERSION).count()
 
@@ -173,7 +180,7 @@ def run_revise(db: Session, req: RevisionRequest, now: datetime | None = None) -
     check = req.review_check or {}
     if req.status not in ("review", "blocked") or not req.current_draft:
         raise ReviewRefused("not_in_review")
-    kind = check.get("escalate_kind") or ""
+    kind = kind_of(check)
     if kind in ("unsafe", "not_a_request"):
         raise ReviewRefused("not_fixable")
     if req.status != "blocked":  # a guard block is always worth one redraft; anything else needs a fixable check
@@ -237,5 +244,4 @@ def public_view(check: dict | None) -> dict | None:
         return None
     return {k: check[k] for k in ("verdict", "checks", "changed", "model", "input_tokens", "output_tokens",
                                   "checked_at")} | {"failed_checks": [k for k, v in check["checks"].items() if not v],
-                                                    "escalate_kind": check.get("escalate_kind")
-                                                    or classify(check)}
+                                                    "escalate_kind": kind_of(check)}

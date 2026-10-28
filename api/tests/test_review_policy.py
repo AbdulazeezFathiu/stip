@@ -199,3 +199,16 @@ def test_late_draft_apologises_on_time_doesnt(agency, db, env):  # noqa: F811
     run(db, req.due_at - timedelta(minutes=30))
     drafts = emails_of_kind(env, "draft")
     assert len(drafts) == 2 and "later than we promised" not in html_of(drafts[-1])
+
+
+def test_a_check_stored_before_review_v2_is_classified(agency, db, env):  # noqa: F811
+    _script(agency, FIXABLE, OK)
+    ref = _request(agency)
+    agency.post(f"/stip/agency/review/{ref}/check", headers=H)
+    req = _req(db, ref)
+    legacy = dict(req.review_check)
+    legacy.pop("escalate_kind")
+    req.review_check = legacy
+    db.commit()
+    r = agency.post(f"/stip/agency/review/{ref}/resolve", headers=H).json()
+    assert r["outcome"] == "approved" and r["revisions_used"] == 1

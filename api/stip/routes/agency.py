@@ -34,7 +34,7 @@ from ..db import get_db
 from ..log import log
 from ..models import Account, Event, RevisionRequest, User, utcnow
 from ..ai.client import DraftError
-from ..ai.review import ReviewRefused, draft_hash, public_view, revisions_used, run_check, run_revise
+from ..ai.review import ReviewRefused, draft_hash, kind_of, public_view, revisions_used, run_check, run_revise
 from ..pipeline import PipelineError, approve, save_edit
 from ..timeutil import fmt_ct
 from ..views import due_info
@@ -142,7 +142,7 @@ def escalations(db: Session = Depends(get_db)):
             .filter(Event.kind == "review.escalated", Event.resolved.is_(False), RevisionRequest.status.in_(WAITING))
             .order_by(Event.id).all())
     return {"items": [{"event_id": e.id, "ref": r.ref, "source": "fallback" if e.detail.startswith("fallback:") else "agency",
-                       "kind": ((r.review_check or {}).get("escalate_kind") or "check_unavailable"),
+                       "kind": kind_of(r.review_check) or "check_unavailable",
                        "due_ct": fmt_ct(r.due_at), "escalated_at": e.created_at.isoformat()} for e, r in rows]}
 
 
@@ -210,7 +210,7 @@ def decide(ref: str, body: DecisionIn, db: Session = Depends(get_db)):
         if current["verdict"] != body.decision:
             raise HTTPException(409, f"check_said_{current['verdict']}")
 
-    kind = (current or {}).get("escalate_kind") or ""
+    kind = kind_of(current)
     if body.decision == "close":
         if kind != "not_a_request":
             raise HTTPException(409, "close_needs_not_a_request_check")

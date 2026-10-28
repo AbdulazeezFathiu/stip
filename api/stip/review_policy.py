@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 from . import accounts
 from .ai.client import DraftError
-from .ai.review import ReviewRefused, draft_hash, revisions_used, run_check, run_revise
+from .ai.review import ReviewRefused, draft_hash, kind_of, revisions_used, run_check, run_revise
 from .config import get_settings
 from .log import log
 from .mailer import notice
@@ -92,7 +92,7 @@ def resolve(db: Session, req: RevisionRequest, now: datetime | None = None, pref
             except (ReviewRefused, DraftError) as e:
                 hold(db, req, f"check unavailable: {getattr(e, 'code', None) or getattr(e, 'kind', 'error')}", prefix)
                 return "held"
-        verdict, kind = check["verdict"], check.get("escalate_kind") or ""
+        verdict, kind = check["verdict"], kind_of(check)
         if kind == "unsafe":
             hold(db, req, "unsafe: " + ", ".join(k for k, v in check["checks"].items() if not v) or "unsafe", prefix)
             return "held"
