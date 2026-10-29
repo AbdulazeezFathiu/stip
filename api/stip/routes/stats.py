@@ -1,6 +1,10 @@
 """Daily counts for the agency (the seller saves them as a `usage` report, once a day). Counts only: no refs, names,
 emails, addresses or request text ever leave this endpoint.
 
+One exception, for attribution (29 Oct 2026): `request_senders` lists a SHA-256 of each request's lowercased reply
+address for the day, with whether it was the free draft. A hash names nobody; the agency only learns that someone
+it already wrote to (and holds the address of) asked for a draft, so it can stop cold follow-ups and look after them.
+
 Auth: the agency token, as for /stip/agency/review (unset token = 404).
 
     GET /stip/agency/stats/daily?day=YYYY-MM-DD   one UTC day (default: yesterday), plus totals and the queue now
@@ -8,6 +12,7 @@ Auth: the agency token, as for /stip/agency/review (unset token = 404).
 
 from __future__ import annotations
 
+import hashlib
 from datetime import date, datetime, time, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -66,9 +71,16 @@ def daily(day: str | None = None, db: Session = Depends(get_db)):
     end = start + timedelta(days=1)
     members_now = sum(1 for a in db.query(Account).filter(Account.plan_status.in_(("active", "trialing", "canceled")))
                       if a.is_member(now))
+    senders = [
+        {"h": hashlib.sha256((r.deliver_to or "").strip().lower().encode()).hexdigest(), "free": bool(r.is_free),
+         "source": r.source}
+        for r in db.query(RevisionRequest).filter(RevisionRequest.received_at >= start, RevisionRequest.received_at < end)
+        if (r.deliver_to or "").strip()
+    ]
     return {
         "day": d.isoformat(),
         "window": "UTC day",
+        "request_senders": senders,
         "day_counts": _counts(db, start, end),
         "since_launch": _counts(db, None, None),
         "now": {
