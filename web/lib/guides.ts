@@ -10,12 +10,28 @@
  *
  * Files are read at build time; a file that breaks these rules fails the build instead of shipping a bad page.
  * How a guide gets here: engine/packs/stip/PACK.md, "Guides on stiphq.com".
+ *
+ * Two folders (29 Oct 2026): content/guides/ (committed by hand) and content/guides-hub/ (written at build time by
+ * scripts/sync-guides.mjs from the agency's public content API: every guide the agency has reviewed and published,
+ * gitignored). A committed file wins over a synced one with the same slug. The hub triggers a production build on
+ * every publish (its deploy hook), so the agency publishes guides without anyone committing them.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { Marked } from "marked";
 
 export const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
+export const HUB_GUIDES_DIR = path.join(process.cwd(), "content", "guides-hub");
+const DEFAULT_DIRS = [GUIDES_DIR, HUB_GUIDES_DIR];
+
+/** The folder each slug is read from: the first folder that has it wins. */
+function index(dirs: string | string[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const d of Array.isArray(dirs) ? dirs : [dirs]) {
+    for (const slug of slugs(d)) if (!out.has(slug)) out.set(slug, d);
+  }
+  return out;
+}
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -85,10 +101,10 @@ function slugs(dir: string): string[] {
 }
 
 /** Every guide, newest first. */
-export function listGuides(dir: string = GUIDES_DIR): GuideMeta[] {
-  return slugs(dir)
-    .map((slug) => {
-      const { markdown: _markdown, ...meta } = parseGuide(slug, fs.readFileSync(path.join(dir, `${slug}.md`), "utf8"));
+export function listGuides(dir: string | string[] = DEFAULT_DIRS): GuideMeta[] {
+  return [...index(dir)]
+    .map(([slug, d]) => {
+      const { markdown: _markdown, ...meta } = parseGuide(slug, fs.readFileSync(path.join(d, `${slug}.md`), "utf8"));
       void _markdown;
       return meta;
     })
@@ -96,9 +112,10 @@ export function listGuides(dir: string = GUIDES_DIR): GuideMeta[] {
 }
 
 /** One guide, or null when there is no such file. */
-export function getGuide(slug: string, dir: string = GUIDES_DIR): Guide | null {
-  if (!SLUG.test(slug) || !slugs(dir).includes(slug)) return null;
-  return parseGuide(slug, fs.readFileSync(path.join(dir, `${slug}.md`), "utf8"));
+export function getGuide(slug: string, dir: string | string[] = DEFAULT_DIRS): Guide | null {
+  if (!SLUG.test(slug)) return null;
+  const d = index(dir).get(slug);
+  return d ? parseGuide(slug, fs.readFileSync(path.join(d, `${slug}.md`), "utf8")) : null;
 }
 
 const escapeHtml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

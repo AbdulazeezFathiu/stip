@@ -88,3 +88,36 @@ describe("published guides (content/guides)", () => {
     });
   }
 });
+
+describe("guides synced from the agency hub", () => {
+  it("reads both folders and a committed file wins over a synced one", () => {
+    const a = fs.mkdtempSync(path.join(os.tmpdir(), "guides-a-"));
+    const b = fs.mkdtempSync(path.join(os.tmpdir(), "guides-b-"));
+    fs.writeFileSync(path.join(a, "same-slug.md"), file(GOOD.replace("2026-10-24", "2026-10-02")));
+    fs.writeFileSync(path.join(b, "same-slug.md"), file(GOOD.replace("2026-10-24", "2026-10-03")));
+    fs.writeFileSync(path.join(b, "hub-only.md"), file(GOOD));
+    expect(listGuides([a, b]).map((g) => g.slug)).toEqual(["hub-only", "same-slug"]);
+    expect(getGuide("same-slug", [a, b])?.date).toBe("2026-10-02");
+    expect(getGuide("hub-only", [a, b])?.date).toBe("2026-10-24");
+  });
+  it("turns a published hub item into a valid guide file, or says why not", async () => {
+    const { guideFile } = await import("../scripts/sync-guides.mjs");
+    const item = {
+      slug: "a-hub-guide",
+      title: 'A "quoted" title long enough',
+      description: "A description that is comfortably longer than fifty characters, from the hub.",
+      published_at: "2026-10-28T16:01:32Z",
+      updated_at: "2026-10-29T09:00:00Z",
+      body_markdown: "# A title\n\n" + BODY,
+    };
+    const f = guideFile(item);
+    expect(f.error).toBeUndefined();
+    const g = parseGuide("a-hub-guide", f.text ?? "");
+    expect(g.title).toBe('A "quoted" title long enough');
+    expect(g.date).toBe("2026-10-28");
+    expect(g.updated).toBe("2026-10-29");
+    expect(guideFile({ ...item, body_markdown: "short" }).error).toMatch(/short/);
+    expect(guideFile({ ...item, body_markdown: BODY + " Stip opens in early November." }).error).toMatch(/opening/);
+    expect(guideFile({ ...item, slug: "Bad Slug" }).error).toMatch(/slug/);
+  });
+});
