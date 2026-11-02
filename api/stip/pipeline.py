@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from . import accounts
 from .ai.client import DraftError
-from .ai.drafting import PROMPT_VERSION, DailyCapReached, check_daily_cap, run_draft
+from .ai.drafting import NOT_A_REQUEST, PROMPT_VERSION, DailyCapReached, check_daily_cap, run_draft
 from .config import get_settings
 from .db import session_scope
 from .guard import check_draft, request_warnings
@@ -168,6 +168,9 @@ def draft_request(db: Session, req: RevisionRequest, now: datetime | None = None
     try:
         draft = run_draft(db, req)
     except DraftError as e:
+        if e.kind == NOT_A_REQUEST:
+            close_not_a_request(db, req, now)
+            return req
         req.status = "failed"
         req.error_kind = e.kind
         accounts.event(db, "draft.failed", f"{req.ref}: drafting failed ({e.kind}), attempt {req.attempts}",
@@ -186,6 +189,32 @@ def draft_request(db: Session, req: RevisionRequest, now: datetime | None = None
     req.flag_count = count_flags(draft)
     db.flush()
     return req
+
+
+def close_not_a_request(db: Session, req: RevisionRequest, now: datetime | None = None, *, reply: bool = True) -> None:
+    """Close a request the model found nothing to answer in. No retry, no "delayed" email, the free draft stays
+    unused, and the stats stop counting it as a free-draft request. `reply` sends one short note asking for the
+    request text (the sender passed the inbound vocabulary screen, so they may be a real appraiser)."""
+    now = now or utcnow()
+    req.status = "rejected"
+    req.error_kind = NOT_A_REQUEST
+    req.closed_at = now
+    req.delete_after = retention_deadline(now)
+    account = req.account
+    if req.is_free and account.free_draft_request_id == req.id:
+        account.free_draft_request_id = None
+    if reply:
+        notice(db, to=req.deliver_to, kind="unreadable", subject=f"About {req.ref}: we couldn't find a request",
+               title="Nothing to draft yet",
+               preheader="Paste the revision request text and a few lines of notes.",
+               paragraphs=[
+                   f"Your email ({req.ref}) reached Stip, but we couldn't find a revision request in it to draft a reply to.",
+                   "Paste the reviewer's request text into the body of an email, or into the dashboard, with a few lines of notes. Attachments aren't read. Your free draft is still unused.",
+               ], facts=[("Request", req.ref)], account=account, request=req)
+    accounts.event(db, "request.not_a_request", f"{req.ref}: no revision request in it; closed without a draft",
+                   account_id=req.account_id, request_id=req.id)
+    log("request.not_a_request", ref=req.ref)
+    db.flush()
 
 
 def _apply_guard(db: Session, req: RevisionRequest, draft: dict) -> None:

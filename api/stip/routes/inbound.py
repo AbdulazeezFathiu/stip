@@ -16,7 +16,7 @@ from ..config import get_settings
 from ..db import get_db
 from ..deps import client_ip
 from ..inbound.postmark import ADAPTERS
-from ..inbound.split import classify, first_name_from, split_body
+from ..inbound.split import classify, first_name_from, looks_like_request, split_body
 from ..log import log
 from ..mailer import notice
 from ..models import Account, InboundMessage, OutboundEmail, RevisionRequest
@@ -113,6 +113,8 @@ async def inbound_webhook(provider: str, request: Request, tasks: BackgroundTask
         r.message_id for r in db.query(OutboundEmail.message_id).filter(OutboundEmail.to_email == msg.from_email).all()
     }
     kind = classify(msg, known_ids)
+    if kind == "request" and not looks_like_request(msg.subject, msg.text_body or msg.stripped_reply or ""):
+        kind = "not_a_request"  # a cold pitch or spam: no account, no draft, no model call, no auto-reply
 
     if route == "shared" and account is None:
         if sender_user:
@@ -129,6 +131,20 @@ async def inbound_webhook(provider: str, request: Request, tasks: BackgroundTask
     )
     db.add(stored)
     db.flush()
+
+    if kind == "not_a_request":
+        if sender_user:  # someone we already know: tell them, in case they meant to send a request
+            notice(db, to=msg.from_email, kind="unreadable", subject="We couldn't find the request text",
+                   title="Nothing to draft yet", preheader="Paste the request text into an email or the dashboard.",
+                   paragraphs=[
+                       "Your email reached Stip, but we couldn't find the text of a revision request in it.",
+                       "Attachments aren't read. Paste the request text into the body of an email, or into the dashboard, with a few lines of notes.",
+                   ], account=account)
+        accounts.event(db, "inbound.not_a_request", "Email with no revision request in it (not drafted, no reply)",
+                       account_id=account.id if account else None)
+        db.commit()
+        log("inbound.not_a_request", provider=provider, known_sender=bool(sender_user))
+        return {"ok": True, "result": "not_a_request"}
 
     if kind in ("cancel", "remove"):
         accounts.event(db, f"inbound.{kind}", f"'{kind}' reply received by email; act on it in Stripe or the list",

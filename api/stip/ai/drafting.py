@@ -20,6 +20,7 @@ from datetime import datetime
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 PROMPT_VERSION = "draft-v1"
+NOT_A_REQUEST = "not_a_request"
 GROUPS = {"answered", "quick_fix", "needs_input", "independence"}
 LIBRARY_EXAMPLES = 3
 LIBRARY_CHARS = 1500
@@ -54,8 +55,13 @@ def build_user_message(req: RevisionRequest, standing_notes: str, library: list[
 
 
 def validate(data: dict) -> dict:
-    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
         raise DraftError("bad_shape")
+    if not data["items"]:
+        # The model found nothing to answer: the email is not a revision request (a pitch, spam, an empty note).
+        # Retrying gets the same answer (ST-1007 and ST-1008 burned 3 calls each as `bad_shape`, then sat in
+        # `failed` for days), so this is its own kind and the pipeline closes the request instead of retrying.
+        raise DraftError(NOT_A_REQUEST)
     items = []
     for it in data["items"]:
         if not isinstance(it, dict) or not str(it.get("response", "")).strip():

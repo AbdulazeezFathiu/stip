@@ -105,3 +105,26 @@ def first_name_from(name: str) -> str:
         name = parts[1] if len(parts) > 1 and parts[1] else parts[0]
     word = name.split()[0] if name.split() else ""
     return word if word.isalpha() else ""
+
+
+# ---------------------------------------------------------------- not a request (2 Nov 2026)
+# Every email to drafts@ used to become a free-draft request. The first three "requests" after launch (ST-1006,
+# ST-1007, ST-1008) were cold pitches (app development, search-engine "registration"): each created an account,
+# got "Got it" and "delayed" emails, burned three model calls, then sat in `failed` while the stats counted them
+# as free drafts nobody received. A real revision request always names its trade (appraisal, comparables, the
+# lender's conditions, UAD, ...). Mail with none of that vocabulary is not drafted, gets no auto-reply (replying
+# to a cold pitch confirms the address and spends the domain's reputation) and is logged for the agency.
+_TRADE = re.compile(
+    r"\b(?:apprais\w*|stips?|revision\w*|underwrit\w*|lenders?|amcs?|comparables?|comps?|uad|urar|gla|"
+    r"adjust(?:ment|ed|ing)\w*|reconsideration|rov|uspap|1004\w*|1073|1025|2055|conditions?|subject property|"
+    r"market value|sales? comparison|reviewer|free draft|draft reply)\b",
+    re.I,
+)
+_HOSTNAME = re.compile(r"\b[\w.-]+\.(?:com|net|org|io|co|us|pro|info|biz)\b", re.I)
+
+
+def looks_like_request(subject: str, body: str) -> bool:
+    """True if the email mentions anything an appraiser's revision request would. Domain names are ignored, so
+    "stiphq.com" in a pitch does not count as the word "stip"."""
+    text = _HOSTNAME.sub(" ", f"{subject or ''}\n{body or ''}")
+    return bool(_TRADE.search(text))

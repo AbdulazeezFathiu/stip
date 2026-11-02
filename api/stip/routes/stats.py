@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..models import Account, AiCall, Event, RevisionRequest, User, utcnow
+from ..pipeline import MAX_AUTO_ATTEMPTS
 from .agency import REVIEWER_EMAIL, WAITING, agency_auth
 
 router = APIRouter(prefix="/stip/agency/stats", tags=["agency"])
@@ -33,7 +34,11 @@ def _counts(db: Session, start: datetime | None, end: datetime | None) -> dict:
             q = q.filter(col >= start, col < end)
         return q
 
-    req = window(db.query(RevisionRequest), RevisionRequest.received_at)
+    every = window(db.query(RevisionRequest), RevisionRequest.received_at)
+    # Mail with no revision request in it (pitches, spam) is not a request: 3 cold pitches were once reported as
+    # "3 free drafts asked for, none delivered" (2 Nov 2026).
+    not_req = every.filter(RevisionRequest.error_kind == "not_a_request").count()
+    req = every.filter((RevisionRequest.error_kind.is_(None)) | (RevisionRequest.error_kind != "not_a_request"))
     received = req.count()
     free = req.filter(RevisionRequest.is_free.is_(True)).count()
     generated = window(db.query(func.count(func.distinct(AiCall.request_id)))
@@ -54,6 +59,7 @@ def _counts(db: Session, start: datetime | None, end: datetime | None) -> dict:
         "delivered_after_agency_review": by_agency,
         "delivered_after_admin_review": delivered - by_agency,
         "members_joined": joined,
+        "not_a_request": not_req,
     }
 
 
@@ -86,5 +92,8 @@ def daily(day: str | None = None, db: Session = Depends(get_db)):
         "now": {
             "drafts_waiting_review": db.query(RevisionRequest).filter(RevisionRequest.status.in_(WAITING)).count(),
             "members_active": members_now,
+            # requests stuck in drafting failure after every automatic retry: nobody gets these unless someone acts
+            "drafts_failed_open": db.query(RevisionRequest).filter(
+                RevisionRequest.status == "failed", RevisionRequest.attempts >= MAX_AUTO_ATTEMPTS).count(),
         },
     }
