@@ -116,7 +116,9 @@ def test_checkout_without_stripe_key_falls_back_to_the_payment_link_tied_to_the_
     url = client.post("/stip/billing/checkout").json()["url"]
     acct = db.query(Account).one()
     assert url.startswith("https://buy.stripe.com/fZuaEYaET6Cl3Xa3A00gw04?")
-    assert f"client_reference_id=stip_{acct.id}" in url and "prefilled_email=dana%40appraisals.example" in url
+    from stip.security import stripe_ref
+
+    assert f"client_reference_id={stripe_ref(acct.id)}" in url and "prefilled_email=dana%40appraisals.example" in url
 
 
 def test_checkout_with_stripe_key_creates_a_session_with_metadata(client, env, db, monkeypatch):
@@ -139,3 +141,50 @@ def test_checkout_with_stripe_key_creates_a_session_with_metadata(client, env, d
     assert seen["metadata"]["product"] == "stip" and seen["subscription_data"]["metadata"]["product"] == "stip"
     assert seen["client_reference_id"].startswith("stip_") and seen["customer_email"] == "dana@appraisals.example"
     assert "automatic_tax" not in seen
+
+
+def _link_checkout(evt, cust, sub, email, ref):
+    raw = stripe_fixture("checkout_session_completed_payment_link", EVT=evt, CUSTOMER=cust, SUB=sub, EMAIL=email,
+                         PLINK="plink_x", METADATA=json.dumps({"product": "stip"}))
+    return raw.replace('"client_reference_id": null', json.dumps({"client_reference_id": ref})[1:-1])
+
+
+def test_a_typed_stip_ref_cannot_attach_a_strangers_payment_to_another_account(client, env, db):
+    """Anyone can append ?client_reference_id=stip_<n> to the public link. Unsigned, it must not hand account n
+    the membership and send n's owner the welcome; the buyer gets their own account by email."""
+    client.post("/stip/intake/form", json={"email": "first@appraise.example", "redacted": True,
+                                           "request": "1. Please add the market conditions addendum to the report."})
+    victim = db.query(User).filter_by(email="first@appraise.example").one().account
+    assert post_stripe(client, _link_checkout("evt_f1", "cus_f", "sub_f", "buyer@other.example",
+                                              f"stip_{victim.id}")).json()["outcome"] == "linked"
+    db.refresh(victim)
+    assert not victim.is_member() and victim.stripe_customer_id is None
+    buyer = db.query(User).filter_by(email="buyer@other.example").one().account
+    assert buyer.is_member() and buyer.id != victim.id
+    assert [m["To"] for m in emails_of_kind(env, "welcome")] == ["buyer@other.example"]
+
+
+def test_cold_reply_path_free_draft_then_payment_link_with_prospect_ref(client, env, db):
+    """A cold-email reply: free draft from the form, then the link with the agency's ref (not an account id), with
+    customer.subscription.created arriving before checkout.session.completed. One account, member, one welcome
+    carrying the personal address and the billing link. An unsigned stip_<id> whose email matches still links."""
+    client.post("/stip/intake/form", json={"email": "ann@appraise.example", "redacted": True,
+                                           "request": "1. Please add the market conditions addendum to the report."})
+    acct = db.query(User).filter_by(email="ann@appraise.example").one().account
+    assert post_stripe(client, sub_event("evt_c1", "created", "sub_c", "cus_c")).json()["outcome"] == \
+        "unlinked_waiting_for_checkout"
+    assert post_stripe(client, _link_checkout("evt_c2", "cus_c", "sub_c", "Ann@Appraise.example",
+                                              "stip_k7m2x9qa")).json()["outcome"] == "linked"
+    db.refresh(acct)
+    assert acct.is_member() and acct.stripe_subscription_id == "sub_c"
+    assert db.query(User).filter_by(email="ann@appraise.example").count() == 1
+    (welcome,) = emails_of_kind(env, "welcome")
+    body = welcome.get_body(preferencelist=("html",)).get_content()
+    assert f"{acct.inbound_localpart}@in.stiphq.com" in body and "/api/billing/portal-start?t=" in body
+    # legacy unsigned ref with the owner's own email is still honoured
+    client.post("/stip/intake/form", json={"email": "bo@appraise.example", "redacted": True,
+                                           "request": "1. Please add the market conditions addendum to the report."})
+    bo = db.query(User).filter_by(email="bo@appraise.example").one().account
+    post_stripe(client, _link_checkout("evt_c3", "cus_b", "sub_b", "bo@appraise.example", f"stip_{bo.id}"))
+    db.refresh(bo)
+    assert bo.is_member() and bo.stripe_customer_id == "cus_b"

@@ -22,6 +22,7 @@ from .log import log
 from .mailer import notice, portal_link, site
 from .models import Account, StripeEvent, User, utcnow
 from .pipeline import on_membership_started
+from .security import read_stripe_ref, stripe_ref
 
 HANDLED = {
     "checkout.session.completed",
@@ -56,7 +57,7 @@ def _ts(v) -> datetime | None:
 
 def checkout_url(db: Session, account: Account, user: User) -> str:
     s = get_settings()
-    ref = f"stip_{account.id}"
+    ref = stripe_ref(account.id)
     if not s.stripe_secret_key or not s.stripe_price_id:
         if not s.stripe_payment_link:
             raise BillingError("stripe_not_configured")
@@ -121,9 +122,21 @@ def _price_ids(sub: dict) -> set[str]:
     return {((it.get("price") or {}).get("id") or "") for it in ((sub.get("items") or {}).get("data") or [])}
 
 
-def _account_from_ref(db: Session, ref: str | None) -> Account | None:
-    if ref and ref.startswith("stip_") and ref[5:].isdigit():
-        return db.get(Account, int(ref[5:]))
+def _account_from_ref(db: Session, ref: str | None, buyer_email: str | None = None) -> Account | None:
+    """The account a checkout's client_reference_id names. Signed refs (stip_<id>_<mac>, made by checkout_url)
+    are trusted. An unsigned stip_<id> can be typed onto the public payment link by anyone, so it only counts
+    when the buyer's email belongs to that account; otherwise the payment is linked by the buyer's email."""
+    parsed = read_stripe_ref(ref)
+    if parsed is None:
+        return None
+    account_id, signed = parsed
+    account = db.get(Account, account_id)
+    if account is None or signed:
+        return account
+    email = (buyer_email or "").strip().lower()
+    if email and any((u.email or "").lower() == email for u in account.users):
+        return account
+    log("billing.ref_ignored", level="warning", reason="unsigned_ref_email_mismatch")
     return None
 
 
@@ -242,7 +255,8 @@ def _dispatch(db: Session, etype: str, obj: dict) -> str:
             return "ignored_mode"
         if not _is_stip_session(db, obj):
             return "ignored_other_product"
-        account = _account_from_ref(db, obj.get("client_reference_id")) or _account_by_ids(
+        buyer_email = (obj.get("customer_details") or {}).get("email") or obj.get("customer_email")
+        account = _account_from_ref(db, obj.get("client_reference_id"), buyer_email) or _account_by_ids(
             db, account_id=_meta(obj).get("account_id"), customer=obj.get("customer"),
             subscription=obj.get("subscription"),
         )
